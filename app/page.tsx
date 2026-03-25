@@ -1,0 +1,152 @@
+import Link from "next/link"
+import { Button } from "@/components/ui/button"
+import {
+  Sparkles,
+  Lightbulb,
+  Zap,
+  MessageSquare,
+  User,
+  BookOpen,
+  Palette,
+  ArrowRight,
+} from "lucide-react"
+
+const tools = [
+  {
+    name: "Content Ideas",
+    description: "Generate 10 viral content ideas tailored to your niche and goals",
+    icon: Lightbulb,
+    href: "/dashboard",
+  },
+  {
+    name: "Hook Generator",
+    description: "Create scroll-stopping hooks with delivery tips",
+    icon: Zap,
+    href: "/dashboard/hooks",
+  },
+  {
+    name: "Caption Generator",
+    description: "Full captions with hook, body, value points, CTA, and hashtags",
+    icon: MessageSquare,
+    href: "/dashboard/captions",
+  },
+  {
+    name: "Bio Generator",
+    description: "5 different bio options with clear formula breakdowns",
+    icon: User,
+    href: "/dashboard/bio",
+  },
+  {
+    name: "Storytelling",
+    description: "Complete story frameworks for engaging content",
+    icon: BookOpen,
+    href: "/dashboard/storytelling",
+  },
+  {
+    name: "Logo Prompts",
+    description: "Professional AI logo design prompts for any generator",
+    icon: Palette,
+    href: "/dashboard/logo",
+  },
+]
+
+export default function Home() {
+  return (
+    <main className="min-h-screen bg-background">
+      {/* Header */}
+      <header className="border-b border-border">
+        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <div className="h-8 w-8 rounded-lg bg-primary flex items-center justify-center">
+              <Sparkles className="h-4 w-4 text-primary-foreground" />
+            </div>
+            <span className="font-semibold text-primary text-lg">SMGB X TAE</span>
+          </div>
+          <Link href="/dashboard">
+            <Button className="bg-primary text-primary-foreground hover:bg-primary/90">
+              Open Dashboard
+              <ArrowRight className="ml-2 h-4 w-4" />
+            </Button>
+          </Link>
+        </div>
+      </header>
+
+      {/* Hero Section */}
+      <section className="container mx-auto px-4 py-16 md:py-24 text-center">
+        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary text-foreground/70 text-sm mb-8">
+          <Sparkles className="h-4 w-4 text-primary" />
+          <span>The AI Branding Agency Engines</span>
+        </div>
+        <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-primary mb-6 tracking-tight text-balance">
+          Create High-Converting
+          <br />
+          Content in Seconds
+        </h1>
+        <p className="text-foreground/70 text-lg md:text-xl max-w-2xl mx-auto mb-12 text-pretty">
+          6 powerful AI tools to generate hooks, captions, bios, content ideas, storytelling frameworks, and logo prompts.
+        </p>
+        <Link href="/dashboard">
+          <Button
+            size="lg"
+            className="bg-primary text-primary-foreground hover:bg-primary/90 text-lg px-8 py-6"
+          >
+            Start Creating
+            <ArrowRight className="ml-2 h-5 w-5" />
+          </Button>
+        </Link>
+      </section>
+
+      {/* Tools Grid */}
+      <section className="container mx-auto px-4 pb-24">
+        <h2 className="text-2xl md:text-3xl font-bold text-foreground text-center mb-12">
+          Your AI Content Toolkit
+        </h2>
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {tools.map((tool) => (
+            <Link key={tool.name} href={tool.href} className="group">
+              <div className="bg-card border border-border rounded-xl p-6 h-full transition-all hover:border-primary/50 hover:shadow-lg hover:shadow-primary/5">
+                <div className="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
+                  <tool.icon className="h-6 w-6 text-primary" />
+                </div>
+                <h3 className="text-foreground font-semibold mb-2 group-hover:text-primary transition-colors">
+                  {tool.name}
+                </h3>
+                <p className="text-muted-foreground text-sm">{tool.description}</p>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="container mx-auto px-4 pb-24">
+        <div className="bg-secondary rounded-2xl p-8 md:p-12 text-center">
+          <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
+            Ready to level up your content?
+          </h2>
+          <p className="text-muted-foreground mb-8 max-w-xl mx-auto">
+            Stop staring at blank screens. Generate scroll-stopping content in seconds with our AI-powered tools.
+          </p>
+          <Link href="/dashboard">
+            <Button
+              size="lg"
+              className="bg-primary text-primary-foreground hover:bg-primary/90"
+            >
+              Open Dashboard
+              <ArrowRight className="ml-2 h-4 w-4" />
+            </Button>
+          </Link>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t border-border">
+        <div className="container mx-auto px-4 py-8 text-center">
+          <p className="text-muted-foreground text-sm">
+            SMGB X TAE — The AI Branding Agency Engines
+          </p>
+        </div>
+      </footer>
+    </main>
+  )
+}
