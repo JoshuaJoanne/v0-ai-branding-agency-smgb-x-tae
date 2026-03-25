@@ -13,6 +13,10 @@ import {
   Palette,
   ChevronLeft,
   Menu,
+  Layers,
+  ClipboardCheck,
+  Image,
+  Video,
 } from "lucide-react"
 import {
   SidebarProvider,
@@ -66,6 +70,30 @@ const tools = [
     href: "/dashboard/logo",
     icon: Palette,
     description: "AI logo design prompts",
+  },
+  {
+    name: "Story Slides",
+    href: "/dashboard/story-slides",
+    icon: Layers,
+    description: "Instagram story slides",
+  },
+  {
+    name: "Audit",
+    href: "/dashboard/audit",
+    icon: ClipboardCheck,
+    description: "Content/account audit",
+  },
+  {
+    name: "Image Prompts",
+    href: "/dashboard/image-prompts",
+    icon: Image,
+    description: "AI image prompts",
+  },
+  {
+    name: "Video Prompts",
+    href: "/dashboard/video-prompts",
+    icon: Video,
+    description: "Video content ideas",
   },
 ]
 

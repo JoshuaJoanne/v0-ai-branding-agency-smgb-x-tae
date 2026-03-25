@@ -10,6 +10,10 @@ import {
   BookOpen,
   Palette,
   ArrowRight,
+  Layers,
+  ClipboardCheck,
+  ImageIcon,
+  Video,
 } from "lucide-react"
 
 const tools = [
@@ -48,6 +52,30 @@ const tools = [
     description: "Professional AI logo design prompts for any generator",
     icon: Palette,
     href: "/dashboard/logo",
+  },
+  {
+    name: "STORY SLIDES",
+    description: "Instagram story slides that convert for sales, engagement, or DMs",
+    icon: Layers,
+    href: "/dashboard/story-slides",
+  },
+  {
+    name: "AUDIT",
+    description: "Simple content and account audit with actionable steps",
+    icon: ClipboardCheck,
+    href: "/dashboard/audit",
+  },
+  {
+    name: "IMAGE PROMPTS",
+    description: "Detailed prompts for AI image tools like Midjourney and DALL-E",
+    icon: ImageIcon,
+    href: "/dashboard/image-prompts",
+  },
+  {
+    name: "VIDEO PROMPTS",
+    description: "Ideas and prompts for video content that gets views",
+    icon: Video,
+    href: "/dashboard/video-prompts",
   },
 ]
 
@@ -96,7 +124,7 @@ export default function Home() {
           />
         </div>
         <p className="text-foreground/70 text-lg md:text-xl max-w-2xl mx-auto mb-12 text-pretty font-bold">
-          6 Powerful AI Tools To Generate Hooks, Captions, Bios, Content Ideas, Storytelling Frameworks, And Logo Prompts...
+          10 Powerful AI Tools To Generate Hooks, Captions, Bios, Content Ideas, Storytelling Frameworks, Logo Prompts, Story Slides, Audits, Image Prompts, And Video Prompts...
           <br />
           No Matter Your Business
         </p>
