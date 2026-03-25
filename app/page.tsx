@@ -1,4 +1,5 @@
 import Link from "next/link"
+import Image from "next/image"
 import { Button } from "@/components/ui/button"
 import {
   Sparkles,
@@ -8,6 +9,10 @@ import {
   User,
   BookOpen,
   Palette,
+  Layers,
+  ClipboardCheck,
+  ImageIcon,
+  Video,
   ArrowRight,
 } from "lucide-react"
 
@@ -48,6 +53,30 @@ const tools = [
     icon: Palette,
     href: "/dashboard/logo",
   },
+  {
+    name: "Story Slides",
+    description: "Instagram story slides that convert for sales, engagement, or DMs",
+    icon: Layers,
+    href: "/dashboard/story-slides",
+  },
+  {
+    name: "Audit",
+    description: "Simple content and account audit with actionable steps",
+    icon: ClipboardCheck,
+    href: "/dashboard/audit",
+  },
+  {
+    name: "Image Prompts",
+    description: "Detailed prompts for AI image tools like Midjourney and DALL-E",
+    icon: ImageIcon,
+    href: "/dashboard/image-prompts",
+  },
+  {
+    name: "Video Prompts",
+    description: "Ideas and prompts for video content that gets views",
+    icon: Video,
+    href: "/dashboard/video-prompts",
+  },
 ]
 
 export default function Home() {
@@ -56,14 +85,20 @@ export default function Home() {
       {/* Header */}
       <header className="border-b border-border">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-3">
             <div className="h-8 w-8 rounded-lg bg-primary flex items-center justify-center">
               <Sparkles className="h-4 w-4 text-primary-foreground" />
             </div>
-            <span className="font-semibold text-primary text-lg">SMGB X TAE</span>
+            <div className="flex flex-col">
+              <span className="font-semibold text-primary text-lg leading-tight">SMGB X TAE</span>
+              <span className="text-muted-foreground text-xs">The AI Branding Agency</span>
+            </div>
           </div>
           <Link href="/dashboard">
-            <Button className="bg-primary text-primary-foreground hover:bg-primary/90">
+            <Button 
+              className="uppercase text-white hover:opacity-90"
+              style={{ backgroundColor: '#8C52FF' }}
+            >
               Open Dashboard
               <ArrowRight className="ml-2 h-4 w-4" />
             </Button>
@@ -77,18 +112,34 @@ export default function Home() {
           <Sparkles className="h-4 w-4 text-primary" />
           <span>The AI Branding Agency Engines</span>
         </div>
-        <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-primary mb-6 tracking-tight text-balance">
-          Create High-Converting
+        <h1 className="text-4xl md:text-6xl lg:text-7xl font-display text-foreground mb-8 tracking-tight text-balance uppercase">
+          Build Your <span style={{ color: '#8C52FF' }}>Brand</span>.
           <br />
-          Content in Seconds
+          Convert More.
+          <br />
+          Create <span style={{ color: '#8C52FF' }} className="italic">Faster</span>.
         </h1>
-        <p className="text-foreground/70 text-lg md:text-xl max-w-2xl mx-auto mb-12 text-pretty">
-          6 powerful AI tools to generate hooks, captions, bios, content ideas, storytelling frameworks, and logo prompts.
+        
+        {/* Hero Banner */}
+        <div className="relative w-full max-w-4xl mx-auto mb-8 rounded-2xl overflow-hidden">
+          <Image
+            src="/images/hero-banner.jpeg"
+            alt="AI Branding Agency Hero"
+            width={1200}
+            height={675}
+            className="w-full h-auto"
+            priority
+          />
+        </div>
+
+        <p className="text-foreground/70 text-lg md:text-xl max-w-3xl mx-auto mb-12 text-pretty font-bold">
+          10 Powerful AI Tools To Generate Hooks, Captions, Bios, Content Ideas, Storytelling Frameworks, Logo Prompts, Story Slides, Audits, Image Prompts, And Video Prompts... No Matter Your Business
         </p>
         <Link href="/dashboard">
           <Button
             size="lg"
-            className="bg-primary text-primary-foreground hover:bg-primary/90 text-lg px-8 py-6"
+            className="text-lg px-8 py-6 text-white hover:opacity-90"
+            style={{ backgroundColor: '#8C52FF' }}
           >
             Start Creating
             <ArrowRight className="ml-2 h-5 w-5" />
@@ -108,7 +159,7 @@ export default function Home() {
                 <div className="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
                   <tool.icon className="h-6 w-6 text-primary" />
                 </div>
-                <h3 className="text-foreground font-semibold mb-2 group-hover:text-primary transition-colors">
+                <h3 className="text-foreground font-semibold mb-2 group-hover:text-primary transition-colors uppercase">
                   {tool.name}
                 </h3>
                 <p className="text-muted-foreground text-sm">{tool.description}</p>
@@ -130,7 +181,8 @@ export default function Home() {
           <Link href="/dashboard">
             <Button
               size="lg"
-              className="bg-primary text-primary-foreground hover:bg-primary/90"
+              className="uppercase text-white hover:opacity-90"
+              style={{ backgroundColor: '#8C52FF' }}
             >
               Open Dashboard
               <ArrowRight className="ml-2 h-4 w-4" />
