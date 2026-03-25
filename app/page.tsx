@@ -94,7 +94,7 @@ export default function Home() {
             priority
           />
         </div>
-        <p className="text-foreground/70 text-lg md:text-xl max-w-2xl mx-auto mb-12 text-pretty">
+        <p className="text-foreground/70 text-lg md:text-xl max-w-2xl mx-auto mb-12 text-pretty font-bold">
           6 Powerful AI Tools To Generate Hooks, Captions, Bios, Content Ideas, Storytelling Frameworks, And Logo Prompts... No Matter Your Business
         </p>
         <Link href="/dashboard">
