@@ -67,7 +67,7 @@ export default function Home() {
             </div>
           </div>
           <Link href="/dashboard">
-            <Button className="bg-primary text-primary-foreground hover:bg-primary/90 uppercase">
+            <Button className="text-white hover:opacity-90 uppercase" style={{ backgroundColor: '#8C52FF' }}>
               OPEN DASHBOARD
               <ArrowRight className="ml-2 h-4 w-4" />
             </Button>
@@ -146,7 +146,8 @@ export default function Home() {
           <Link href="/dashboard">
             <Button
               size="lg"
-              className="bg-primary text-primary-foreground hover:bg-primary/90 uppercase"
+              className="text-white hover:opacity-90 uppercase"
+              style={{ backgroundColor: '#8C52FF' }}
             >
               OPEN DASHBOARD
               <ArrowRight className="ml-2 h-4 w-4" />
