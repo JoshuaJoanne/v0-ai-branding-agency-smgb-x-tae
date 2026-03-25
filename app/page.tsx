@@ -120,7 +120,7 @@ export default function Home() {
                 <div className="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
                   <tool.icon className="h-6 w-6 text-primary" />
                 </div>
-                <h3 className="text-foreground font-semibold mb-2 group-hover:text-primary transition-colors">
+                <h3 className="text-foreground font-semibold mb-2 group-hover:text-primary transition-colors uppercase">
                   {tool.name}
                 </h3>
                 <p className="text-muted-foreground text-sm">{tool.description}</p>
