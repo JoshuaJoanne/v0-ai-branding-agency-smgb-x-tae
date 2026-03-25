@@ -95,7 +95,7 @@ export default function Home() {
           Content In Seconds
         </h1>
         <p className="text-foreground/70 text-lg md:text-xl max-w-2xl mx-auto mb-12 text-pretty">
-          6 powerful AI tools to generate hooks, captions, bios, content ideas, storytelling frameworks, and logo prompts.
+          6 Powerful AI Tools To Generate Hooks, Captions, Bios, Content Ideas, Storytelling Frameworks, And Logo Prompts.
         </p>
         <Link href="/dashboard">
           <Button
