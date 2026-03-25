@@ -75,7 +75,7 @@ export default function Home() {
       {/* Hero Section */}
       <section className="container mx-auto px-4 py-16 md:py-24 text-center">
         <h1 className="text-4xl md:text-6xl lg:text-7xl font-display text-foreground mb-6 tracking-tight text-balance">
-          Create High-Converting
+          Build Your Business And Create High-Converting
           <br />
           Content In Seconds
         </h1>
