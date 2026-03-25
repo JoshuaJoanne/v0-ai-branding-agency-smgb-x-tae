@@ -86,17 +86,17 @@ export default function Home() {
       <header className="border-b border-border">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="h-8 w-8 rounded-lg bg-primary flex items-center justify-center">
-              <Sparkles className="h-4 w-4 text-primary-foreground" />
+            <div className="h-10 w-10 rounded-lg bg-primary flex items-center justify-center">
+              <Sparkles className="h-5 w-5 text-primary-foreground" />
             </div>
             <div className="flex flex-col">
-              <span className="font-semibold text-primary text-lg leading-tight">SMGB X TAE</span>
+              <span className="font-bold text-primary text-lg leading-tight tracking-wide">SMGB X TAE</span>
               <span className="text-muted-foreground text-xs">The AI Branding Agency</span>
             </div>
           </div>
           <Link href="/dashboard">
             <Button 
-              className="uppercase text-white hover:opacity-90"
+              className="uppercase text-white font-semibold hover:opacity-90 rounded-full px-6"
               style={{ backgroundColor: '#8C52FF' }}
             >
               Open Dashboard
@@ -107,24 +107,25 @@ export default function Home() {
       </header>
 
       {/* Hero Section */}
-      <section className="container mx-auto px-4 py-16 md:py-24 text-center">
+      <section className="container mx-auto px-4 py-12 md:py-16 text-center">
+        <h1 className="text-4xl md:text-5xl lg:text-6xl font-display text-foreground mb-6 tracking-tight text-balance uppercase leading-tight">
+          Build Your <span className="text-primary">Brand</span>.
+          <br />
+          Convert More.
+          <br />
+          Create <span className="text-primary italic">Faster</span>!
+        </h1>
+        
         <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary text-foreground/70 text-sm mb-8">
           <Sparkles className="h-4 w-4 text-primary" />
           <span>The AI Branding Agency Engines</span>
         </div>
-        <h1 className="text-4xl md:text-6xl lg:text-7xl font-display text-foreground mb-8 tracking-tight text-balance uppercase">
-          Build Your <span style={{ color: '#8C52FF' }}>Brand</span>.
-          <br />
-          Convert More.
-          <br />
-          Create <span style={{ color: '#8C52FF' }} className="italic">Faster</span>.
-        </h1>
         
         {/* Hero Banner */}
-        <div className="relative w-full max-w-4xl mx-auto mb-8 rounded-2xl overflow-hidden">
+        <div className="relative w-full max-w-4xl mx-auto mb-12 rounded-xl overflow-hidden shadow-xl">
           <Image
             src="/images/hero-banner.jpeg"
-            alt="AI Branding Agency Hero"
+            alt="Welcome to The SMGB x TAE Agency"
             width={1200}
             height={675}
             className="w-full h-auto"
@@ -132,13 +133,13 @@ export default function Home() {
           />
         </div>
 
-        <p className="text-foreground/70 text-lg md:text-xl max-w-3xl mx-auto mb-12 text-pretty font-bold">
+        <p className="text-foreground/80 text-base md:text-lg max-w-3xl mx-auto mb-10 text-pretty font-medium">
           10 Powerful AI Tools To Generate Hooks, Captions, Bios, Content Ideas, Storytelling Frameworks, Logo Prompts, Story Slides, Audits, Image Prompts, And Video Prompts... No Matter Your Business
         </p>
         <Link href="/dashboard">
           <Button
             size="lg"
-            className="text-lg px-8 py-6 text-white hover:opacity-90"
+            className="text-lg px-8 py-6 text-white font-semibold hover:opacity-90 rounded-full"
             style={{ backgroundColor: '#8C52FF' }}
           >
             Start Creating
@@ -181,7 +182,7 @@ export default function Home() {
           <Link href="/dashboard">
             <Button
               size="lg"
-              className="uppercase text-white hover:opacity-90"
+              className="uppercase text-white font-semibold hover:opacity-90 rounded-full px-8"
               style={{ backgroundColor: '#8C52FF' }}
             >
               Open Dashboard
