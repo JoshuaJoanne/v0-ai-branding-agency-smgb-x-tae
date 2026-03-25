@@ -14,37 +14,37 @@ import {
 
 const tools = [
   {
-    name: "Content Ideas",
+    name: "CONTENT IDEAS",
     description: "Generate 10 viral content ideas tailored to your niche and goals",
     icon: Lightbulb,
     href: "/dashboard",
   },
   {
-    name: "Hook Generator",
+    name: "HOOK GENERATOR",
     description: "Create scroll-stopping hooks with delivery tips",
     icon: Zap,
     href: "/dashboard/hooks",
   },
   {
-    name: "Caption Generator",
+    name: "CAPTION GENERATOR",
     description: "Full captions with hook, body, value points, CTA, and hashtags",
     icon: MessageSquare,
     href: "/dashboard/captions",
   },
   {
-    name: "Bio Generator",
+    name: "BIO GENERATOR",
     description: "5 different bio options with clear formula breakdowns",
     icon: User,
     href: "/dashboard/bio",
   },
   {
-    name: "Storytelling",
+    name: "STORYTELLING",
     description: "Complete story frameworks for engaging content",
     icon: BookOpen,
     href: "/dashboard/storytelling",
   },
   {
-    name: "Logo Prompts",
+    name: "LOGO PROMPTS",
     description: "Professional AI logo design prompts for any generator",
     icon: Palette,
     href: "/dashboard/logo",
