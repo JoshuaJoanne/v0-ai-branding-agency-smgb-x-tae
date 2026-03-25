@@ -89,10 +89,10 @@ export default function Home() {
           <Sparkles className="h-4 w-4 text-primary" />
           <span>The AI Branding Agency Engines</span>
         </div>
-        <h1 className="text-4xl md:text-6xl lg:text-7xl font-display text-foreground mb-6 tracking-tight text-balance uppercase">
-          CREATE HIGH-CONVERTING
+        <h1 className="text-4xl md:text-6xl lg:text-7xl font-display text-foreground mb-6 tracking-tight text-balance">
+          Create High-Converting
           <br />
-          CONTENT IN SECONDS
+          Content In Seconds
         </h1>
         <p className="text-foreground/70 text-lg md:text-xl max-w-2xl mx-auto mb-12 text-pretty">
           6 powerful AI tools to generate hooks, captions, bios, content ideas, storytelling frameworks, and logo prompts.
