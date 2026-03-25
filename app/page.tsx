@@ -89,7 +89,7 @@ export default function Home() {
           <Sparkles className="h-4 w-4 text-primary" />
           <span>The AI Branding Agency Engines</span>
         </div>
-        <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-primary mb-6 tracking-tight text-balance">
+        <h1 className="text-4xl md:text-6xl lg:text-7xl font-black text-foreground mb-6 tracking-tight text-balance">
           Create High-Converting
           <br />
           Content in Seconds
