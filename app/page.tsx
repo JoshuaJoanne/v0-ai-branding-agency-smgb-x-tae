@@ -61,7 +61,10 @@ export default function Home() {
             <div className="h-8 w-8 rounded-lg bg-primary flex items-center justify-center">
               <Sparkles className="h-4 w-4 text-primary-foreground" />
             </div>
-            <span className="font-semibold text-primary text-lg">SMGB X TAE</span>
+            <div className="flex flex-col">
+              <span className="font-semibold text-primary text-lg">SMGB X TAE</span>
+              <span className="text-xs text-muted-foreground">The AI Branding Agency</span>
+            </div>
           </div>
           <Link href="/dashboard">
             <Button className="bg-primary text-primary-foreground hover:bg-primary/90 uppercase">
