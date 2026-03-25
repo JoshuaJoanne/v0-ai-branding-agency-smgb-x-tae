@@ -74,6 +74,10 @@ export default function Home() {
 
       {/* Hero Section */}
       <section className="container mx-auto px-4 py-16 md:py-24 text-center">
+        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary text-foreground/70 text-sm mb-8">
+          <Sparkles className="h-4 w-4 text-primary" />
+          <span>The AI Branding Agency Engines</span>
+        </div>
         {/* Hero Banner Image */}
         <div className="mb-8 rounded-2xl overflow-hidden">
           <Image
@@ -84,10 +88,6 @@ export default function Home() {
             className="w-full h-auto object-cover"
             priority
           />
-        </div>
-        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary text-foreground/70 text-sm mb-8">
-          <Sparkles className="h-4 w-4 text-primary" />
-          <span>The AI Branding Agency Engines</span>
         </div>
         <h1 className="text-4xl md:text-6xl lg:text-7xl font-display text-foreground mb-6 tracking-tight text-balance">
           Create High-Converting
