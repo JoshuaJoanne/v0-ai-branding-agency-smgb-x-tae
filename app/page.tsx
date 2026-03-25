@@ -74,8 +74,8 @@ export default function Home() {
 
       {/* Hero Section */}
       <section className="container mx-auto px-4 py-16 md:py-24 text-center">
-        <h1 className="text-4xl md:text-6xl lg:text-7xl font-display text-foreground mb-6 tracking-tight text-balance">
-          Build Your Brand. Convert More. Create Faster.
+        <h1 className="text-4xl md:text-6xl lg:text-7xl font-display text-foreground mb-6 tracking-tight text-balance uppercase">
+          BUILD YOUR BRAND. CONVERT MORE. CREATE FASTER.
         </h1>
         <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary text-foreground/70 text-sm mb-8">
           <Sparkles className="h-4 w-4 text-primary" />
