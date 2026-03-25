@@ -1,4 +1,5 @@
 import Link from "next/link"
+import Image from "next/image"
 import { Button } from "@/components/ui/button"
 import {
   Sparkles,
@@ -73,6 +74,17 @@ export default function Home() {
 
       {/* Hero Section */}
       <section className="container mx-auto px-4 py-16 md:py-24 text-center">
+        {/* Hero Banner Image */}
+        <div className="mb-8 rounded-2xl overflow-hidden">
+          <Image
+            src="/images/hero-banner.jpeg"
+            alt="Welcome to The SMGB × TAE Agency"
+            width={1200}
+            height={675}
+            className="w-full h-auto object-cover"
+            priority
+          />
+        </div>
         <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary text-foreground/70 text-sm mb-8">
           <Sparkles className="h-4 w-4 text-primary" />
           <span>The AI Branding Agency Engines</span>
