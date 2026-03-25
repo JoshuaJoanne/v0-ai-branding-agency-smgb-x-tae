@@ -119,7 +119,7 @@ export default function DashboardLayout({
         </SidebarHeader>
         <SidebarContent>
           <SidebarGroup>
-            <SidebarGroupLabel>AI Tools</SidebarGroupLabel>
+            <SidebarGroupLabel>AI Tools (10)</SidebarGroupLabel>
             <SidebarGroupContent>
               <SidebarMenu>
                 {tools.map((tool) => {
