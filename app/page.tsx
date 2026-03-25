@@ -64,8 +64,8 @@ export default function Home() {
             <span className="font-semibold text-primary text-lg">SMGB X TAE</span>
           </div>
           <Link href="/dashboard">
-            <Button className="bg-primary text-primary-foreground hover:bg-primary/90">
-              Open Dashboard
+            <Button className="bg-primary text-primary-foreground hover:bg-primary/90 uppercase">
+              OPEN DASHBOARD
               <ArrowRight className="ml-2 h-4 w-4" />
             </Button>
           </Link>
@@ -143,9 +143,9 @@ export default function Home() {
           <Link href="/dashboard">
             <Button
               size="lg"
-              className="bg-primary text-primary-foreground hover:bg-primary/90"
+              className="bg-primary text-primary-foreground hover:bg-primary/90 uppercase"
             >
-              Open Dashboard
+              OPEN DASHBOARD
               <ArrowRight className="ml-2 h-4 w-4" />
             </Button>
           </Link>
