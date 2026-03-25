@@ -1,4 +1,5 @@
 import Link from "next/link"
+import Image from "next/image"
 import { Button } from "@/components/ui/button"
 import {
   Sparkles,
@@ -9,50 +10,78 @@ import {
   BookOpen,
   Palette,
   ArrowRight,
+  Layers,
+  ClipboardCheck,
+  ImageIcon,
+  Video,
 } from "lucide-react"
 
 const tools = [
   {
-    name: "Content Ideas",
+    name: "CONTENT IDEAS",
     description: "Generate 10 viral content ideas tailored to your niche and goals",
     icon: Lightbulb,
     href: "/dashboard",
   },
   {
-    name: "Hook Generator",
+    name: "HOOK GENERATOR",
     description: "Create scroll-stopping hooks with delivery tips",
     icon: Zap,
     href: "/dashboard/hooks",
   },
   {
-    name: "Caption Generator",
+    name: "CAPTION GENERATOR",
     description: "Full captions with hook, body, value points, CTA, and hashtags",
     icon: MessageSquare,
     href: "/dashboard/captions",
   },
   {
-    name: "Bio Generator",
+    name: "BIO GENERATOR",
     description: "5 different bio options with clear formula breakdowns",
     icon: User,
     href: "/dashboard/bio",
   },
   {
-    name: "Storytelling",
+    name: "STORYTELLING",
     description: "Complete story frameworks for engaging content",
     icon: BookOpen,
     href: "/dashboard/storytelling",
   },
   {
-    name: "Logo Prompts",
+    name: "LOGO PROMPTS",
     description: "Professional AI logo design prompts for any generator",
     icon: Palette,
     href: "/dashboard/logo",
+  },
+  {
+    name: "STORY SLIDES",
+    description: "Instagram story slides that convert for sales, engagement, or DMs",
+    icon: Layers,
+    href: "/dashboard/story-slides",
+  },
+  {
+    name: "AUDIT",
+    description: "Simple content and account audit with actionable steps",
+    icon: ClipboardCheck,
+    href: "/dashboard/audit",
+  },
+  {
+    name: "IMAGE PROMPTS",
+    description: "Detailed prompts for AI image tools like Midjourney and DALL-E",
+    icon: ImageIcon,
+    href: "/dashboard/image-prompts",
+  },
+  {
+    name: "VIDEO PROMPTS",
+    description: "Ideas and prompts for video content that gets views",
+    icon: Video,
+    href: "/dashboard/video-prompts",
   },
 ]
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-background">
+    <main className="min-h-screen relative z-10">
       {/* Header */}
       <header className="border-b border-border">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
@@ -60,11 +89,14 @@ export default function Home() {
             <div className="h-8 w-8 rounded-lg bg-primary flex items-center justify-center">
               <Sparkles className="h-4 w-4 text-primary-foreground" />
             </div>
-            <span className="font-semibold text-primary text-lg">SMGB X TAE</span>
+            <div className="flex flex-col">
+              <span className="font-semibold text-primary text-lg">SMGB X TAE</span>
+              <span className="text-xs text-muted-foreground">The AI Branding Agency</span>
+            </div>
           </div>
           <Link href="/dashboard">
-            <Button className="bg-primary text-primary-foreground hover:bg-primary/90">
-              Open Dashboard
+            <Button className="text-white hover:opacity-90 uppercase" style={{ backgroundColor: '#8C52FF' }}>
+              OPEN DASHBOARD
               <ArrowRight className="ml-2 h-4 w-4" />
             </Button>
           </Link>
@@ -73,22 +105,34 @@ export default function Home() {
 
       {/* Hero Section */}
       <section className="container mx-auto px-4 py-16 md:py-24 text-center">
+        <h1 className="text-4xl md:text-6xl lg:text-7xl font-display text-foreground mb-6 tracking-tight text-balance uppercase">
+          BUILD YOUR <span style={{ color: '#8C52FF' }}>BRAND</span>. CONVERT MORE. CREATE <span className="italic" style={{ color: '#8C52FF' }}>FASTER</span>.
+        </h1>
         <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary text-foreground/70 text-sm mb-8">
           <Sparkles className="h-4 w-4 text-primary" />
-          <span>The AI Branding Agency Engines</span>
+          <span className="font-bold">The AI Branding Agency Engines</span>
         </div>
-        <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-primary mb-6 tracking-tight text-balance">
-          Create High-Converting
+        {/* Hero Banner Image */}
+        <div className="mb-8 rounded-2xl overflow-hidden">
+          <Image
+            src="/images/hero-banner.jpeg"
+            alt="Welcome to The SMGB × TAE Agency"
+            width={1200}
+            height={675}
+            className="w-full h-auto object-cover"
+            priority
+          />
+        </div>
+        <p className="text-foreground/70 text-lg md:text-xl max-w-2xl mx-auto mb-12 text-pretty font-bold">
+          10 Powerful AI Tools To Generate Hooks, Captions, Bios, Content Ideas, Storytelling Frameworks, Logo Prompts, Story Slides, Audits, Image Prompts, And Video Prompts...
           <br />
-          Content in Seconds
-        </h1>
-        <p className="text-foreground/70 text-lg md:text-xl max-w-2xl mx-auto mb-12 text-pretty">
-          6 powerful AI tools to generate hooks, captions, bios, content ideas, storytelling frameworks, and logo prompts.
+          No Matter Your Business
         </p>
         <Link href="/dashboard">
           <Button
             size="lg"
-            className="bg-primary text-primary-foreground hover:bg-primary/90 text-lg px-8 py-6"
+            className="text-white hover:opacity-90 text-lg px-8 py-6"
+            style={{ backgroundColor: '#8C52FF' }}
           >
             Start Creating
             <ArrowRight className="ml-2 h-5 w-5" />
@@ -108,7 +152,7 @@ export default function Home() {
                 <div className="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
                   <tool.icon className="h-6 w-6 text-primary" />
                 </div>
-                <h3 className="text-foreground font-semibold mb-2 group-hover:text-primary transition-colors">
+                <h3 className="text-foreground font-semibold mb-2 group-hover:text-primary transition-colors uppercase">
                   {tool.name}
                 </h3>
                 <p className="text-muted-foreground text-sm">{tool.description}</p>
@@ -130,9 +174,10 @@ export default function Home() {
           <Link href="/dashboard">
             <Button
               size="lg"
-              className="bg-primary text-primary-foreground hover:bg-primary/90"
+              className="text-white hover:opacity-90 uppercase"
+              style={{ backgroundColor: '#8C52FF' }}
             >
-              Open Dashboard
+              OPEN DASHBOARD
               <ArrowRight className="ml-2 h-4 w-4" />
             </Button>
           </Link>
