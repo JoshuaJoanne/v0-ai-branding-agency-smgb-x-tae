@@ -141,8 +141,8 @@ export default function Home() {
       </section>
 
       {/* Tools Grid */}
-      <section className="container mx-auto px-4 pb-24">
-        <h2 className="text-2xl md:text-3xl font-bold text-foreground text-center mb-12">
+      <section className="container mx-auto px-4 pb-24 -mt-8">
+        <h2 className="text-2xl md:text-3xl font-bold text-foreground text-center mb-8">
           Your AI Content Toolkit
         </h2>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
