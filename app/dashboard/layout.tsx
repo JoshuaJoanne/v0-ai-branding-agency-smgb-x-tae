@@ -13,7 +13,6 @@ import {
   Layers,
   ClipboardCheck,
   ImageIcon,
-  Video,
   Home,
   Building2,
   AtSign,
@@ -42,14 +41,29 @@ const tools = [
     icon: Building2,
   },
   {
+    name: "Logo Prompts",
+    href: "/dashboard/logo",
+    icon: Palette,
+  },
+  {
     name: "Bio Generator",
     href: "/dashboard/bio",
     icon: User,
   },
   {
+    name: "Storytelling",
+    href: "/dashboard/storytelling",
+    icon: BookOpen,
+  },
+  {
     name: "Content Ideas",
     href: "/dashboard",
     icon: Lightbulb,
+  },
+  {
+    name: "Image & Video Prompts",
+    href: "/dashboard/prompts",
+    icon: ImageIcon,
   },
   {
     name: "Hook Generator",
@@ -67,34 +81,14 @@ const tools = [
     icon: AtSign,
   },
   {
-    name: "Storytelling",
-    href: "/dashboard/storytelling",
-    icon: BookOpen,
-  },
-  {
-    name: "Logo Prompts",
-    href: "/dashboard/logo",
-    icon: Palette,
-  },
-  {
-    name: "Story Slides",
-    href: "/dashboard/story-slides",
-    icon: Layers,
-  },
-  {
     name: "Audit",
     href: "/dashboard/audit",
     icon: ClipboardCheck,
   },
   {
-    name: "Create Image Prompt",
-    href: "/dashboard/image-prompts",
-    icon: ImageIcon,
-  },
-  {
-    name: "Create Video Prompt",
-    href: "/dashboard/video-prompts",
-    icon: Video,
+    name: "Story Slides",
+    href: "/dashboard/story-slides",
+    icon: Layers,
   },
   {
     name: "Branding Support",
@@ -126,7 +120,7 @@ export default function DashboardLayout({
         </SidebarHeader>
         <SidebarContent>
           <SidebarGroup>
-            <SidebarGroupLabel>AI Tools (13)</SidebarGroupLabel>
+            <SidebarGroupLabel>AI Tools (12)</SidebarGroupLabel>
             <SidebarGroupContent>
               <SidebarMenu>
                 {tools.map((tool) => {
