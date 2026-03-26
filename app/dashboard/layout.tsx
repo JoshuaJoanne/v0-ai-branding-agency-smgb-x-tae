@@ -17,6 +17,7 @@ import {
   Building2,
   AtSign,
   HeadphonesIcon,
+  Package,
 } from "lucide-react"
 import {
   SidebarProvider,
@@ -86,6 +87,11 @@ const tools = [
     icon: ClipboardCheck,
   },
   {
+    name: "Digital Product",
+    href: "/dashboard/digital-product",
+    icon: Package,
+  },
+  {
     name: "Story Slides",
     href: "/dashboard/story-slides",
     icon: Layers,
@@ -120,7 +126,7 @@ export default function DashboardLayout({
         </SidebarHeader>
         <SidebarContent>
           <SidebarGroup>
-            <SidebarGroupLabel>AI Tools (12)</SidebarGroupLabel>
+            <SidebarGroupLabel>AI Tools (13)</SidebarGroupLabel>
             <SidebarGroupContent>
               <SidebarMenu>
                 {tools.map((tool) => {

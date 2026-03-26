@@ -12,16 +12,19 @@ import {
   Layers,
   ClipboardCheck,
   ImageIcon,
-  Video,
   ArrowRight,
   Settings,
+  AtSign,
+  HeadphonesIcon,
+  Package,
+  Building2,
 } from "lucide-react"
 
 const tools = [
   {
     name: "Business Name",
     description: "Generate creative business name ideas for your brand",
-    icon: Sparkles,
+    icon: Building2,
     href: "/dashboard/business-name",
   },
   {
@@ -69,7 +72,7 @@ const tools = [
   {
     name: "Thread Generator",
     description: "Create engaging Twitter/X threads that go viral",
-    icon: Layers,
+    icon: AtSign,
     href: "/dashboard/thread",
   },
   {
@@ -79,15 +82,21 @@ const tools = [
     href: "/dashboard/audit",
   },
   {
+    name: "Digital Product",
+    description: "Generate digital product ideas with what to include inside",
+    icon: Package,
+    href: "/dashboard/digital-product",
+  },
+  {
     name: "Story Slides",
     description: "Instagram story slides that convert for sales, engagement, or DMs",
-    icon: Video,
+    icon: Layers,
     href: "/dashboard/story-slides",
   },
   {
     name: "Branding Support",
     description: "Chat with our AI branding assistant for personalized help",
-    icon: Settings,
+    icon: HeadphonesIcon,
     href: "/dashboard/support",
   },
 ]
@@ -150,7 +159,7 @@ export default function Home() {
         </div>
 
         <p className="text-foreground/80 text-base md:text-lg max-w-3xl mx-auto mb-10 text-pretty font-medium">
-          12 Powerful AI Tools To Generate Business Names, Logo Prompts, Bios, Storytelling Frameworks, Content Ideas, Image & Video Prompts, Hooks, Captions, Threads, Audits, Story Slides, And More... No Matter Your Business
+          13 Powerful AI Tools To Generate Business Names, Logo Prompts, Bios, Storytelling Frameworks, Content Ideas, Image & Video Prompts, Hooks, Captions, Threads, Audits, Digital Products, Story Slides, And More... No Matter Your Business
         </p>
         <Link href="/dashboard">
           <Button
