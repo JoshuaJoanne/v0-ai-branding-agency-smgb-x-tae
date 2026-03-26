@@ -15,7 +15,7 @@ import {
 import { Zap, Copy, Check, Loader2 } from "lucide-react"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 
-// Utility function to shuffle array
+// Utility functions
 const shuffleArray = <T,>(array: T[]): T[] => {
   const shuffled = [...array]
   for (let i = shuffled.length - 1; i > 0; i--) {
@@ -25,12 +25,10 @@ const shuffleArray = <T,>(array: T[]): T[] => {
   return shuffled
 }
 
-// Pick random items from array
 const pickRandom = <T,>(array: T[], count: number): T[] => {
   return shuffleArray(array).slice(0, count)
 }
 
-// Get random item from array
 const randomItem = <T,>(array: T[]): T => {
   return array[Math.floor(Math.random() * array.length)]
 }
@@ -49,121 +47,299 @@ export default function HooksPage() {
 
     await new Promise((resolve) => setTimeout(resolve, 1500))
 
-    // Hook templates organized by type
-    const hookTemplates = {
-      Curiosity: [
-        { hook: `Nobody is talking about this ${topic} secret...`, delivery: "Start quiet, then build intensity with each word" },
-        { hook: `I discovered something about ${topic} that changed everything`, delivery: "Lean in like sharing a secret, pause for effect" },
-        { hook: `The ${topic} trick that took me 3 years to figure out`, delivery: "Confident but approachable, nod as you speak" },
-        { hook: `What if everything you knew about ${topic} was wrong?`, delivery: "Raise eyebrows, genuine curiosity in voice" },
-        { hook: `There's a hidden side to ${topic} no one shows you`, delivery: "Lower voice slightly, create intrigue" },
-        { hook: `I wasn't supposed to share this about ${topic}...`, delivery: "Look around conspiratorially, then lean in" },
-        { hook: `The ${topic} method experts don't want you to know`, delivery: "Serious face, direct eye contact" },
-        { hook: `Wait until you hear what I found about ${topic}`, delivery: "Excited energy, animated hand gestures" },
-        { hook: `This ${topic} discovery is going to shock you`, delivery: "Wide eyes, pause before the reveal" },
-        { hook: `I finally cracked the code on ${topic}`, delivery: "Proud but humble, slight smile" },
-        { hook: `Here's the ${topic} truth they're hiding from you`, delivery: "Intense gaze, lower voice" },
-        { hook: `This changes everything about ${topic}...`, delivery: "Start slow, build momentum" },
-      ],
-      Controversial: [
-        { hook: `Hot take: ${topic} is completely overrated`, delivery: "Confident, slight smirk, own your opinion" },
-        { hook: `I'm going to get hate for this ${topic} opinion`, delivery: "Unapologetic tone, shrug at the end" },
-        { hook: `Unpopular opinion about ${topic} that needs to be said`, delivery: "Direct eye contact, firm voice" },
-        { hook: `Everyone in ${topic} is doing it wrong. Here's proof.`, delivery: "Bold statement, cross arms" },
-        { hook: `This ${topic} advice is actually terrible. Fight me.`, delivery: "Playful but serious challenge" },
-        { hook: `I said what I said about ${topic}`, delivery: "Confident, no hesitation, stand your ground" },
-        { hook: `${topic} gurus are lying to you. Here's why.`, delivery: "Frustrated energy, shake head" },
-        { hook: `The ${topic} industry doesn't want you to see this`, delivery: "Investigative journalist energy" },
-        { hook: `Stop believing these ${topic} myths`, delivery: "Hands up, dismissive of bad advice" },
-        { hook: `I'm tired of pretending this ${topic} thing works`, delivery: "Exasperated, genuine frustration" },
-        { hook: `This ${topic} trend needs to die`, delivery: "Strong conviction, unwavering eye contact" },
-        { hook: `Controversial ${topic} take incoming...`, delivery: "Warning energy, then dive in confidently" },
-      ],
-      Story: [
-        { hook: `I was ${randomItem(["broke", "struggling", "lost", "stuck"])} until I learned this about ${topic}`, delivery: "Vulnerable opening, let emotion show" },
-        { hook: `${randomItem(["6 months", "1 year", "2 years"])} ago, I almost gave up on ${topic}. Then this happened.`, delivery: "Reflective start, build to hope" },
-        { hook: `My ${topic} journey started with a complete failure`, delivery: "Humble beginning, knowing smile" },
-        { hook: `I made every mistake possible with ${topic}. Learn from me.`, delivery: "Self-deprecating, genuine" },
-        { hook: `This ${topic} moment changed my entire perspective`, delivery: "Thoughtful, pause for impact" },
-        { hook: `I went from zero to ${randomItem(["$10K", "100K followers", "6-figures", "dream life"])} with ${topic}`, delivery: "Excited recap energy, show transformation" },
-        { hook: `The day I almost quit ${topic} was the day everything changed`, delivery: "Emotional, let the irony land" },
-        { hook: `My biggest ${topic} regret taught me this lesson`, delivery: "Reflective, wisdom earned" },
-        { hook: `I was today years old when ${topic} finally clicked`, delivery: "Genuine surprise in voice" },
-        { hook: `Here's the ${topic} story I've never told anyone`, delivery: "Intimate, vulnerable energy" },
-        { hook: `My first ${topic} attempt was embarrassing. Watch this.`, delivery: "Self-aware humor, relatable" },
-        { hook: `The ${topic} mistake that cost me ${randomItem(["$5K", "6 months", "my sanity", "everything"])}`, delivery: "Honest confession, slight wince" },
-      ],
-      Question: [
-        { hook: `Why is no one talking about this ${topic} problem?`, delivery: "Genuinely puzzled, frustrated" },
-        { hook: `Have you ever wondered why ${topic} feels so hard?`, delivery: "Empathetic, nodding" },
-        { hook: `What if ${topic} could actually be ${randomItem(["easy", "simple", "fun", "profitable"])}?`, delivery: "Hopeful, eyes bright" },
-        { hook: `Am I the only one who struggles with ${topic}?`, delivery: "Seeking connection, vulnerable" },
-        { hook: `Why do most people fail at ${topic}?`, delivery: "Thoughtful, analytical tone" },
-        { hook: `What's stopping you from mastering ${topic}?`, delivery: "Direct challenge, supportive" },
-        { hook: `Is your ${topic} approach actually working?`, delivery: "Gentle confrontation" },
-        { hook: `Want to know the real secret to ${topic}?`, delivery: "Excited to share, leaning forward" },
-        { hook: `Ready to transform your ${topic} results?`, delivery: "Energetic, inspiring" },
-        { hook: `What would change if you finally nailed ${topic}?`, delivery: "Future-focused, dreamy" },
-        { hook: `Still struggling with ${topic}? Here's why.`, delivery: "Understanding, solution-oriented" },
-        { hook: `How long have you been stuck with ${topic}?`, delivery: "Relatable frustration, then hope" },
-      ],
-      Statistic: [
-        { hook: `${randomItem(["97%", "93%", "89%", "95%"])} of people fail at ${topic}. Don't be one of them.`, delivery: "Serious stat delivery, then encouragement" },
-        { hook: `I ${randomItem(["tripled", "doubled", "10x'd", "5x'd"])} my ${topic} results in ${randomItem(["30 days", "2 weeks", "90 days"])}`, delivery: "Proud but not bragging, show proof" },
-        { hook: `${randomItem(["$50K", "$100K", "$10K", "$25K"])} in ${randomItem(["30 days", "6 months", "1 year"])} with this ${topic} method`, delivery: "Numbers grab attention, be specific" },
-        { hook: `This ${topic} hack saves ${randomItem(["10", "5", "15", "20"])} hours every week`, delivery: "Time-saving energy, relief" },
-        { hook: `Only ${randomItem(["3%", "5%", "1%", "7%"])} know this ${topic} strategy`, delivery: "Exclusive knowledge tone" },
-        { hook: `${randomItem(["1000+", "500+", "5000+", "10,000+"])} people transformed their ${topic} with this`, delivery: "Social proof energy, testimonial vibe" },
-        { hook: `After ${randomItem(["100", "50", "500", "200"])} hours of ${topic} research, I found this`, delivery: "Authority earned through work" },
-        { hook: `The ${topic} method with a ${randomItem(["95%", "90%", "87%", "92%"])} success rate`, delivery: "Confident in the data" },
-        { hook: `I analyzed ${randomItem(["100", "50", "1000", "500"])} ${topic} accounts. Here's what worked.`, delivery: "Research-backed, analytical" },
-        { hook: `This ${topic} strategy got me ${randomItem(["1M", "500K", "100K", "250K"])} views`, delivery: "Results-focused, proof ready" },
-        { hook: `From ${randomItem(["0", "100", "1K"])} to ${randomItem(["10K", "50K", "100K"])} followers using ${topic}`, delivery: "Transformation in numbers" },
-        { hook: `The ${topic} formula that generates ${randomItem(["$1K", "$5K", "$10K"])} per ${randomItem(["week", "month", "day"])}`, delivery: "Income potential energy" },
-      ],
-      Challenge: [
-        { hook: `I dare you to try this ${topic} method for ${randomItem(["7 days", "30 days", "1 week"])}`, delivery: "Playful challenge, encouraging" },
-        { hook: `Can you handle the truth about ${topic}?`, delivery: "Direct confrontation, intense" },
-        { hook: `Most people can't do this ${topic} exercise. Can you?`, delivery: "Competitive energy" },
-        { hook: `Try this ${topic} technique and thank me later`, delivery: "Confident recommendation" },
-        { hook: `I bet you've been doing ${topic} wrong this whole time`, delivery: "Friendly bet, slight tease" },
-        { hook: `Take this ${topic} challenge if you're serious about results`, delivery: "Filter for committed people" },
-        { hook: `Prove me wrong about ${topic}. I'll wait.`, delivery: "Arms crossed, waiting" },
-        { hook: `Watch this ${topic} tip and do it TODAY`, delivery: "Urgent call to action" },
-        { hook: `This ${topic} test reveals everything about your approach`, delivery: "Diagnostic energy" },
-        { hook: `Only ${randomItem(["real ones", "serious people", "dedicated learners"])} will try this ${topic} method`, delivery: "Exclusive club energy" },
-        { hook: `Your ${topic} game is about to level up. Ready?`, delivery: "Hype energy, game face" },
-        { hook: `Stop scrolling and try this ${topic} hack right now`, delivery: "Pattern interrupt, urgent" },
-      ],
+    // Different output formats for variety
+    const outputFormats = ["with-delivery", "quick-list", "categorized", "strategic"]
+    const selectedFormat = randomItem(outputFormats)
+
+    // Massive hook bank organized by type with tons of variation
+    const hookBank = {
+      Curiosity: {
+        templates: [
+          `Nobody is talking about this ${topic} secret...`,
+          `I discovered something about ${topic} that changed everything`,
+          `The ${topic} trick that took me ${randomItem(["2", "3", "5"])} years to figure out`,
+          `What if everything you knew about ${topic} was wrong?`,
+          `There's a hidden side to ${topic} no one shows you`,
+          `I wasn't supposed to share this about ${topic}...`,
+          `The ${topic} method experts don't want you to know`,
+          `Wait until you hear what I found about ${topic}`,
+          `This ${topic} discovery is going to shock you`,
+          `I finally cracked the code on ${topic}`,
+          `Here's the ${topic} truth they're hiding from you`,
+          `This changes everything about ${topic}...`,
+          `The ${topic} secret I discovered at ${randomItem(["2am", "3am", "midnight"])}`,
+          `Why is nobody talking about this ${topic} hack?`,
+          `I found a ${topic} loophole that actually works`,
+          `The ${topic} strategy hidden in plain sight`,
+          `Something weird happens when you try this with ${topic}`,
+          `I tested every ${topic} method. Here's what actually works.`,
+          `The ${topic} pattern I can't unsee now`,
+          `What ${topic} experts do differently (that they don't teach)`,
+        ],
+        deliveries: [
+          "Start quiet, then build intensity with each word",
+          "Lean in like sharing a secret, pause for effect",
+          "Raise eyebrows, genuine curiosity in voice",
+          "Lower voice slightly, create intrigue",
+          "Wide eyes, pause before the reveal",
+          "Confident but mysterious energy",
+          "Like you just discovered something huge",
+        ]
+      },
+      Controversial: {
+        templates: [
+          `Hot take: ${topic} is ${randomItem(["completely overrated", "not what you think", "being done wrong"])}`,
+          `I'm going to get hate for this ${topic} opinion`,
+          `Unpopular opinion about ${topic} that needs to be said`,
+          `Everyone in ${topic} is doing it wrong. Here's proof.`,
+          `This ${topic} advice is actually terrible. ${randomItem(["Fight me.", "Change my mind.", "I said what I said."]}`,
+          `${topic} gurus are lying to you. Here's why.`,
+          `The ${topic} industry doesn't want you to see this`,
+          `Stop believing these ${topic} myths`,
+          `I'm tired of pretending this ${topic} thing works`,
+          `This ${topic} trend needs to ${randomItem(["die", "stop", "end"])}`,
+          `Controversial ${topic} take incoming...`,
+          `${topic} hot take that might get me cancelled`,
+          `Why I stopped following ${topic} "rules"`,
+          `The ${topic} advice I completely ignore (and why)`,
+          `Unpopular ${topic} opinion: ${randomItem(["This doesn't matter", "You're overcomplicating it", "It's all BS"]}`,
+          `I disagree with every ${topic} expert on this`,
+          `The ${topic} lie we all pretend is true`,
+          `Why popular ${topic} advice is keeping you stuck`,
+          `${topic} gatekeeping has got to stop`,
+          `The uncomfortable truth about ${topic}`,
+        ],
+        deliveries: [
+          "Confident, slight smirk, own your opinion",
+          "Unapologetic tone, shrug at the end",
+          "Direct eye contact, firm voice",
+          "Bold statement energy, arms crossed",
+          "Frustrated but informed energy",
+          "Challenge accepted energy",
+          "Standing your ground confidently",
+        ]
+      },
+      Story: {
+        templates: [
+          `I was ${randomItem(["broke", "struggling", "lost", "stuck", "clueless"])} until I learned this about ${topic}`,
+          `${randomItem(["6 months", "1 year", "2 years"])} ago, I almost gave up on ${topic}. Then this happened.`,
+          `My ${topic} journey started with a ${randomItem(["complete failure", "massive mistake", "total disaster"])}`,
+          `I made every mistake possible with ${topic}. Learn from me.`,
+          `This ${topic} moment changed my entire perspective`,
+          `I went from ${randomItem(["zero", "nothing", "rock bottom"])} to ${randomItem(["$10K", "100K followers", "6-figures"])} with ${topic}`,
+          `The day I almost quit ${topic} was the day everything changed`,
+          `My biggest ${topic} regret taught me ${randomItem(["everything", "this lesson", "more than any course"])}`,
+          `I was today years old when ${topic} finally clicked`,
+          `Here's the ${topic} story I've never told anyone`,
+          `My first ${topic} attempt was ${randomItem(["embarrassing", "a disaster", "humiliating"])}. Watch this.`,
+          `The ${topic} mistake that cost me ${randomItem(["$5K", "6 months", "my sanity", "everything"])}`,
+          `The moment I knew ${topic} was going to work`,
+          `Plot twist: ${topic} changed my life in ways I didn't expect`,
+          `From ${randomItem(["failing at", "hating", "struggling with"])} ${topic} to this...`,
+          `I didn't believe in ${topic} until this happened`,
+          `The ${topic} failure that became my biggest win`,
+          `Real talk: Here's how ${topic} actually started for me`,
+          `${randomItem(["3", "5", "10"])} years of ${topic} taught me this one thing`,
+          `If I could restart ${topic}, here's what I'd change`,
+        ],
+        deliveries: [
+          "Vulnerable opening, let emotion show",
+          "Reflective start, build to hope",
+          "Self-deprecating, genuine laugh",
+          "Thoughtful pause, wisdom earned",
+          "Excited recap energy, show transformation",
+          "Intimate, like telling a close friend",
+          "Looking back with knowing smile",
+        ]
+      },
+      Question: {
+        templates: [
+          `Why is no one talking about this ${topic} problem?`,
+          `Have you ever wondered why ${topic} feels so ${randomItem(["hard", "complicated", "impossible"])}?`,
+          `What if ${topic} could actually be ${randomItem(["easy", "simple", "fun", "profitable"])}?`,
+          `Am I the only one who ${randomItem(["struggles with", "gets frustrated by", "doesn't understand"])} ${topic}?`,
+          `Why do ${randomItem(["most", "so many", "90% of"])} people fail at ${topic}?`,
+          `What's ${randomItem(["stopping you from", "holding you back from", "keeping you from"])} mastering ${topic}?`,
+          `Is your ${topic} approach actually working?`,
+          `Want to know the real secret to ${topic}?`,
+          `Ready to transform your ${topic} results?`,
+          `What would change if you finally nailed ${topic}?`,
+          `Still struggling with ${topic}? Here's why.`,
+          `How long have you been stuck with ${topic}?`,
+          `Can we be honest about ${topic} for a second?`,
+          `Does anyone else feel this way about ${topic}?`,
+          `Why does everyone overcomplicate ${topic}?`,
+          `What if ${topic} is simpler than you think?`,
+          `Who else needs to hear this about ${topic}?`,
+          `Ever had that moment where ${topic} just clicks?`,
+          `What's your biggest ${topic} struggle?`,
+          `Ready for a ${topic} breakthrough?`,
+        ],
+        deliveries: [
+          "Genuinely puzzled, seeking answers",
+          "Empathetic, nodding knowingly",
+          "Hopeful, eyes bright with possibility",
+          "Direct challenge, supportive energy",
+          "Relatable frustration, then offer hope",
+          "Conspiratorial whisper, like sharing a secret",
+          "Excited to finally have the answer",
+        ]
+      },
+      Statistic: {
+        templates: [
+          `${randomItem(["97%", "93%", "89%", "95%"])} of people fail at ${topic}. Don't be one of them.`,
+          `I ${randomItem(["tripled", "doubled", "10x'd", "5x'd"])} my ${topic} results in ${randomItem(["30 days", "2 weeks", "90 days"])}`,
+          `${randomItem(["$50K", "$100K", "$10K", "$25K"])} in ${randomItem(["30 days", "6 months", "1 year"])} with this ${topic} method`,
+          `This ${topic} hack saves ${randomItem(["10", "5", "15", "20"])} hours every week`,
+          `Only ${randomItem(["3%", "5%", "1%", "7%"])} know this ${topic} strategy`,
+          `${randomItem(["1000+", "500+", "5000+", "10,000+"])} people transformed their ${topic} with this`,
+          `After ${randomItem(["100", "50", "500", "200"])} hours of ${topic} research, I found this`,
+          `The ${topic} method with a ${randomItem(["95%", "90%", "87%", "92%"])} success rate`,
+          `I analyzed ${randomItem(["100", "50", "1000", "500"])} ${topic} accounts. Here's what worked.`,
+          `This ${topic} strategy got me ${randomItem(["1M", "500K", "100K", "250K"])} views`,
+          `From ${randomItem(["0", "100", "1K"])} to ${randomItem(["10K", "50K", "100K"])} followers using ${topic}`,
+          `The ${topic} formula that generates ${randomItem(["$1K", "$5K", "$10K"])} per ${randomItem(["week", "month", "day"])}`,
+          `${randomItem(["7 out of 10", "8 out of 10", "9 out of 10"])} ${topic} attempts fail because of this`,
+          `I tested ${randomItem(["50", "100", "27"])} ${topic} strategies. Only ${randomItem(["3", "5", "7"])} work.`,
+          `This ${topic} approach increased my results by ${randomItem(["300%", "500%", "10x"])}`,
+          `The ${randomItem(["$0", "free", "no-cost"])} ${topic} method that outperforms ${randomItem(["paid", "expensive", "$997"])} courses`,
+          `${randomItem(["73%", "82%", "91%"])} of ${topic} success comes from this one thing`,
+          `I went from ${randomItem(["$0", "broke", "nothing"])} to ${randomItem(["$10K/month", "six figures", "financial freedom"])} with ${topic}`,
+          `The ${topic} stat that changed how I do everything`,
+          `Research shows ${topic} works ${randomItem(["3x", "5x", "10x"])} better when you do this`,
+        ],
+        deliveries: [
+          "Serious stat delivery, then encouragement",
+          "Proud but not bragging, show proof",
+          "Numbers grab attention, be specific",
+          "Authority earned through data",
+          "Research-backed, analytical tone",
+          "Results-focused, proof ready",
+          "Confident in the numbers",
+        ]
+      },
+      Challenge: {
+        templates: [
+          `I dare you to try this ${topic} method for ${randomItem(["7 days", "30 days", "1 week"])}`,
+          `Can you handle the truth about ${topic}?`,
+          `Most people can't do this ${topic} exercise. Can you?`,
+          `Try this ${topic} technique and ${randomItem(["thank me later", "watch what happens", "see for yourself"])}`,
+          `I bet you've been doing ${topic} wrong this whole time`,
+          `Take this ${topic} challenge if you're serious about results`,
+          `Prove me wrong about ${topic}. ${randomItem(["I'll wait.", "I dare you.", "Go ahead."]}`,
+          `Watch this ${topic} tip and do it TODAY`,
+          `This ${topic} test reveals everything about your approach`,
+          `Only ${randomItem(["real ones", "serious people", "the committed"])} will try this ${topic} method`,
+          `Your ${topic} game is about to level up. Ready?`,
+          `Stop scrolling and try this ${topic} hack ${randomItem(["right now", "immediately", "this second"])}`,
+          `${topic} challenge: Do this for ${randomItem(["7", "14", "30"])} days straight`,
+          `If you can't do this ${topic} exercise, you're not ready`,
+          `The ${topic} challenge that separates beginners from pros`,
+          `Try this ${topic} approach for ONE ${randomItem(["week", "day", "month"])}. Report back.`,
+          `This ${topic} test will show you exactly where you're at`,
+          `Warning: This ${topic} method is not for everyone`,
+          `Do this ${topic} thing. ${randomItem(["Now.", "Immediately.", "Don't wait."]}`,
+          `Ready to test your ${topic} skills?`,
+        ],
+        deliveries: [
+          "Playful challenge, encouraging energy",
+          "Competitive energy, friendly dare",
+          "Confident recommendation, nodding",
+          "Filter for committed people energy",
+          "Urgent call to action, leaning in",
+          "Game face on, ready to go",
+          "Pattern interrupt, grabbing attention",
+        ]
+      },
     }
 
-    // Platform-specific adjustments
-    const platformAdjustments: Record<string, string> = {
-      "Instagram Reels": "Best hooks are under 3 seconds. Use text overlay for reinforcement.",
-      "TikTok": "Hook in first 1 second. Trending sounds can boost the hook's impact.",
-      "YouTube Shorts": "Clear thumbnail-worthy frame. Hook should work with or without sound.",
-      "LinkedIn": "Professional tone but still engaging. Lead with insight over entertainment.",
-      "Twitter/X": "Text-based hooks work best. Create reply-bait with opinions or questions.",
+    // Platform-specific tips with more variety
+    const platformTips: Record<string, string[]> = {
+      "Instagram Reels": [
+        "Hook in first 3 seconds. Use text overlay for reinforcement.",
+        "Visual hook + verbal hook = unstoppable combination.",
+        "The first frame is your thumbnail. Make it count.",
+        "Start mid-action or mid-sentence for instant engagement.",
+      ],
+      "TikTok": [
+        "Hook in first 1 second. Trending sounds can boost impact.",
+        "Pattern interrupts work best on TikTok.",
+        "Green screen + hook text = high performance combo.",
+        "Start talking before you appear on screen.",
+      ],
+      "YouTube Shorts": [
+        "Clear thumbnail-worthy frame. Works with or without sound.",
+        "Front-load value - assume they'll scroll at 3 seconds.",
+        "Repeat the hook in text overlay for silent viewers.",
+        "End with a reason to check your other content.",
+      ],
+      "LinkedIn": [
+        "Professional tone but still engaging. Lead with insight.",
+        "Start with a bold statement or surprising stat.",
+        "Pattern interrupt the professional scroll.",
+        "Ask a question that makes them think.",
+      ],
+      "Twitter/X": [
+        "Text-based hooks work best. Create reply-bait.",
+        "Incomplete thought = irresistible click.",
+        "Controversial opener + thread = engagement gold.",
+        "Numbers and specifics stop the scroll.",
+      ],
     }
 
     // Select hooks based on type or mix all types
     let selectedHooks: { hook: string; delivery: string }[] = []
     
-    if (hookType && hookTemplates[hookType as keyof typeof hookTemplates]) {
-      selectedHooks = pickRandom(hookTemplates[hookType as keyof typeof hookTemplates], 10)
+    if (hookType && hookBank[hookType as keyof typeof hookBank]) {
+      const typeData = hookBank[hookType as keyof typeof hookBank]
+      const hooks = pickRandom(typeData.templates, 10)
+      selectedHooks = hooks.map(hook => ({
+        hook,
+        delivery: randomItem(typeData.deliveries)
+      }))
     } else {
       // Mix from all types
-      const allHooks = Object.values(hookTemplates).flat()
-      selectedHooks = pickRandom(allHooks, 10)
+      const allTypes = Object.keys(hookBank)
+      selectedHooks = allTypes.flatMap(type => {
+        const typeData = hookBank[type as keyof typeof hookBank]
+        const hooks = pickRandom(typeData.templates, 2)
+        return hooks.map(hook => ({
+          hook,
+          delivery: randomItem(typeData.deliveries)
+        }))
+      }).slice(0, 10)
+      selectedHooks = shuffleArray(selectedHooks)
     }
 
-    // Build the result
-    const hooksOutput = selectedHooks.map((h, i) => 
-      `${i + 1}. "${h.hook}"\n   Delivery: ${h.delivery}`
-    ).join("\n\n")
+    // Build output based on format
+    let hooksOutput = ""
 
-    const platformTip = platform && platformAdjustments[platform] 
-      ? `\nPLATFORM TIP (${platform}): ${platformAdjustments[platform]}` 
+    if (selectedFormat === "with-delivery") {
+      hooksOutput = selectedHooks.map((h, i) => 
+        `${i + 1}. "${h.hook}"\n\n   Delivery: ${h.delivery}`
+      ).join("\n\n\n")
+    } else if (selectedFormat === "quick-list") {
+      hooksOutput = selectedHooks.map((h, i) => 
+        `${i + 1}. ${h.hook}`
+      ).join("\n\n")
+      hooksOutput += "\n\n\n(Pick your favorites - delivery is everything!)"
+    } else if (selectedFormat === "categorized") {
+      const strong = selectedHooks.slice(0, 3)
+      const creative = selectedHooks.slice(3, 6)
+      const safe = selectedHooks.slice(6, 10)
+      
+      hooksOutput = `BOLD & ATTENTION-GRABBING:\n\n${strong.map((h, i) => `${i + 1}. "${h.hook}"`).join("\n\n")}\n\n\n---\n\n\nCREATIVE & UNIQUE:\n\n${creative.map((h, i) => `${i + 4}. "${h.hook}"`).join("\n\n")}\n\n\n---\n\n\nTRIED & TRUE:\n\n${safe.map((h, i) => `${i + 7}. "${h.hook}"`).join("\n\n")}`
+    } else {
+      // strategic
+      hooksOutput = selectedHooks.map((h, i) => {
+        const scrollStoppers = ["Visual pattern interrupt", "Unexpected statement", "Direct address", "Numbers/specifics", "Question that lingers"]
+        const followUps = ["...then immediately deliver value", "...pause before the reveal", "...let them lean in", "...build the tension", "...release the answer"]
+        return `${i + 1}. "${h.hook}"\n\n   Scroll-stopper: ${randomItem(scrollStoppers)}\n   Then: ${randomItem(followUps)}`
+      }).join("\n\n\n")
+    }
+
+    const platformTip = platform && platformTips[platform] 
+      ? `\n\nPLATFORM TIP (${platform}):\n${randomItem(platformTips[platform])}` 
       : ""
 
     const proTips = [
@@ -173,19 +349,31 @@ export default function HooksPage() {
       "Test multiple hooks on the same content to see what resonates with YOUR audience.",
       "The best hooks create an open loop that can only be closed by watching.",
       "Match your energy to the hook style - curiosity needs mystery, stats need confidence.",
+      "Film your hook 3 different ways. You'll know which one hits when you watch them back.",
+      "A mediocre hook with great delivery beats a great hook with boring delivery.",
     ]
 
-    const result = `10 Scroll-Stopping Hooks for "${topic}"
+    const result = `10 SCROLL-STOPPING HOOKS FOR "${topic.toUpperCase()}"
+
 
 ${hooksOutput}
 
+
 ---
+
 
 Platform: ${platform || "All platforms"}
 Hook Type: ${hookType || "Mixed styles"}
 ${platformTip}
 
-PRO TIP: ${randomItem(proTips)}`
+
+---
+
+
+PRO TIP: ${randomItem(proTips)}
+
+
+Now pick your favorite and film it today.`
 
     setResult(result)
     setLoading(false)

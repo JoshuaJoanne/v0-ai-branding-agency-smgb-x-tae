@@ -33,6 +33,11 @@ const pickRandom = <T,>(array: T[], count: number): T[] => {
   return shuffleArray(array).slice(0, count)
 }
 
+// Generate random number in range
+const randomBetween = (min: number, max: number): number => {
+  return Math.floor(Math.random() * (max - min + 1)) + min
+}
+
 export default function ContentIdeasPage() {
   const [niche, setNiche] = useState("")
   const [goal, setGoal] = useState("")
@@ -48,78 +53,124 @@ export default function ContentIdeasPage() {
 
     await new Promise((resolve) => setTimeout(resolve, 1500))
 
-    // Content idea templates by style
-    const ideaTemplates = {
-      Educational: [
-        { title: `The ${niche} mistake that's costing you [money/time/results]`, format: "Carousel or Reel", description: "Expose a common misconception with the fix" },
-        { title: `${niche} 101: Everything you need to know`, format: "Long-form carousel (10 slides)", description: "Complete beginner's guide" },
-        { title: `How to ${randomItem(["master", "understand", "finally get"])} ${niche} in ${randomItem(["5 steps", "one week", "30 days"])}`, format: "Step-by-step video", description: "Clear, actionable framework" },
-        { title: `The ${niche} framework I wish I knew ${randomItem(["5 years ago", "when I started", "sooner"])}`, format: "Talking head video", description: "Share your proven system" },
-        { title: `${randomItem(["3", "5", "7"])} ${niche} myths debunked`, format: "Carousel", description: "Myth vs. Reality format" },
-        { title: `${niche} terms explained (save this)`, format: "Carousel or Infographic", description: "Glossary-style breakdown" },
-        { title: `The science behind ${niche}`, format: "Educational video", description: "Research-backed insights" },
-        { title: `Common ${niche} questions answered`, format: "Q&A video", description: "FAQ content that ranks" },
-        { title: `${niche} tools I use daily`, format: "Quick tips video", description: "Practical recommendations" },
-        { title: `The ${niche} checklist you need`, format: "Carousel", description: "Actionable checklist format" },
-        { title: `How ${niche} actually works`, format: "Explainer video", description: "Behind-the-scenes breakdown" },
-        { title: `${niche} dos and don'ts`, format: "Split comparison", description: "What to do vs. avoid" },
-      ],
-      Entertaining: [
-        { title: `POV: You finally understand ${niche}`, format: "Trending audio Reel", description: "Relatable moment content" },
-        { title: `Things ${niche} people never say`, format: "Comedy sketch", description: "Industry humor" },
-        { title: `${niche} expectations vs reality`, format: "Split-screen comparison", description: "The funny truth" },
-        { title: `When someone asks about ${niche}...`, format: "Reaction video", description: "Relatable response content" },
-        { title: `${niche} in ${randomItem(["60 seconds", "under a minute", "one breath"])}`, format: "Fast-paced Reel", description: "Challenge yourself" },
-        { title: `Rating ${niche} advice I found online`, format: "Review/reaction", description: "Commentary content" },
-        { title: `Day in the life: ${niche} edition`, format: "Vlog style", description: "Behind the scenes reality" },
-        { title: `${niche} bingo - how many can you check?`, format: "Interactive post", description: "Engagement driver" },
-        { title: `Things I'd never do in ${niche}`, format: "Storytime", description: "Hot takes with humor" },
-        { title: `${niche} stereotypes - are they true?`, format: "Commentary", description: "Playful industry analysis" },
-        { title: `If ${niche} was a person...`, format: "Character sketch", description: "Personification content" },
-        { title: `The ${niche} struggle is real`, format: "Relatable Reel", description: "Community bonding content" },
-      ],
-      Inspirational: [
-        { title: `My ${niche} journey: From ${randomItem(["zero", "nothing", "rock bottom"])} to ${randomItem(["here", "now", "success"])}`, format: "Personal story Reel", description: "Transformation narrative" },
-        { title: `The ${niche} lesson that changed everything`, format: "Talking head video", description: "Pivotal moment story" },
-        { title: `Why I never gave up on ${niche}`, format: "Storytime", description: "Persistence narrative" },
-        { title: `${niche} proof: What's possible when you commit`, format: "Results showcase", description: "Inspiring transformation" },
-        { title: `The moment I knew ${niche} was for me`, format: "Personal narrative", description: "Origin story content" },
-        { title: `${randomItem(["6 months", "1 year", "2 years"])} of ${niche}: What I've learned`, format: "Reflection video", description: "Journey update" },
-        { title: `To everyone starting in ${niche}...`, format: "Advice video", description: "Letter to beginners" },
-        { title: `The ${niche} mindset nobody talks about`, format: "Mindset content", description: "Mental game insights" },
-        { title: `What ${niche} taught me about life`, format: "Philosophical content", description: "Deeper lessons" },
-        { title: `The ${niche} failure that became my biggest win`, format: "Redemption story", description: "Failure-to-success arc" },
-        { title: `Signs you're meant for ${niche}`, format: "List video", description: "Validation content" },
-        { title: `The future of ${niche} (and your role in it)`, format: "Vision casting", description: "Inspiring possibilities" },
-      ],
-      "Behind-the-scenes": [
-        { title: `A day in my ${niche} life`, format: "Vlog style", description: "Raw, authentic content" },
-        { title: `How I actually ${randomItem(["do", "approach", "handle"])} ${niche}`, format: "Process video", description: "Real workflow reveal" },
-        { title: `${niche} setup tour`, format: "Tour video", description: "Show your environment" },
-        { title: `Making ${niche} content: Behind the scenes`, format: "Meta content", description: "Content about content" },
-        { title: `The ${niche} process nobody shows you`, format: "Raw footage", description: "Unfiltered reality" },
-        { title: `${niche} workspace organization`, format: "Organization video", description: "Satisfying setup content" },
-        { title: `My ${niche} morning routine`, format: "Routine video", description: "Daily habits reveal" },
-        { title: `${niche} prep work you don't see`, format: "Behind-the-scenes", description: "The hidden effort" },
-        { title: `Real talk: ${niche} struggles`, format: "Honest conversation", description: "Vulnerability content" },
-        { title: `${niche} monthly reset`, format: "Reset/planning video", description: "Organization content" },
-        { title: `What I actually spend on ${niche}`, format: "Budget breakdown", description: "Money transparency" },
-        { title: `The ${niche} tools I can't live without`, format: "Essentials video", description: "Gear/tool showcase" },
-      ],
-      Controversial: [
-        { title: `Unpopular ${niche} opinion that needs to be said`, format: "Hot take video", description: "Stir conversation" },
-        { title: `Why most ${niche} advice is wrong`, format: "Controversial take", description: "Challenge the status quo" },
-        { title: `The ${niche} truth nobody wants to hear`, format: "Rant-style video", description: "Hard truths" },
-        { title: `Stop doing this in ${niche} (please)`, format: "Call-out content", description: "Industry critique" },
-        { title: `${niche} hot takes that might get me cancelled`, format: "Opinion piece", description: "Bold statements" },
-        { title: `Why I disagree with [popular ${niche} advice]`, format: "Counter-argument", description: "Debate content" },
-        { title: `The ${niche} industry is broken. Here's why.`, format: "Commentary", description: "Systemic critique" },
-        { title: `Overrated ${niche} things (sorry not sorry)`, format: "Hot takes list", description: "Unpopular opinions" },
-        { title: `${niche} gatekeeping needs to stop`, format: "Call to action", description: "Community commentary" },
-        { title: `The ${niche} lie everyone believes`, format: "Myth-busting", description: "Challenge assumptions" },
-        { title: `Why [popular ${niche} trend] doesn't work`, format: "Analysis", description: "Trend critique" },
-        { title: `${niche} advice I completely ignore`, format: "Contrarian content", description: "Going against the grain" },
-      ],
+    // Different output formats - the entire structure changes
+    const outputFormats = [
+      "detailed", // Title + Format + Angle + Why it works
+      "quick-fire", // Just punchy titles with emoji indicators
+      "strategic", // Title + Hook + Target emotion + Best time to post
+      "story-driven", // Title + The story behind it + Execution tip
+      "mixed" // Combination of formats for variety
+    ]
+
+    const selectedFormat = randomItem(outputFormats)
+
+    // Massive pool of idea templates by style with MULTIPLE variations
+    const ideaBank = {
+      Educational: {
+        titles: [
+          `The ${niche} mistake that's costing you ${randomItem(["money", "time", "clients", "results", "opportunities"])}`,
+          `${niche} 101: Everything you need to know ${randomItem(["(finally explained)", "in plain English", "without the jargon", ""])}`,
+          `How to ${randomItem(["master", "understand", "finally get", "actually learn", "stop struggling with"])} ${niche} in ${randomItem(["5 simple steps", "one week", "30 days", "less time than you think"])}`,
+          `The ${niche} framework I ${randomItem(["wish I knew", "discovered", "learned the hard way", "paid $5K to learn"])} ${randomItem(["5 years ago", "when I started", "sooner", "earlier"])}`,
+          `${randomBetween(3, 7)} ${niche} myths that are ${randomItem(["holding you back", "killing your results", "completely wrong", "wasting your time"])}`,
+          `${niche} terms explained ${randomItem(["(save this)", "(bookmark this one)", "in under 60 seconds", ""]}`,
+          `The science behind ${niche} ${randomItem(["(simplified)", "that nobody explains", "you need to understand", ""]}`,
+          `${randomItem(["Common", "Embarrassing", "Rookie", "Costly"])} ${niche} questions answered ${randomItem(["honestly", "without judgment", "finally", ""]}`,
+          `${niche} tools ${randomItem(["I use daily", "that changed my workflow", "worth every penny", "you're sleeping on"]}`,
+          `The ${niche} checklist ${randomItem(["you didn't know you needed", "I use every time", "that saves me hours", ""]}`,
+          `How ${niche} ${randomItem(["actually works", "really works", "works behind the scenes", "works (the real version)"]}`,
+          `${niche} dos and don'ts ${randomItem(["from someone who learned the hard way", "(real talk)", "you need to hear", ""]}`,
+          `Why ${randomItem(["most", "90%", "so many", "too many"])} people fail at ${niche}`,
+          `The ${niche} roadmap ${randomItem(["nobody gives you", "I wish existed when I started", "for complete beginners", ""]}`,
+          `${randomItem(["Stop", "Please stop", "Seriously, stop"])} doing this in ${niche}`,
+        ],
+        formats: ["Carousel (10 slides)", "Quick tips video", "Talking head explainer", "Screen recording tutorial", "Infographic post", "Voiceover with text"],
+        angles: ["Problem-solution", "Before/after comparison", "Step-by-step breakdown", "Myth vs reality", "Expert insight", "Personal experience"],
+      },
+      Entertaining: {
+        titles: [
+          `POV: You ${randomItem(["finally understand", "just discovered", "can't stop thinking about", "become obsessed with"])} ${niche}`,
+          `Things ${niche} people ${randomItem(["never say", "are tired of hearing", "wish others understood", "think but don't say"]}`,
+          `${niche} expectations vs ${randomItem(["reality", "the actual reality", "what actually happens", "real life"]}`,
+          `When someone asks ${randomItem(["about", "me about", "why I love", "to explain"])} ${niche}...`,
+          `${niche} in ${randomItem(["60 seconds", "under a minute", "one breath", "10 seconds"]}`,
+          `Rating ${niche} ${randomItem(["advice I found online", "tips from TikTok", "hacks I tried", "trends"]}`,
+          `Day in the life: ${niche} ${randomItem(["edition", "version", "energy", ""]}`,
+          `${niche} bingo - ${randomItem(["how many can you check?", "tag yourself", "be honest", "no cheating"]}`,
+          `Things I'd ${randomItem(["never do", "always do", "secretly do", "finally stopped doing"])} in ${niche}`,
+          `${niche} stereotypes - ${randomItem(["are they true?", "let's discuss", "guilty as charged", "I plead the fifth"]}`,
+          `If ${niche} was a ${randomItem(["person", "relationship", "text conversation", "group chat"]}...`,
+          `The ${niche} struggle ${randomItem(["is real", "nobody warns you about", "that keeps me up at night", ""]}`,
+          `Me explaining ${niche} to ${randomItem(["my family", "my friends", "people at parties", "anyone who will listen"]}`,
+          `${niche} ${randomItem(["red flags", "green flags", "beige flags", "plot twists"]}`,
+          `When the ${niche} ${randomItem(["hits different", "finally clicks", "goes wrong", "goes right for once"]}`,
+        ],
+        formats: ["Trending audio Reel", "Comedy sketch", "POV video", "Duet/stitch format", "Skit with characters", "Reaction video"],
+        angles: ["Relatable humor", "Industry inside jokes", "Self-deprecating comedy", "Hot takes", "Parody content", "Day-in-life comedy"],
+      },
+      Inspirational: {
+        titles: [
+          `My ${niche} journey: From ${randomItem(["zero", "nothing", "rock bottom", "complete beginner", "clueless"])} to ${randomItem(["here", "now", "where I am", "living proof"]}`,
+          `The ${niche} lesson that ${randomItem(["changed everything", "I'll never forget", "took years to learn", "nobody taught me"]}`,
+          `Why I ${randomItem(["never", "refused to", "almost", "wanted to"])} gave up on ${niche}`,
+          `${niche} proof: What's possible when you ${randomItem(["commit", "stop doubting", "actually try", "bet on yourself"]}`,
+          `The moment I knew ${niche} was ${randomItem(["for me", "my calling", "worth it", "going to change my life"]}`,
+          `${randomItem(["6 months", "1 year", "2 years", "365 days"])} of ${niche}: ${randomItem(["What I've learned", "The honest truth", "Everything changed", "No regrets"]}`,
+          `To everyone ${randomItem(["starting", "struggling with", "doubting", "afraid of"]} ${niche}...`,
+          `The ${niche} mindset ${randomItem(["nobody talks about", "that changed everything", "shift you need", "I wish I had sooner"]}`,
+          `What ${niche} taught me about ${randomItem(["life", "myself", "success", "failure", "patience"]}`,
+          `The ${niche} ${randomItem(["failure", "rejection", "setback", "mistake"])} that became my biggest ${randomItem(["win", "lesson", "turning point", "blessing"]}`,
+          `Signs ${randomItem(["you're meant for", "you belong in", "you should pursue", "you can't ignore"])} ${niche}`,
+          `The future of ${niche} ${randomItem(["(and your role in it)", "starts now", "is bright", "needs you"]}`,
+          `${randomItem(["Permission granted:", "Reminder:", "This is your sign:", "Hear me out:"]} You can do ${niche}`,
+          `The ${niche} comeback ${randomItem(["story", "era", "chapter", "season"])} nobody saw coming`,
+          `${niche} isn't just ${randomItem(["a job", "a skill", "work", "content"]} - it's ${randomItem(["freedom", "purpose", "everything", "who I am"]}`,
+        ],
+        formats: ["Personal story Reel", "Talking head video", "Montage with voiceover", "Letter format", "Before/after transformation", "Reflection video"],
+        angles: ["Personal transformation", "Overcoming obstacles", "Unexpected lessons", "Gratitude reflection", "Future vision", "Permission giving"],
+      },
+      "Behind-the-scenes": {
+        titles: [
+          `A ${randomItem(["real", "raw", "unfiltered", "honest"])} day in my ${niche} life`,
+          `How I ${randomItem(["actually", "really", "honestly", "truly"])} ${randomItem(["do", "approach", "handle", "manage"])} ${niche}`,
+          `My ${niche} ${randomItem(["setup", "workspace", "workflow", "system"])} ${randomItem(["tour", "reveal", "breakdown", ""]}`,
+          `Making ${niche} content: ${randomItem(["Behind the scenes", "The real version", "What you don't see", "Unedited"]}`,
+          `The ${niche} process ${randomItem(["nobody shows you", "I hide from camera", "that's actually messy", "behind the perfect posts"]}`,
+          `${niche} ${randomItem(["workspace", "setup", "workflow", "routine"])} organization ${randomItem(["(finally)", "that took 2 years", "after the chaos", ""]}`,
+          `My ${randomItem(["chaotic", "realistic", "actual", "messy"])} ${niche} ${randomItem(["morning", "work", "creative", "daily"]} routine`,
+          `${niche} ${randomItem(["prep work", "preparation", "groundwork", "foundation"]} ${randomItem(["you never see", "nobody talks about", "that makes it work", ""]}`,
+          `Real talk: ${niche} ${randomItem(["struggles", "challenges", "hard parts", "reality"]} ${randomItem(["nobody shows", "I hide", "behind the highlight reel", ""]}`,
+          `My ${niche} ${randomItem(["monthly reset", "weekly review", "planning session", "organization day"]}`,
+          `What I ${randomItem(["actually spend on", "invest in", "budget for", "pay for"])} ${niche}`,
+          `The ${niche} ${randomItem(["tools", "equipment", "resources", "essentials"])} I ${randomItem(["can't live without", "use every day", "recommend to everyone", "wish I bought sooner"]}`,
+          `${randomItem(["Honest", "Transparent", "Real", "Raw"])} ${niche} ${randomItem(["income report", "numbers breakdown", "behind the scenes", "truth"]}`,
+          `What ${niche} ${randomItem(["really looks like", "looks like at 2am", "looks like off camera", "is actually like"]}`,
+          `The ${niche} ${randomItem(["fails", "mistakes", "bloopers", "outtakes"])} you never see`,
+        ],
+        formats: ["Vlog style", "Day-in-life", "Tour video", "Time-lapse", "Raw footage", "Commentary over B-roll"],
+        angles: ["Authentic glimpse", "Process reveal", "Workspace tour", "Routine breakdown", "Tool showcase", "Money transparency"],
+      },
+      Controversial: {
+        titles: [
+          `${randomItem(["Unpopular", "Controversial", "Hot", "Spicy"])} ${niche} opinion that ${randomItem(["needs to be said", "might get me cancelled", "nobody agrees with", "I'm tired of hiding"]}`,
+          `Why ${randomItem(["most", "almost all", "90% of", "so much"])} ${niche} advice is ${randomItem(["wrong", "outdated", "garbage", "keeping you stuck"]}`,
+          `The ${niche} truth ${randomItem(["nobody wants to hear", "that hurts", "I avoided for years", "we need to discuss"]}`,
+          `${randomItem(["Stop", "Please stop", "I'm begging you to stop", "Can we stop"])} doing this in ${niche}`,
+          `${niche} hot takes that ${randomItem(["might get me cancelled", "I stand by", "you'll either love or hate", "need to be said"]}`,
+          `Why I ${randomItem(["disagree with", "stopped following", "ignore", "question"])} [popular ${niche} advice]`,
+          `The ${niche} industry is ${randomItem(["broken", "lying to you", "not what it seems", "hiding something"]}. ${randomItem(["Here's why.", "Let's discuss.", "Fight me.", "Change my mind."]}`,
+          `${randomItem(["Overrated", "Overhyped", "Overpriced", "Unnecessary"])} ${niche} things ${randomItem(["(sorry not sorry)", "I said what I said", "fight me", ""]}`,
+          `${niche} gatekeeping ${randomItem(["needs to stop", "is killing the industry", "we need to talk about", "I'm calling out"]}`,
+          `The ${niche} ${randomItem(["lie", "myth", "misconception", "delusion"])} ${randomItem(["everyone believes", "I used to believe", "that's holding you back", "we need to debunk"]}`,
+          `Why [popular ${niche} trend] ${randomItem(["doesn't work", "is a waste of time", "isn't for everyone", "needs context"]}`,
+          `${niche} advice I ${randomItem(["completely ignore", "refuse to follow", "stopped believing", "think is overrated"]}`,
+          `The ${niche} conversation nobody's ${randomItem(["having", "brave enough to have", "willing to start", "ready for"]}`,
+          `I'm ${randomItem(["done", "tired", "over", "finished"]]} pretending ${niche} is ${randomItem(["easy", "glamorous", "for everyone", "what it looks like online"]}`,
+          `${randomItem(["Calling out", "Exposing", "Addressing", "Finally talking about"])} ${niche} ${randomItem(["BS", "problems", "toxicity", "issues"]}`,
+        ],
+        formats: ["Hot take video", "Commentary with receipts", "Rant-style", "Debate format", "Storytime expose", "Reaction to bad advice"],
+        angles: ["Industry critique", "Myth busting", "Unpopular opinions", "Calling out problems", "Counter-argument", "Hard truths"],
+      },
     }
 
     // Goal-specific modifications
@@ -131,53 +182,145 @@ export default function ContentIdeasPage() {
       "generate leads": "Offer value that leads to your services/products",
     }
 
-    // Tone adjustments
-    const toneAdjustments: Record<string, string> = {
-      Professional: "Keep it polished and industry-appropriate",
-      "Casual & friendly": "Be conversational and relatable",
-      "Bold & confident": "Take strong stances and own your opinions",
-      Empathetic: "Connect emotionally and show understanding",
-      Humorous: "Add wit and personality throughout",
+    // Tone adjustments with actual tone indicators
+    const toneIndicators: Record<string, string[]> = {
+      Professional: ["polished delivery", "industry expertise", "credible presentation", "authoritative tone"],
+      "Casual & friendly": ["conversational vibe", "like talking to a friend", "approachable energy", "relaxed delivery"],
+      "Bold & confident": ["strong opinions", "unapologetic stance", "direct communication", "no sugarcoating"],
+      Empathetic: ["understanding approach", "emotional connection", "supportive tone", "validation-focused"],
+      Humorous: ["comedic timing", "witty delivery", "playful energy", "entertainment value"],
     }
 
     // Select ideas based on style
-    const selectedStyle = style || randomItem(Object.keys(ideaTemplates))
-    const styleIdeas = ideaTemplates[selectedStyle as keyof typeof ideaTemplates] || ideaTemplates.Educational
+    const selectedStyle = style || randomItem(Object.keys(ideaBank))
+    const styleData = ideaBank[selectedStyle as keyof typeof ideaBank] || ideaBank.Educational
     
-    // Also mix in ideas from other styles for variety
-    const otherStyles = Object.keys(ideaTemplates).filter(s => s !== selectedStyle)
-    const otherIdeas = otherStyles.flatMap(s => 
-      pickRandom(ideaTemplates[s as keyof typeof ideaTemplates], 2)
+    // Get style-specific ideas
+    const styleIdeas = pickRandom(styleData.titles, 6)
+    
+    // Mix in ideas from other styles for variety
+    const otherStyles = Object.keys(ideaBank).filter(s => s !== selectedStyle)
+    const otherIdeas = pickRandom(
+      otherStyles.flatMap(s => ideaBank[s as keyof typeof ideaBank].titles),
+      4
     )
     
-    const allIdeas = [...styleIdeas, ...otherIdeas]
-    const selectedIdeas = pickRandom(allIdeas, 10)
+    const allIdeas = shuffleArray([...styleIdeas, ...otherIdeas]).slice(0, 10)
+    const allFormats = [...styleData.formats, "Short-form video", "Long-form content", "Interactive poll"]
+    const allAngles = [...styleData.angles, "Unique perspective", "Personal take", "Community discussion"]
 
-    // Build output
-    const ideasOutput = selectedIdeas.map((idea, i) => 
-      `${i + 1}. "${idea.title}"\n   Format: ${idea.format}\n   Angle: ${idea.description}`
-    ).join("\n\n")
+    // Build output based on format
+    let ideasOutput = ""
+    
+    if (selectedFormat === "detailed") {
+      ideasOutput = allIdeas.map((idea, i) => {
+        const format = randomItem(allFormats)
+        const angle = randomItem(allAngles)
+        return `${i + 1}. ${idea}\n\n   Format: ${format}\n   Angle: ${angle}`
+      }).join("\n\n\n")
+    } else if (selectedFormat === "quick-fire") {
+      const emojis = ["🔥", "💡", "⚡", "🎯", "💪", "🚀", "✨", "💎", "🎬", "📈"]
+      ideasOutput = allIdeas.map((idea, i) => {
+        return `${emojis[i]} ${idea}`
+      }).join("\n\n")
+      ideasOutput += "\n\n\n(Pick your favorites and run with them!)"
+    } else if (selectedFormat === "strategic") {
+      const emotions = ["Curiosity", "FOMO", "Validation", "Hope", "Frustration relief", "Inspiration", "Entertainment", "Connection"]
+      const times = ["Monday morning", "Mid-week", "Weekend", "Evening", "Lunch break", "Any time", "Peak hours", "Off-peak for testing"]
+      ideasOutput = allIdeas.map((idea, i) => {
+        const emotion = randomItem(emotions)
+        const time = randomItem(times)
+        const hooks = [
+          `Open with a question`,
+          `Start with "Nobody talks about..."`,
+          `Lead with a bold statement`,
+          `Begin with your story`,
+          `Hit them with a stat`,
+        ]
+        return `${i + 1}. ${idea}\n\n   Hook approach: ${randomItem(hooks)}\n   Target emotion: ${emotion}\n   Best posted: ${time}`
+      }).join("\n\n\n")
+    } else if (selectedFormat === "story-driven") {
+      ideasOutput = allIdeas.map((idea, i) => {
+        const stories = [
+          `Share the moment this clicked for you`,
+          `Tell the story of your biggest fail with this`,
+          `Reveal what you wish you knew earlier`,
+          `Connect it to a personal experience`,
+          `Explain why this matters to you specifically`,
+        ]
+        const tips = [
+          `Film it in one take for authenticity`,
+          `Use trending audio to boost reach`,
+          `Add text overlays for scroll-stopping`,
+          `Keep it under 30 seconds`,
+          `End with a question to drive comments`,
+        ]
+        return `${i + 1}. ${idea}\n\n   The story: ${randomItem(stories)}\n   Execution tip: ${randomItem(tips)}`
+      }).join("\n\n\n")
+    } else {
+      // Mixed format - different structure for each
+      const formats = [
+        (idea: string, i: number) => `${i + 1}. ${idea}\n\n   Format: ${randomItem(allFormats)}`,
+        (idea: string, i: number) => `${i + 1}. 🎯 ${idea}`,
+        (idea: string, i: number) => `${i + 1}. ${idea}\n\n   Best for: ${goal || "general growth"}`,
+        (idea: string, i: number) => `${i + 1}. ${idea}\n\n   Angle: ${randomItem(allAngles)}\n   Why it works: Taps into ${randomItem(["curiosity", "relatability", "aspiration", "entertainment"])}`,
+        (idea: string, i: number) => `${i + 1}. ${idea}`,
+      ]
+      ideasOutput = allIdeas.map((idea, i) => {
+        const formatFn = randomItem(formats)
+        return formatFn(idea, i)
+      }).join("\n\n\n")
+    }
 
-    const goalTip = goal && goalModifiers[goal] ? `\nGOAL TIP (${goal}): ${goalModifiers[goal]}` : ""
-    const toneTip = tone && toneAdjustments[tone] ? `\nTONE TIP (${tone}): ${toneAdjustments[tone]}` : ""
+    const goalTip = goal && goalModifiers[goal] 
+      ? `\nGOAL ALIGNMENT: ${goalModifiers[goal]}` 
+      : ""
+    
+    const toneTip = tone && toneIndicators[tone] 
+      ? `\nTONE REMINDER: ${randomItem(toneIndicators[tone])}` 
+      : ""
 
-    const result = `Here are 10 viral content ideas for your ${niche} brand:
+    const proTips = [
+      "Your best content idea is the one you actually make. Start with your favorite, not the 'best' one.",
+      "Repurpose winners across formats - a carousel that works becomes a video, a thread, a story series.",
+      "Ideas are free. Execution is everything. Pick one and post it today.",
+      "The algorithm rewards consistency. One good post per day beats one perfect post per week.",
+      "Save your unused ideas. Your next viral post might be sitting in your drafts.",
+      "Test hooks before fully producing - sometimes the hook IS the content.",
+      "Your audience tells you what to make more of. Watch your comments and DMs.",
+      "The best ideas come from real conversations. Screenshot questions you get and turn them into content.",
+    ]
+
+    const closingLine = randomItem([
+      "Now stop planning and start creating.",
+      "Pick one. Make it. Post it. Repeat.",
+      "Your content calendar just got a whole lot easier.",
+      "Time to turn these ideas into engagement.",
+      "Your next viral post is in this list somewhere.",
+      "The only bad content is the content you never make.",
+    ])
+
+    const result = `10 CONTENT IDEAS FOR ${niche.toUpperCase()}
+
 
 ${ideasOutput}
 
+
 ---
 
-Style: ${selectedStyle}
-Tone: ${tone || "Adaptable"}
+
+PRIMARY STYLE: ${selectedStyle}
+CONTENT TONE: ${tone || "Flexible"}
 ${goalTip}${toneTip}
 
-PRO TIP: ${randomItem([
-      "Post your best content idea first - don't save it. Create momentum.",
-      "Repurpose winners. If one format works, try the same idea in different formats.",
-      "The best content ideas come from your audience's actual questions and problems.",
-      "Test 2-3 ideas per week and double down on what works.",
-      "Mix educational and entertaining content for the best engagement balance.",
-    ])}`
+
+---
+
+
+PRO TIP: ${randomItem(proTips)}
+
+
+${closingLine}`
 
     setResult(result)
     setLoading(false)
