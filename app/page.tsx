@@ -108,16 +108,15 @@ export default function Home() {
 
       {/* Hero Section */}
       <section className="container mx-auto px-4 py-12 md:py-16 text-center">
-        <h1 className="text-4xl md:text-5xl lg:text-6xl font-display mb-6 tracking-tight text-balance uppercase leading-tight font-bold">
-          <span className="text-black">Build Your </span>
-          <span className="text-[#FF58C9] underline decoration-2 underline-offset-4">Brand</span>
-          <span className="text-black">.</span>
+        <h1 className="text-4xl md:text-5xl lg:text-6xl font-display mb-6 tracking-tight text-balance uppercase leading-tight">
+          <span className="text-black font-bold">Build Your </span>
+          <span className="text-[#FF58C9] font-bold underline decoration-[3px] underline-offset-4">Brand</span>
+          <span className="text-black font-bold">.</span>
           <br />
-          <span className="text-black">Convert More.</span>
+          <span className="text-black font-bold">Convert More.</span>
           <br />
-          <span className="text-black">Create </span>
-          <span className="text-[#FF58C9] italic">Faster</span>
-          <span className="text-[#FF58C9]">!</span>
+          <span className="text-black font-bold">Create </span>
+          <span className="text-[#FF58C9] italic font-bold">Faster!</span>
         </h1>
         
         <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary text-foreground/70 text-sm mb-8">
