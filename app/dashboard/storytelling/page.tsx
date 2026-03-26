@@ -16,511 +16,321 @@ import { BookOpen, Copy, Check, Loader2 } from "lucide-react"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 
 // Utility functions
-const shuffleArray = <T,>(array: T[]): T[] => {
-  const shuffled = [...array]
-  for (let i = shuffled.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]]
-  }
-  return shuffled
-}
-
 const randomItem = <T,>(array: T[]): T => {
   return array[Math.floor(Math.random() * array.length)]
 }
 
-const pickRandom = <T,>(array: T[], count: number): T[] => {
-  return shuffleArray(array).slice(0, count)
+// GENERATOR PURPOSE: Turn ideas into relatable, engaging story-based content
+// Focus on experience, not teaching. Must feel real and human. Natural flow.
+// NO forced structure, NO generic lessons
+
+// Generate story based on transformation, struggle, and tone
+function generateStory(transformation: string, struggle: string, tone: string): string {
+  const hasStruggle = struggle && struggle.trim().length > 0
+  const struggleText = hasStruggle ? struggle : "figuring it all out"
+  
+  // Tone controls the entire feel - no mixing
+  switch (tone) {
+    case "Raw & Honest":
+      return generateRawStory(transformation, struggleText)
+    case "Inspirational":
+      return generateInspirationalStory(transformation, struggleText)
+    case "Conversational":
+      return generateConversationalStory(transformation, struggleText)
+    case "Dramatic":
+      return generateDramaticStory(transformation, struggleText)
+    default:
+      return generateConversationalStory(transformation, struggleText)
+  }
 }
 
-// Strategic story analysis
-function analyzeStoryStrategy(transformation: string, struggle: string, format: string) {
-  const transformLower = transformation.toLowerCase()
+// Raw & Honest - vulnerable, unfiltered, real
+function generateRawStory(transformation: string, struggle: string): string {
+  const stories = [
+    `I need to be honest about ${transformation}.
+
+It wasn't pretty. It wasn't some Instagram highlight reel moment.
+
+I was ${struggle}. Really struggling. The kind where you question everything and wonder if you're wasting your time.
+
+There were days I wanted to quit. Not dramatically - just quietly. Stop trying. Go back to how things were.
+
+But I didn't.
+
+Not because I was motivated or had some breakthrough moment. I just... kept going. Out of stubbornness more than anything.
+
+And somewhere along the way, things started clicking.
+
+Not all at once. Slowly. Messily. With plenty of setbacks mixed in.
+
+Now I look back and barely recognize where I started.
+
+${transformation} wasn't the goal I thought it was. It was just the first step toward something bigger I couldn't see yet.`,
+
+    `Here's the truth about ${transformation} nobody tells you:
+
+It's lonely.
+
+When you're ${struggle}, everyone has advice. When you're making progress, people assume you've got it figured out.
+
+Neither is true.
+
+The middle part - the part where you're trying and failing and trying again - that's the part you do alone.
+
+I spent months there. Questioning everything. Wondering if I was making progress or just spinning my wheels.
+
+Turns out that feeling never fully goes away. You just learn to move forward with it.
+
+${transformation} taught me more about myself than I expected. Not all of it comfortable.
+
+But real? Yeah. It was real.`,
+
+    `Can I share something vulnerable?
+
+${transformation} almost broke me.
+
+I know that sounds dramatic. But ${struggle} was harder than I let anyone see.
+
+I kept showing up online like everything was fine. Meanwhile I was falling apart behind the scenes.
+
+The turning point wasn't some inspiring moment. It was hitting rock bottom and realizing I had two choices: quit or change my approach.
+
+I chose to change.
+
+Not my goals. Not my dreams. My approach. How I was doing things wasn't working, and pretending otherwise was making it worse.
+
+That shift changed everything.
+
+${transformation} happened after that. But the real transformation was internal.`
+  ]
   
-  // Determine story type
-  const isFinancial = /money|income|salary|business|revenue|client|sales|k\b|figure/.test(transformLower)
-  const isHealth = /weight|fitness|health|body|pounds|kg|fat|muscle|workout/.test(transformLower)
-  const isCareer = /job|career|business|quit|promotion|role|position|company/.test(transformLower)
-  const isPersonal = /confidence|mindset|relationship|happy|peace|anxiety|fear/.test(transformLower)
+  return randomItem(stories)
+}
+
+// Inspirational - hopeful, forward-looking, empowering
+function generateInspirationalStory(transformation: string, struggle: string): string {
+  const stories = [
+    `A year ago, ${transformation} felt like a dream.
+
+I was ${struggle}. Every day felt like an uphill climb with no end in sight.
+
+But here's what I've learned:
+
+Progress isn't always visible. Some days you're planting seeds. Some days you're pulling weeds. Some days you're just surviving.
+
+All of it counts.
+
+The person you become while pursuing something matters as much as achieving it.
+
+I didn't just reach ${transformation}. I became someone capable of maintaining it.
+
+That's the part nobody tells you about transformation - it changes who you are, not just what you have.
+
+And that version of yourself? Worth every hard day.`,
+
+    `If you're in the middle of ${struggle} right now, I see you.
+
+I was there. For longer than I'd like to admit.
+
+${transformation} felt impossible. Like something that happened to other people, not me.
+
+But here's what I wish someone told me then:
+
+Your timeline is your timeline. Comparison will steal your joy and slow your progress. The only person you need to be better than is who you were yesterday.
+
+Small steps still get you there. Imperfect action beats perfect planning. Showing up counts, even when you don't feel like it.
+
+You're closer than you think. Keep going.
+
+${transformation} is waiting for you on the other side of consistency.`,
+
+    `${transformation} didn't happen overnight.
+
+It was hundreds of small decisions while ${struggle}.
+
+Deciding to keep going when I wanted to quit.
+Choosing consistency over perfection.
+Taking action before I felt ready.
+
+None of those moments felt significant at the time.
+
+Looking back, they were everything.
+
+Your journey to ${transformation} - whatever that looks like for you - is made of the same small decisions.
+
+The daily choice to show up matters more than any single breakthrough.
+
+Trust the process. Trust yourself. The results will follow.`
+  ]
   
-  let storyStrategy = ""
-  let audienceInsight = ""
-  let emotionalArc = ""
+  return randomItem(stories)
+}
+
+// Conversational - casual, relatable, like talking to a friend
+function generateConversationalStory(transformation: string, struggle: string): string {
+  const stories = [
+    `Okay so I have to tell you about ${transformation}.
+
+Because I was definitely ${struggle}. Like, struggling struggling.
+
+And I kept seeing people online making it look easy and thinking "what am I doing wrong?"
+
+Turns out? Everyone's figuring it out as they go. Nobody has it all together.
+
+The people who succeed aren't smarter or luckier. They just don't quit.
+
+That's really it. That's the whole secret.
+
+I wish someone had told me that earlier. Would've saved me a lot of comparison spirals.
+
+Anyway, ${transformation} happened. Not because I had some magic formula. Because I kept showing up.
+
+You can too.`,
+
+    `So here's a story I don't usually share.
+
+Before ${transformation}, I was ${struggle}. Bad.
+
+Not the cute "hustle culture" kind of struggling. The "questioning all my life choices" kind.
+
+I tried everything. Read all the books. Followed all the advice. Nothing was working.
+
+Then one day I just... stopped trying to do it "right" and started doing what felt natural.
+
+That's when things started clicking.
+
+Not immediately. But gradually. In ways I couldn't have predicted.
+
+${transformation} wasn't the goal anymore. It was just what happened when I stopped fighting against myself.
+
+Weird how that works, right?`,
+
+    `Real talk about ${transformation}:
+
+I had no idea what I was doing for most of it.
+
+Like, ${struggle} was real. And I was basically just throwing spaghetti at the wall seeing what stuck.
+
+Some things worked. Most didn't. I adjusted and kept going.
+
+That's literally it. There's no secret formula.
+
+The people crushing it at ${transformation}? They failed more than you. They just didn't broadcast it.
+
+So if you're in the messy middle right now, feeling like everyone else has it figured out except you?
+
+They don't. We're all winging it.
+
+Keep going. You'll figure it out too.`
+  ]
   
-  if (isFinancial) {
-    storyStrategy = "Financial transformations need specificity to be credible. Include actual numbers and timeframes. Show the emotional toll, not just the financial one."
-    audienceInsight = "Your audience wants to believe it's possible for them. Emphasize the 'average person' parts of your journey, not just the wins."
-    emotionalArc = "Start with desperation/fear, move through doubt, land on freedom and possibility."
-  } else if (isHealth) {
-    storyStrategy = "Health stories resonate when they go beyond the physical. What changed mentally? Emotionally? That's the real transformation."
-    audienceInsight = "Most people have tried and failed multiple times. Acknowledge this. Show why THIS time was different."
-    emotionalArc = "Start with shame/frustration, move through small wins, land on self-acceptance and strength."
-  } else if (isCareer) {
-    storyStrategy = "Career stories work best when they reveal the invisible struggles. The self-doubt, imposter syndrome, fear of failure."
-    audienceInsight = "Your audience is likely stuck and afraid to make a move. Give them permission to take the leap."
-    emotionalArc = "Start with feeling trapped, move through uncertainty, land on purpose and fulfillment."
-  } else if (isPersonal) {
-    storyStrategy = "Personal growth stories need vulnerability to land. The more specific and honest, the more universal they feel."
-    audienceInsight = "Personal transformation stories attract people at rock bottom. Speak directly to that pain."
-    emotionalArc = "Start with isolation/struggle, move through breakthrough moments, land on peace and self-awareness."
-  } else {
-    storyStrategy = "Your transformation story is unique. Focus on the specific moment everything changed - that's your hook."
-    audienceInsight = "People remember stories that make them feel something. Don't hold back on the emotions."
-    emotionalArc = "Start with the problem at its peak, move through the turning point, land on transformation."
-  }
+  return randomItem(stories)
+}
+
+// Dramatic - cinematic, emotional, scene-setting
+function generateDramaticStory(transformation: string, struggle: string): string {
+  const stories = [
+    `The moment I knew everything had to change:
+
+3am. Staring at the ceiling. ${struggle} weighing on me like concrete.
+
+I'd been here before. Too many times to count.
+
+Something was different that night though. Not inspiration. Not motivation.
+
+Exhaustion. I was tired of being tired.
+
+That's when I made a decision. Not a dramatic one. A quiet one.
+
+Tomorrow would be different. Not because I'd have more energy or more answers. Because I'd stop waiting for those things.
+
+From that moment, everything shifted.
+
+Not immediately. But irreversibly.
+
+${transformation} started that night. In the dark. With nothing but a decision.`,
+
+    `They say transformation happens in moments.
+
+Mine happened in a parking lot.
+
+I'd just failed at something I'd been ${struggle} for months. Sitting in my car, not ready to go home and explain why.
+
+That's when it hit me.
+
+I wasn't failing because I wasn't good enough. I was failing because I was playing small. Half-committed. One foot in, one foot out.
+
+The version of myself capable of ${transformation} didn't exist yet. I had to build that person first.
+
+So I did.
+
+Not all at once. Piece by piece. Decision by decision.
+
+The parking lot version of me wouldn't recognize who I am now.
+
+And that's exactly the point.`,
+
+    `Picture this:
+
+One year ago. ${struggle}. Wondering if I'd ever figure it out.
+
+The gap between where I was and where I wanted to be felt impossible.
+
+Every morning I'd wake up with good intentions. Every night I'd go to bed disappointed in myself.
+
+Then something broke.
+
+Not in a bad way. The part of me that kept accepting mediocrity. The voice that said "good enough" when it wasn't.
+
+That break was the beginning of ${transformation}.
+
+It hurt. Growth always does.
+
+But on the other side of that pain was someone I'm proud to be.
+
+Someone who doesn't just dream about ${transformation}.
+
+Someone who lives it.`
+  ]
   
-  // Format-specific guidance
-  let formatGuidance = ""
-  if (format === "Video/Reel") {
-    formatGuidance = "For video: Hook in first 2 seconds, maintain eye contact, let pauses land. Show emotion on your face - viewers mirror what they see."
-  } else if (format === "Carousel") {
-    formatGuidance = "For carousel: One story beat per slide. End each slide with a hook for the next. Save the transformation reveal for slide 6-8."
-  } else if (format === "Long-form post") {
-    formatGuidance = "For long-form: Hook first line. Use short paragraphs and white space. Build tension before the breakthrough."
-  } else if (format === "Thread") {
-    formatGuidance = "For threads: Each tweet must stand alone AND drive to the next. The turning point tweet should be the most shareable."
-  }
-  
-  return {
-    storyStrategy,
-    audienceInsight,
-    emotionalArc,
-    formatGuidance,
-    storyType: isFinancial ? "Financial" : isHealth ? "Health" : isCareer ? "Career" : isPersonal ? "Personal Growth" : "General"
-  }
+  return randomItem(stories)
 }
 
 export default function StorytellingPage() {
   const [transformation, setTransformation] = useState("")
   const [struggle, setStruggle] = useState("")
-  const [lesson, setLesson] = useState("")
-  const [format, setFormat] = useState("")
+  const [tone, setTone] = useState("")
   const [result, setResult] = useState("")
   const [loading, setLoading] = useState(false)
   const [copied, setCopied] = useState(false)
 
-  const generateStory = async () => {
+  const handleGenerate = async () => {
     if (!transformation) return
     setLoading(true)
 
     await new Promise((resolve) => setTimeout(resolve, 1500))
 
-    // Strategic analysis
-    const strategy = analyzeStoryStrategy(transformation, struggle, format)
+    const selectedTone = tone || "Conversational"
+    const story = generateStory(transformation, struggle, selectedTone)
 
-    // Different story structures for variety
-    const storyStructures = ["classic", "in-medias-res", "lesson-first", "conversational", "cinematic"]
-    const selectedStructure = randomItem(storyStructures)
-
-    // Dynamic story elements - massive variation pools
-    const emotionalStates = [
-      "the weight of failure crushing my chest",
-      "complete overwhelm clouding every decision",
-      "paralyzing doubt that kept me frozen",
-      "crushing anxiety about the future",
-      "suffocating pressure from every direction",
-      "endless frustration at my own limitations",
-      "bone-deep exhaustion that never lifted",
-      "the constant hum of inadequacy",
-      "fear that I was running out of time",
-      "the loneliness of struggling in silence",
-    ]
-
-    const failedAttempts = [
-      `Following every ${randomItem(["guru's", "expert's", "influencer's"])} advice blindly`,
-      `Reading ${randomItem(["book after book", "countless articles", "every course I could find"])} without action`,
-      `Copying what ${randomItem(["seemed to work", "looked good", "everyone else was doing"])} for others`,
-      `Trying to do ${randomItem(["everything at once", "too much too fast", "it all myself"])}`,
-      `Waiting for the ${randomItem(["perfect moment", "right time", "stars to align"])}`,
-      `Overthinking ${randomItem(["every decision", "every move", "instead of doing"])}`,
-      `Seeking ${randomItem(["validation", "permission", "approval"])} instead of results`,
-      `Chasing ${randomItem(["shortcuts", "hacks", "quick fixes"])} that led nowhere`,
-      `Blaming ${randomItem(["circumstances", "timing", "others"])} for my lack of progress`,
-      `Comparing myself to ${randomItem(["people 10 years ahead", "highlight reels", "impossible standards"])}`,
-    ]
-
-    const turningPoints = [
-      `Then something shifted.`,
-      `But then, everything changed.`,
-      `That's when it hit me.`,
-      `The breakthrough came unexpectedly.`,
-      `One conversation changed my trajectory.`,
-      `A single realization rewired my thinking.`,
-      `And then the light bulb moment happened.`,
-      `What happened next surprised even me.`,
-      `Then I reached my breaking point.`,
-      `Something inside me finally snapped.`,
-      `I woke up one day and knew things had to change.`,
-      `The moment of clarity came out of nowhere.`,
-    ]
-
-    const realizations = [
-      "I was solving the wrong problem entirely",
-      "I had been focusing on symptoms, not root causes",
-      "My biggest obstacle was my own limiting beliefs",
-      "Success wasn't about adding more, but subtracting",
-      "The answers were always inside me, just buried",
-      "I needed to unlearn before I could learn",
-      "My approach was fundamentally flawed",
-      "I was my own biggest barrier",
-      "I was playing by rules that didn't serve me",
-      "I had been listening to the wrong voices",
-      "I was overthinking what should be simple",
-      "The path forward was actually obvious all along",
-    ]
-
-    const changeActions = [
-      `I stopped ${randomItem(["trying to be perfect", "waiting for permission", "caring what others thought"])} and started ${randomItem(["taking imperfect action", "trusting my instincts", "betting on myself"])}`,
-      `I ${randomItem(["simplified everything", "cut out the noise", "focused on one thing"])} and ${randomItem(["committed fully", "went all in", "stopped looking back"])}`,
-      `I ${randomItem(["asked for help", "found a mentor", "joined a community"])} and ${randomItem(["everything accelerated", "the fog lifted", "suddenly it clicked"])}`,
-      `I ${randomItem(["changed my environment", "removed toxic inputs", "rebuilt from scratch"])} and ${randomItem(["growth followed naturally", "progress became inevitable", "momentum took over"])}`,
-    ]
-
-    const lessons = [
-      "The biggest obstacles aren't external. They're the stories we tell ourselves about what's possible.",
-      "Change doesn't require perfection. It requires commitment to imperfect action.",
-      "Your past doesn't define your future. Your decisions do.",
-      "The path forward is rarely straight, but it's always forward.",
-      "What feels like an ending is often just the beginning in disguise.",
-      "Growth happens in the discomfort. Embrace it.",
-      "You don't have to have it all figured out. You just have to start.",
-      "The only failure is giving up. Everything else is feedback.",
-      "Your timeline is your timeline. Stop comparing.",
-      "The thing you're avoiding is probably the thing you need most.",
-      "Consistency beats intensity every single time.",
-      "Who you become matters more than what you achieve.",
-    ]
-
-    const ctaOptions = [
-      "If this resonates, drop a comment. I'd love to hear your story.",
-      "Which part hit you the hardest? Let me know below.",
-      "Save this for when you need a reminder that change is possible.",
-      "Share this with someone who needs to hear it today.",
-      "Tag someone on this same journey.",
-      "What's your story? I want to hear it.",
-      "Follow for more real talk about transformation.",
-      "DM me if you're ready to start your own journey.",
-      "Leave a comment if you've felt this way.",
-      "Your story matters too. Share it below.",
-    ]
-
-    // Format-specific structures
-    const formatStyles: Record<string, { name: string; tip: string }> = {
-      "Video/Reel": { name: "Visual narrative", tip: "Direct eye contact, pauses between key moments, emotional expression" },
-      "Carousel": { name: "Slide-by-slide reveal", tip: "Each slide = one beat, punchy text, progressive tension build" },
-      "Long-form post": { name: "Immersive narrative", tip: "Hook first line, paint the picture, let them feel it" },
-      "Thread": { name: "Bite-sized tension", tip: "Each tweet = complete thought + cliffhanger, thread the needle" },
-    }
-
-    const selectedFormat = format || randomItem(Object.keys(formatStyles))
-    const formatInfo = formatStyles[selectedFormat]
-
-    // Build the story based on structure
-    let storyContent = ""
-    const selectedStruggle = struggle || randomItem(["finding my path", "making it work", "believing in myself"])
-    const selectedLesson = lesson || randomItem(lessons)
-    const selectedFailures = pickRandom(failedAttempts, 3)
-    const selectedEmotion = randomItem(emotionalStates)
-    const selectedTurning = randomItem(turningPoints)
-    const selectedRealization = randomItem(realizations)
-    const selectedAction = randomItem(changeActions)
-    const selectedCta = randomItem(ctaOptions)
-
-    if (selectedStructure === "classic") {
-      // Traditional story arc
-      const problemOpeners = [
-        `I used to ${selectedStruggle}.`,
-        `${randomItem(["Not long ago", "A few years back", "Before this transformation"])}, I was ${selectedStruggle}.`,
-        `If you had told me ${randomItem(["a year ago", "back then", "in my worst moments"])} that I would ${transformation}, I would have laughed.`,
-        `The old me? ${randomItem(["A mess", "Completely lost", "Barely surviving", "Stuck in a loop"])}.`,
-      ]
-
-      const problemDetails = [
-        `Every day felt like ${randomItem(["an uphill battle", "swimming against the current", "running on empty", "fighting invisible walls"])}. I'd wake up and immediately feel ${selectedEmotion}.`,
-        `I was ${randomItem(["exhausted", "burnt out", "running on fumes", "barely holding on"])}. The weight of ${randomItem(["expectations", "failure", "uncertainty", "endless trying"])} was crushing me.`,
-        `Looking back, I was ${randomItem(["in survival mode", "just going through the motions", "completely disconnected", "lost in the noise"])}. I thought this was just how life was supposed to be.`,
-      ]
-
-      storyContent = `${randomItem(problemOpeners)}
-
-${randomItem(problemDetails)} The worst part? I thought this was just how things were supposed to be.
-
-
-I tried everything:
-
-- ${selectedFailures[0]}
-- ${selectedFailures[1]}
-- ${selectedFailures[2]}
-
-Nothing worked. I was ${randomItem(["stuck", "trapped", "spinning my wheels", "going nowhere fast"])}.
-
-
-${selectedTurning}
-
-${randomItem([
-  `It wasn't a single moment - it was a series of small realizations that built up over time. The biggest one? ${selectedRealization}.`,
-  `${randomItem(["A mentor", "A friend", "A random conversation", "A book", "A podcast"])} said something that shattered my assumptions: ${selectedRealization}.`,
-  `After ${randomItem(["months", "years", "countless attempts"])} of banging my head against the wall, clarity emerged: ${selectedRealization}.`,
-])}
-
-
-${selectedAction}.
-
-
-Now, I ${transformation}.
-
-${randomItem([
-  `The journey wasn't ${randomItem(["easy", "linear", "pretty", "comfortable"])}. But it was ${randomItem(["worth every struggle", "exactly what I needed", "the best decision I ever made"])}.`,
-  `I won't pretend it happened ${randomItem(["overnight", "without setbacks", "magically"])}. But each step brought me closer.`,
-  `Looking back, I can see exactly what needed to change - and it wasn't what I expected.`,
-])}`
-    } else if (selectedStructure === "in-medias-res") {
-      // Start in the middle of the action
-      storyContent = `${selectedTurning}
-
-${randomItem([
-  `There I was, at rock bottom with ${selectedStruggle}, when everything clicked.`,
-  `Standing at the crossroads, I finally understood: ${selectedRealization}.`,
-  `In my darkest moment with ${selectedStruggle}, the light appeared.`,
-])}
-
-
-Let me back up.
-
-
-${randomItem(["Six months earlier", "Before this moment", "Not long before"])}, I was ${randomItem(["drowning", "lost", "barely surviving"])}. The kind of ${selectedStruggle} that makes you question everything.
-
-${randomItem([
-  `I'd tried ${selectedFailures[0].toLowerCase()}. ${selectedFailures[1]}. Even ${selectedFailures[2].toLowerCase()}.`,
-  `Nothing worked. Not ${selectedFailures[0].toLowerCase()}, not ${selectedFailures[1].toLowerCase()}.`,
-])}
-
-All of it led nowhere.
-
-
-But back to that moment of clarity.
-
-${selectedAction}.
-
-
-Fast forward to today: I ${transformation}.
-
-The struggle? It was the setup for everything that came after.`
-    } else if (selectedStructure === "lesson-first") {
-      // Lead with the wisdom
-      storyContent = `Here's what I wish someone told me about ${selectedStruggle}:
-
-${selectedLesson}
-
-
-I learned this the hard way.
-
-
-There was a time when I ${randomItem(["couldn't imagine", "never believed", "doubted I could ever"])} ${transformation}. I felt ${selectedEmotion}.
-
-${randomItem([
-  `My approach? ${selectedFailures[0]}. ${selectedFailures[1]}. The usual stuff that never works.`,
-  `I did what everyone does: ${selectedFailures[0].toLowerCase()}. ${selectedFailures[1]}.`,
-])}
-
-
-${selectedTurning}
-
-${randomItem([
-  `The realization that ${selectedRealization} changed everything.`,
-  `I finally understood: ${selectedRealization}.`,
-])}
-
-
-${selectedAction}.
-
-
-Now? I ${transformation}.
-
-And that lesson I started with? I live it every single day.`
-    } else if (selectedStructure === "conversational") {
-      // Casual, like talking to a friend
-      storyContent = `Can I be honest with you for a second?
-
-${transformation.charAt(0).toUpperCase() + transformation.slice(1)} wasn't always the plan. In fact, I used to ${selectedStruggle}.
-
-
-Like, really struggle. The kind where you feel ${selectedEmotion} and wonder if it's ever going to get better.
-
-
-I tried everything the "experts" said:
-- ${selectedFailures[0]}
-- ${selectedFailures[1]}
-
-Spoiler: none of it worked.
-
-
-${selectedTurning}
-
-${randomItem([
-  `Turns out, ${selectedRealization}. Who knew?`,
-  `The thing is, ${selectedRealization}. Simple, but it took me forever to see it.`,
-  `Here's the kicker: ${selectedRealization}.`,
-])}
-
-
-So I ${selectedAction.toLowerCase().replace("I ", "")}.
-
-
-And now? I ${transformation}.
-
-Honestly, if I can figure this out, so can you.`
-    } else {
-      // Cinematic - visual, scene-setting
-      storyContent = `Picture this:
-
-${randomItem([
-  `It's 2am. I'm staring at the ceiling, ${selectedEmotion} weighing on me like concrete.`,
-  `Another day of ${selectedStruggle}. Another night of wondering if anything will ever change.`,
-  `The moment I hit rock bottom. ${selectedEmotion}. Total exhaustion.`,
-])}
-
-
-I'd tried everything:
-
-${selectedFailures[0]}
-${selectedFailures[1]}
-${selectedFailures[2]}
-
-Nothing. Worked.
-
-
-Then ${selectedTurning.toLowerCase()}
-
-
-${randomItem([
-  `Cut to: ${selectedRealization}. The fog lifts.`,
-  `The realization hits: ${selectedRealization}.`,
-])}
-
-
-${selectedAction}.
-
-
-Fast forward to now:
-
-I ${transformation}.
-
-Same person. Completely different story.`
-    }
-
-    const hookOptions = [
-      "Start with a bold before/after statement",
-      "Lead with your lowest point",
-      "Open with the transformation",
-      "Begin with a question that hooks them",
-      "Drop them into a scene",
-    ]
-
-    const deliveryTips = [
-      "Let emotion show in your voice/face",
-      "Pause at key moments for impact",
-      "Don't rush the vulnerability",
-      "Match energy to story beats",
-      "End strong - the last line lingers",
-    ]
-
-    const result = `STRATEGIC STORY FRAMEWORK: ${transformation.toUpperCase()}
-
-
-ASSISTANT INSIGHT:
-
-${strategy.storyStrategy}
-
-Audience Psychology: ${strategy.audienceInsight}
-
-Emotional Arc: ${strategy.emotionalArc}
-
-${strategy.formatGuidance ? `\nFormat Tip: ${strategy.formatGuidance}` : ""}
+    const result = `YOUR STORY: ${transformation.toUpperCase()}
 
 
 ---
 
 
-STORY FRAMEWORK: ${transformation.toUpperCase()}
+${story}
 
 
 ---
 
 
-PROBLEM / BEFORE STATE:
+TONE: ${selectedTone}
 
-${storyContent.split("\n\n\n")[0]}
+This story flows naturally from problem → shift → outcome.
+No forced structure. Just real, human storytelling.
 
-
----
-
-
-THE STRUGGLE:
-
-${storyContent.split("\n\n\n")[1] || storyContent.split("\n\n")[1]}
-
-
----
-
-
-TURNING POINT:
-
-${storyContent.split("\n\n\n")[2] || storyContent.split("\n\n")[2]}
-
-
----
-
-
-TRANSFORMATION / NOW:
-
-${storyContent.split("\n\n\n").slice(-1)[0] || storyContent.split("\n\n").slice(-1)[0]}
-
-
----
-
-
-THE LESSON:
-
-${selectedLesson}
-
-
-If you're where I was, know this: change is possible. But it starts with ${randomItem(["questioning everything you think you know", "taking that first imperfect step", "believing you deserve more", "giving yourself permission to try"])}.
-
-
----
-
-
-CTA:
-
-${selectedCta}
-
-
----
-
-
-FORMAT: ${selectedFormat}
-STRUCTURE: ${selectedStructure}
-DELIVERY: ${formatInfo.tip}
-
-
----
-
-
-STORY FORMULA:
-
-1. HOOK: ${randomItem(hookOptions)}
-2. PROBLEM: Make it relatable, let them feel the struggle
-3. TURNING POINT: The moment of clarity
-4. TRANSFORMATION: Paint the new reality
-5. LESSON: Universal takeaway they can apply
-6. CTA: Invite connection
-
-
----
-
-
-DELIVERY TIP: ${randomItem(deliveryTips)}`
+Tip: Read it out loud. If it sounds stiff, adjust until it sounds like you.`
 
     setResult(result)
     setLoading(false)
@@ -543,7 +353,7 @@ DELIVERY TIP: ${randomItem(deliveryTips)}`
             Storytelling Generator
           </CardTitle>
           <CardDescription>
-            Create a complete story framework with problem, turning point, transformation, and lesson.
+            Turn your experience into relatable, engaging story content. No forced structure.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -553,7 +363,7 @@ DELIVERY TIP: ${randomItem(deliveryTips)}`
                 <Label htmlFor="transformation">Your Transformation *</Label>
                 <Input
                   id="transformation"
-                  placeholder="e.g., run a 7-figure business, lost 50 pounds"
+                  placeholder="e.g., Built my business, Got in shape, Found clarity"
                   value={transformation}
                   onChange={(e) => setTransformation(e.target.value)}
                   className="bg-input border-border"
@@ -561,10 +371,10 @@ DELIVERY TIP: ${randomItem(deliveryTips)}`
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="struggle">The Struggle / Before</Label>
+                <Label htmlFor="struggle">What You Struggled With (optional)</Label>
                 <Input
                   id="struggle"
-                  placeholder="e.g., work 80-hour weeks, hate looking in the mirror"
+                  placeholder="e.g., Self-doubt, Lack of direction, Overwhelm"
                   value={struggle}
                   onChange={(e) => setStruggle(e.target.value)}
                   className="bg-input border-border"
@@ -572,40 +382,29 @@ DELIVERY TIP: ${randomItem(deliveryTips)}`
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="lesson">Key Lesson</Label>
-                <Textarea
-                  id="lesson"
-                  placeholder="What's the main takeaway you want people to remember?"
-                  value={lesson}
-                  onChange={(e) => setLesson(e.target.value)}
-                  className="bg-input border-border min-h-[80px]"
-                />
-              </div>
-
-              <div className="space-y-2">
-                <Label htmlFor="format">Content Format</Label>
-                <Select onValueChange={setFormat}>
+                <Label htmlFor="tone">Story Tone</Label>
+                <Select onValueChange={setTone}>
                   <SelectTrigger className="bg-input border-border">
-                    <SelectValue placeholder="Choose format" />
+                    <SelectValue placeholder="How should it feel?" />
                   </SelectTrigger>
                   <SelectContent className="bg-card border-border">
-                    <SelectItem value="Video/Reel">Video/Reel</SelectItem>
-                    <SelectItem value="Carousel">Carousel</SelectItem>
-                    <SelectItem value="Long-form post">Long-form post</SelectItem>
-                    <SelectItem value="Thread">Thread</SelectItem>
+                    <SelectItem value="Raw & Honest">Raw & Honest</SelectItem>
+                    <SelectItem value="Inspirational">Inspirational</SelectItem>
+                    <SelectItem value="Conversational">Conversational</SelectItem>
+                    <SelectItem value="Dramatic">Dramatic</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
 
               <Button
-                onClick={generateStory}
+                onClick={handleGenerate}
                 disabled={!transformation || loading}
                 className="w-full bg-primary text-primary-foreground hover:bg-primary/90"
               >
                 {loading ? (
                   <>
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    Generating...
+                    Creating Story...
                   </>
                 ) : (
                   <>
@@ -643,7 +442,7 @@ DELIVERY TIP: ${randomItem(deliveryTips)}`
               <Textarea
                 readOnly
                 value={result}
-                placeholder="Your story framework will appear here..."
+                placeholder="Your story will appear here..."
                 className="min-h-[350px] bg-input border-border font-mono text-sm resize-none"
               />
             </div>
