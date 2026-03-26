@@ -12,29 +12,26 @@ import {
   Layers,
   ClipboardCheck,
   ImageIcon,
-  Video,
   ArrowRight,
   Settings,
+  AtSign,
+  HeadphonesIcon,
+  Package,
+  Building2,
 } from "lucide-react"
 
 const tools = [
   {
-    name: "Content Ideas",
-    description: "Generate 10 viral content ideas tailored to your niche and goals",
-    icon: Lightbulb,
-    href: "/dashboard",
+    name: "Business Name",
+    description: "Generate creative business name ideas for your brand",
+    icon: Building2,
+    href: "/dashboard/business-name",
   },
   {
-    name: "Hook Generator",
-    description: "Create scroll-stopping hooks with delivery tips",
-    icon: Zap,
-    href: "/dashboard/hooks",
-  },
-  {
-    name: "Caption Generator",
-    description: "Full captions with hook, body, value points, CTA, and hashtags",
-    icon: MessageSquare,
-    href: "/dashboard/captions",
+    name: "Logo Prompts",
+    description: "Professional AI logo design prompts for any generator",
+    icon: Palette,
+    href: "/dashboard/logo",
   },
   {
     name: "Bio Generator",
@@ -49,16 +46,34 @@ const tools = [
     href: "/dashboard/storytelling",
   },
   {
-    name: "Logo Prompts",
-    description: "Professional AI logo design prompts for any generator",
-    icon: Palette,
-    href: "/dashboard/logo",
+    name: "Content Ideas",
+    description: "Generate 10 viral content ideas tailored to your niche and goals",
+    icon: Lightbulb,
+    href: "/dashboard",
   },
   {
-    name: "Story Slides",
-    description: "Instagram story slides that convert for sales, engagement, or DMs",
-    icon: Layers,
-    href: "/dashboard/story-slides",
+    name: "Image & Video Prompts",
+    description: "Generate image prompts, then matching video concepts",
+    icon: ImageIcon,
+    href: "/dashboard/prompts",
+  },
+  {
+    name: "Hook Generator",
+    description: "Create scroll-stopping hooks with delivery tips",
+    icon: Zap,
+    href: "/dashboard/hooks",
+  },
+  {
+    name: "Caption Generator",
+    description: "Full captions with hook, body, value points, CTA, and hashtags",
+    icon: MessageSquare,
+    href: "/dashboard/captions",
+  },
+  {
+    name: "Thread Generator",
+    description: "Create engaging Twitter/X threads that go viral",
+    icon: AtSign,
+    href: "/dashboard/thread",
   },
   {
     name: "Audit",
@@ -67,16 +82,22 @@ const tools = [
     href: "/dashboard/audit",
   },
   {
-    name: "Image Prompts",
-    description: "Detailed prompts for AI image tools like Midjourney and DALL-E",
-    icon: ImageIcon,
-    href: "/dashboard/image-prompts",
+    name: "Digital Product",
+    description: "Generate digital product ideas with what to include inside",
+    icon: Package,
+    href: "/dashboard/digital-product",
   },
   {
-    name: "Video Prompts",
-    description: "Ideas and prompts for video content that gets views",
-    icon: Video,
-    href: "/dashboard/video-prompts",
+    name: "Story Slides",
+    description: "Instagram story slides that convert for sales, engagement, or DMs",
+    icon: Layers,
+    href: "/dashboard/story-slides",
+  },
+  {
+    name: "Branding Support",
+    description: "Chat with our AI branding assistant for personalized help",
+    icon: HeadphonesIcon,
+    href: "/dashboard/support",
   },
 ]
 
@@ -138,7 +159,7 @@ export default function Home() {
         </div>
 
         <p className="text-foreground/80 text-base md:text-lg max-w-3xl mx-auto mb-10 text-pretty font-medium">
-          10 Powerful AI Tools To Generate Hooks, Captions, Bios, Content Ideas, Storytelling Frameworks, Logo Prompts, Story Slides, Audits, Image Prompts, And Video Prompts... No Matter Your Business
+          13 Powerful AI Tools To Generate Business Names, Logo Prompts, Bios, Storytelling Frameworks, Content Ideas, Image & Video Prompts, Hooks, Captions, Threads, Audits, Digital Products, Story Slides, And More... No Matter Your Business
         </p>
         <Link href="/dashboard">
           <Button
