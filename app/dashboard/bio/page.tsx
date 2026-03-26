@@ -29,62 +29,99 @@ const randomItem = <T,>(array: T[]): T => {
   return array[Math.floor(Math.random() * array.length)]
 }
 
-// Strategic bio analysis
-function analyzeBioStrategy(name: string, role: string, achievement: string, platform: string) {
+// GENERATOR PURPOSE: Create clear, high-converting social media bios
+// Must clearly say what the user does + who it's for + feel simple to read
+
+// Intelligent bio generation based on ALL inputs
+function generateStrategicBio(name: string, role: string, achievement: string, platform: string): string[] {
   const roleLower = role.toLowerCase()
+  const hasAchievement = achievement && achievement.trim().length > 0
   
-  // Determine positioning
-  const isServiceProvider = /coach|consult|freelanc|agency|service|help|teach/.test(roleLower)
-  const isCreator = /creator|influenc|content|blog|youtube|podcast/.test(roleLower)
-  const isEntrepreneur = /founder|ceo|startup|business|entrepreneur|owner/.test(roleLower)
-  const isExpert = /expert|specialist|professional|certified|licensed/.test(roleLower)
+  // Determine positioning type
+  const isCoach = /coach|mentor|consultant|help|teach|guide/.test(roleLower)
+  const isCreator = /creator|influencer|content|blog|vlog/.test(roleLower)
+  const isFounder = /founder|ceo|owner|co-founder|started/.test(roleLower)
+  const isFreelancer = /freelanc|design|develop|write|photograph/.test(roleLower)
+  const isExpert = /expert|specialist|professional|certified/.test(roleLower)
   
-  let positioning = ""
-  let bioStrategy = ""
-  let recommendedStyle = ""
+  // Extract the core service/value from role
+  const roleWords = role.split(" ")
+  const coreValue = roleWords.length > 2 ? roleWords.slice(0, 2).join(" ") : role
   
-  if (isServiceProvider) {
-    positioning = "Service Provider"
-    bioStrategy = "Lead with transformation, not credentials. People care about what you can do FOR them, not what you've done."
-    recommendedStyle = "Focus on the outcome your clients get. Use 'I help [who] achieve [what]' as your foundation."
+  // Generate bios based on positioning - clean, simple, clear
+  const bios: string[] = []
+  
+  if (isCoach) {
+    // Coach/Service provider bios - focus on transformation
+    bios.push(
+      `${name}\n${role}\nHelping you get results that actually stick`,
+      `${role}\n${hasAchievement ? achievement : "Turning confusion into clarity"}\nDM for info`,
+      `${name} | ${role}\n${hasAchievement ? achievement : "Simple strategies. Real results."}`,
+      `${role} for people who want ${randomItem(["real results", "actual change", "to level up"])}\n${hasAchievement ? achievement : "Let's work together"}`
+    )
   } else if (isCreator) {
-    positioning = "Content Creator"
-    bioStrategy = "Personality-first bios perform best. Give people a reason to follow beyond just your content topic."
-    recommendedStyle = "Show your unique angle. What makes YOUR take on this topic different?"
-  } else if (isEntrepreneur) {
-    positioning = "Entrepreneur/Founder"
-    bioStrategy = "Balance credibility with approachability. People follow founders for insight, not just results."
-    recommendedStyle = "Mention what you're building, but also why. Purpose resonates more than profit."
+    // Creator bios - personality forward
+    bios.push(
+      `${name}\nMaking ${coreValue.toLowerCase()} content\n${hasAchievement ? achievement : "Follow along"}`,
+      `${coreValue} content that doesn't suck\n${hasAchievement ? achievement : "New stuff weekly"}`,
+      `${name} | ${role}\n${hasAchievement ? achievement : randomItem(["Real talk only", "No gatekeeping", "Sharing what works"])}`,
+      `Your favorite ${coreValue.toLowerCase()} creator\n${hasAchievement ? achievement : "Hit follow"}`
+    )
+  } else if (isFounder) {
+    // Founder bios - credibility + mission
+    bios.push(
+      `${name}\nBuilding ${randomItem(["something meaningful", "what's next", "the future"])}\n${hasAchievement ? achievement : role}`,
+      `Founder building in public\n${hasAchievement ? achievement : "Follow the journey"}`,
+      `${name} | ${role}\n${hasAchievement ? achievement : "Building and sharing what I learn"}`,
+      `${role}\n${hasAchievement ? achievement : randomItem(["Learning out loud", "One day at a time", "Making it happen"])}`
+    )
+  } else if (isFreelancer) {
+    // Freelancer bios - what you do + for who
+    bios.push(
+      `${role}\n${hasAchievement ? achievement : "Available for projects"}\nDM to work together`,
+      `${name} | ${role}\n${hasAchievement ? achievement : "Let's create something great"}`,
+      `${role} who ${randomItem(["delivers", "gets it done", "makes it happen"])}\n${hasAchievement ? achievement : "Open for collabs"}`,
+      `${coreValue} for ${randomItem(["brands that care", "businesses that get it", "people with vision"])}\n${hasAchievement ? achievement : "Link below"}`
+    )
   } else if (isExpert) {
-    positioning = "Industry Expert"
-    bioStrategy = "Establish authority quickly, but stay human. Cold expertise doesn't build followings."
-    recommendedStyle = "Lead with your specialty, add one humanizing detail."
+    // Expert bios - authority + approachability
+    bios.push(
+      `${name}\n${role}\n${hasAchievement ? achievement : "Making complex things simple"}`,
+      `${role}\n${hasAchievement ? achievement : "Sharing what actually works"}\nFollow for more`,
+      `${name} | ${role}\n${hasAchievement ? achievement : randomItem(["No fluff", "Real insights", "Practical advice"])}`,
+      `Your go-to for ${coreValue.toLowerCase()}\n${hasAchievement ? achievement : "Follow along"}`
+    )
   } else {
-    positioning = "Personal Brand"
-    bioStrategy = "Your bio should answer: What do you do? Who is it for? Why should they follow?"
-    recommendedStyle = "Be specific about what makes you follow-worthy."
+    // General/default bios
+    bios.push(
+      `${name}\n${role}\n${hasAchievement ? achievement : "Follow for more"}`,
+      `${role}\n${hasAchievement ? achievement : "Sharing the journey"}`,
+      `${name} | ${role}\n${hasAchievement ? achievement : "Let's connect"}`,
+      `${coreValue}\n${hasAchievement ? achievement : randomItem(["Real talk", "No BS", "Keeping it simple"])}`
+    )
   }
   
-  // Platform-specific insights
-  let platformInsight = ""
-  if (platform === "Instagram") {
-    platformInsight = "Instagram bios are 150 characters max. Every word must earn its place. Use line breaks for scanability. Link in bio is prime real estate."
-  } else if (platform === "TikTok") {
-    platformInsight = "TikTok bios should feel casual and personality-driven. Humor works. 80 characters max - punchy beats complete."
+  // Platform-specific adjustments
+  if (platform === "TikTok") {
+    // TikTok - shorter, punchier
+    return bios.map(bio => {
+      const lines = bio.split("\n")
+      if (lines.length > 3) {
+        return lines.slice(0, 3).join("\n")
+      }
+      return bio
+    })
   } else if (platform === "LinkedIn") {
-    platformInsight = "LinkedIn bios can be longer but should still lead with value. Include keywords for search. Professional doesn't mean boring."
-  } else if (platform === "Twitter/X") {
-    platformInsight = "Twitter bios are 160 characters. Make it memorable. Hot takes, humor, or clarity - pick one and commit."
-  } else if (platform === "YouTube") {
-    platformInsight = "YouTube 'About' can be longer. Front-load the value proposition. Tell them exactly what they'll get from subscribing."
+    // LinkedIn - more professional
+    return bios.map(bio => bio.replace(/DM|Hit follow|No BS/g, match => {
+      if (match === "DM") return "Message me"
+      if (match === "Hit follow") return "Let's connect"
+      if (match === "No BS") return "Straight talk"
+      return match
+    }))
   }
   
-  return {
-    positioning,
-    bioStrategy,
-    recommendedStyle,
-    platformInsight
-  }
+  return shuffleArray(bios).slice(0, 5)
 }
 
 export default function BioPage() {
@@ -102,95 +139,22 @@ export default function BioPage() {
 
     await new Promise((resolve) => setTimeout(resolve, 1500))
 
-    const strategy = analyzeBioStrategy(name, role, achievement, platform)
+    // Generate strategic bios based on all inputs together
+    const bios = generateStrategicBio(name, role, achievement, platform)
 
-    // Generate strategically different bio styles
-    const bios = [
-      // Authority Bio
-      {
-        style: "Authority",
-        bio: [
-          `${name} | ${role}`,
-          achievement || `Helping ambitious people achieve real results`,
-          randomItem(["Building in public", "Sharing what actually works", "No fluff, just value"]),
-          randomItem(["Free resources below", "DM for collabs", "Link in bio"])
-        ].join("\n"),
-        bestFor: "Building credibility and attracting serious followers",
-        formula: "Name + Title + Credibility + Activity + CTA"
-      },
-      // Relatable Bio
-      {
-        style: "Relatable",
-        bio: [
-          `Just a ${role.toLowerCase()} who ${randomItem(["figured some stuff out", "learned the hard way", "shares what works"])}`,
-          `Making ${role.split(" ")[0].toLowerCase()} ${randomItem(["less overwhelming", "actually fun", "make sense"])}`,
-          achievement || randomItem(["No gatekeeping here", "Real talk only", "Sharing everything I know"]),
-          randomItem(["DMs always open", "Free stuff below", "Let's connect"])
-        ].join("\n"),
-        bestFor: "Building connection and trust with your audience",
-        formula: "Humble intro + Value prop + Proof + Friendly CTA"
-      },
-      // Bold Bio
-      {
-        style: "Bold",
-        bio: [
-          `${name}`,
-          `${role}. ${randomItem(["That's it.", "Period.", "Full stop."]}`,
-          achievement || `${randomItem(["Doing what they said couldn't be done", "Results over excuses", "Proof over promises"])}`,
-          randomItem(["Link = your shortcut", "Ready? Link below", "Tap or scroll"])
-        ].join("\n"),
-        bestFor: "Standing out and attracting action-takers",
-        formula: "Strong name + Bold claim + Proof + Urgency CTA"
-      },
-      // Story Bio
-      {
-        style: "Story",
-        bio: [
-          `From ${randomItem(["zero", "stuck", "confused", "broke"])} to ${role.toLowerCase()}`,
-          `${randomItem(["Documenting", "Sharing", "Building"])} the ${randomItem(["journey", "process", "path"])}`,
-          achievement || randomItem(["Your story can change too", "If I can do it, you can", "Proof it's possible"]),
-          randomItem(["Follow for the real version", "Start your journey below", "Your turn is coming"])
-        ].join("\n"),
-        bestFor: "Connecting through transformation and inspiring followers",
-        formula: "Before/after + Activity + Encouragement + CTA"
-      },
-      // Minimal Bio
-      {
-        style: "Minimal",
-        bio: [
-          `${name}`,
-          `${role}`,
-          achievement || randomItem(["Clarity through chaos", "Less noise, more signal", "Simple beats complex"]),
-          randomItem(["Links", "More", "Resources"]) + " below"
-        ].join("\n"),
-        bestFor: "Clean, professional presence without overwhelm",
-        formula: "Name + Role + One-liner + CTA"
-      }
-    ]
+    // Format output - clean and simple
+    const biosOutput = bios.map((bio, i) => 
+      `OPTION ${i + 1}:\n\n${bio}`
+    ).join("\n\n---\n\n")
 
-    // Build output
-    const biosOutput = bios.map((b, i) => 
-      `BIO ${i + 1}: ${b.style}\n\n${b.bio}\n\nBest For: ${b.bestFor}\nFormula: ${b.formula}`
-    ).join("\n\n\n---\n\n\n")
+    const result = `BIO OPTIONS FOR: ${name.toUpperCase()}
 
-    const result = `STRATEGIC BIO OPTIONS FOR: ${name.toUpperCase()}
-
-
-ASSISTANT ANALYSIS:
-
-Positioning: ${strategy.positioning}
-
-${strategy.bioStrategy}
-
-Recommended Approach: ${strategy.recommendedStyle}
-
-${strategy.platformInsight ? `\nPlatform Note (${platform}): ${strategy.platformInsight}` : ""}
+${platform ? `Platform: ${platform}` : ""}
+Role: ${role}
+${achievement ? `Achievement: ${achievement}` : ""}
 
 
 ---
-
-
-YOUR 5 BIO OPTIONS:
 
 
 ${biosOutput}
@@ -201,35 +165,15 @@ ${biosOutput}
 
 HOW TO CHOOSE:
 
-• Use "Authority" if you want to attract clients/customers
-• Use "Relatable" if you want to build community
-• Use "Bold" if you want to stand out in a crowded space
-• Use "Story" if your journey is your differentiator
-• Use "Minimal" if your work speaks for itself
-
-
----
-
-
-STRATEGIC RECOMMENDATION:
-
-Based on your role as "${role}", I'd suggest starting with the ${strategy.positioning === "Service Provider" ? "Authority" : strategy.positioning === "Content Creator" ? "Relatable" : strategy.positioning === "Entrepreneur/Founder" ? "Story" : "Authority"} bio.
-
-But here's the real test: Which one feels most like YOU? Authenticity beats optimization every time.
-
-
----
-
-
-BIO CHECKLIST:
+Pick the one that sounds most like you.
+The best bio is one you'd actually say out loud.
 
 Your bio should answer:
-1. Who are you? ✓
-2. What do you do? ✓
-3. Why should someone follow? ✓
-4. What's the next step? ✓
+• Who are you?
+• What do you do?
+• Why follow you?
 
-If all four are clear, you're set.`
+If those three are clear, you're set.`
 
     setResult(result)
     setLoading(false)
@@ -252,7 +196,7 @@ If all four are clear, you're set.`
             Bio Generator
           </CardTitle>
           <CardDescription>
-            Create 5 strategic bio options with clear guidance.
+            Create a clear, high-converting bio that says what you do and who it's for.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -295,7 +239,7 @@ If all four are clear, you're set.`
                 <Label htmlFor="platform">Platform</Label>
                 <Select onValueChange={setPlatform}>
                   <SelectTrigger className="bg-input border-border">
-                    <SelectValue placeholder="Optimize for platform" />
+                    <SelectValue placeholder="Select platform" />
                   </SelectTrigger>
                   <SelectContent className="bg-card border-border">
                     <SelectItem value="Instagram">Instagram</SelectItem>
@@ -315,12 +259,12 @@ If all four are clear, you're set.`
                 {loading ? (
                   <>
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    Crafting Bios...
+                    Creating Bios...
                   </>
                 ) : (
                   <>
                     <User className="mr-2 h-4 w-4" />
-                    Generate Strategic Bios
+                    Generate Bio Options
                   </>
                 )}
               </Button>
@@ -353,7 +297,7 @@ If all four are clear, you're set.`
               <Textarea
                 readOnly
                 value={result}
-                placeholder="Your strategic bio options will appear here..."
+                placeholder="Your bio options will appear here..."
                 className="min-h-[350px] bg-input border-border font-mono text-sm resize-none"
               />
             </div>

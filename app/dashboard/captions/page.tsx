@@ -16,283 +16,323 @@ import { MessageSquare, Copy, Check, Loader2 } from "lucide-react"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 
 // Utility functions
-const shuffleArray = <T,>(array: T[]): T[] => {
-  const shuffled = [...array]
-  for (let i = shuffled.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]]
-  }
-  return shuffled
-}
-
 const randomItem = <T,>(array: T[]): T => {
   return array[Math.floor(Math.random() * array.length)]
 }
 
-const pickRandom = <T,>(array: T[], count: number): T[] => {
-  return shuffleArray(array).slice(0, count)
+// GENERATOR PURPOSE: Create full captions that feel natural and engaging
+// Must match tone selected, flow like real content, NO forced structure unless educational
+
+// Generate caption based on ALL inputs - tone controls everything
+function generateCaption(topic: string, tone: string, cta: string): string {
+  const topicLower = topic.toLowerCase()
+  const hasCTA = cta && cta.trim().length > 0
+  
+  // Tone-specific caption generation - each tone is completely different
+  switch (tone) {
+    case "Inspirational":
+      return generateInspirationalCaption(topic, hasCTA ? cta : null)
+    case "Educational":
+      return generateEducationalCaption(topic, hasCTA ? cta : null)
+    case "Conversational":
+      return generateConversationalCaption(topic, hasCTA ? cta : null)
+    case "Bold & Direct":
+      return generateBoldCaption(topic, hasCTA ? cta : null)
+    case "Vulnerable & Honest":
+      return generateVulnerableCaption(topic, hasCTA ? cta : null)
+    default:
+      return generateConversationalCaption(topic, hasCTA ? cta : null)
+  }
 }
 
-// Strategic analysis for caption generation
-function analyzeCaption(topic: string, tone: string, length: string, cta: string) {
-  const topicLower = topic.toLowerCase()
+// Inspirational - uplifting, forward-looking, empowering
+function generateInspirationalCaption(topic: string, cta: string | null): string {
+  const captions = [
+    `${topic} changed how I see everything.
+
+Not because it was easy. Because it wasn't.
+
+The struggle taught me more than any success ever could. The doubt made the wins sweeter. The fear made me braver.
+
+If you're in the middle of your own ${topic.toLowerCase()} journey right now - keep going.
+
+What feels impossible today becomes your story tomorrow.${cta ? `\n\n${cta}` : ""}`,
+
+    `A year ago, ${topic} felt like a dream.
+
+Today it's my reality.
+
+Not because I was special or lucky. Because I decided to start before I was ready.
+
+Every expert was once a beginner. Every success was once just an idea.
+
+Your moment is coming. Just keep showing up.${cta ? `\n\n${cta}` : ""}`,
+
+    `The ${topic} journey isn't linear.
+
+Some days you'll feel unstoppable. Others you'll want to quit.
+
+Both are part of the process.
+
+What matters isn't perfection. It's persistence.
+
+You're closer than you think.${cta ? `\n\n${cta}` : ""}`,
+
+    `${topic} taught me this:
+
+Progress isn't always visible.
+
+Sometimes growth happens in the quiet moments. In the small decisions. In choosing to try again.
+
+Trust your process. Trust yourself.
+
+The results will follow.${cta ? `\n\n${cta}` : ""}`
+  ]
   
-  // Determine topic type and best approach
-  const isAnnouncement = /launch|new|announce|introducing|excited/.test(topicLower)
-  const isEducational = /tip|how|learn|guide|mistake|hack/.test(topicLower)
-  const isPersonal = /journey|story|learn|realize|my/.test(topicLower)
-  const isPromotional = /offer|discount|sale|free|limited/.test(topicLower)
+  return randomItem(captions)
+}
+
+// Educational - ONLY tone with tips/steps structure
+function generateEducationalCaption(topic: string, cta: string | null): string {
+  const captions = [
+    `${topic} isn't as complicated as people make it.
+
+Here's what actually works:
+
+1. Start with the basics - don't skip them
+2. Focus on one thing at a time
+3. Apply immediately - knowledge without action is useless
+4. Track what's working and what isn't
+5. Adjust based on results, not feelings
+
+That's it. Simple beats complex every time.${cta ? `\n\n${cta}` : "\n\nSave this for later."}`,
+
+    `The biggest ${topic} mistake I see:
+
+Trying to do everything at once.
+
+Here's a better approach:
+
+Step 1: Pick ONE thing to focus on
+Step 2: Do it consistently for 30 days
+Step 3: Measure your results
+Step 4: Adjust and repeat
+
+Mastery comes from depth, not breadth.${cta ? `\n\n${cta}` : "\n\nBookmark this."}`,
+
+    `${topic} tips that actually work:
+
+→ Start before you're ready
+→ Consistency beats intensity
+→ Learn by doing, not just consuming
+→ Get feedback early and often
+→ Iterate based on data, not feelings
+
+The people winning at ${topic.toLowerCase()} aren't smarter. They're just more consistent.${cta ? `\n\n${cta}` : "\n\nWhich one are you focusing on?"}`,
+
+    `Quick ${topic} breakdown:
+
+What works:
+- Starting imperfect
+- Daily small actions
+- Learning from failures
+
+What doesn't:
+- Waiting for "ready"
+- Inconsistent effort
+- Giving up too early
+
+Simple but not easy.${cta ? `\n\n${cta}` : "\n\nSave this."}`
+  ]
   
-  let captionStrategy = ""
-  let hookRecommendation = ""
-  let ctaRecommendation = ""
+  return randomItem(captions)
+}
+
+// Conversational - casual, like talking to a friend
+function generateConversationalCaption(topic: string, cta: string | null): string {
+  const captions = [
+    `Can we talk about ${topic} for a second?
+
+Because I feel like everyone makes it seem so easy online.
+
+Meanwhile I'm over here like... still figuring it out.
+
+And you know what? That's okay.
+
+We're all just doing our best.${cta ? `\n\n${cta}` : ""}`,
+
+    `Real talk: ${topic} is hard.
+
+Not the kind of hard that makes you feel defeated. The kind that makes success feel earned.
+
+Some days are great. Some days are a mess.
+
+But I keep showing up anyway.${cta ? `\n\n${cta}` : ""}`,
+
+    `Been thinking about ${topic} lately.
+
+Not in an overthinking way. Just... noticing things.
+
+How the small stuff matters. How consistency beats perfection. How everyone's path looks different.
+
+Anyway, just wanted to share.${cta ? `\n\n${cta}` : ""}`,
+
+    `Here's the thing about ${topic}:
+
+Nobody really knows what they're doing.
+
+We're all just trying stuff, seeing what works, and adjusting.
+
+So if you feel like you're faking it? Same.
+
+That's just part of the process.${cta ? `\n\n${cta}` : ""}`
+  ]
   
-  if (isAnnouncement) {
-    captionStrategy = "Announcements work best when you build anticipation before the reveal. Don't lead with the news - lead with why they should care."
-    hookRecommendation = "Start with the transformation/benefit, not the announcement itself."
-    ctaRecommendation = "Create urgency or exclusivity in your CTA."
-  } else if (isEducational) {
-    captionStrategy = "Educational content should hook with the problem before presenting the solution. Make them feel the pain first."
-    hookRecommendation = "Open with a common mistake or struggle they'll immediately recognize."
-    ctaRecommendation = "Ask them to save the post or share what they learned."
-  } else if (isPersonal) {
-    captionStrategy = "Personal stories connect deepest when they're specific, not generic. Details make it real."
-    hookRecommendation = "Start in the middle of the story, not the beginning. Drop them into a moment."
-    ctaRecommendation = "Invite them to share their own experience."
-  } else if (isPromotional) {
-    captionStrategy = "Promotional content needs to lead with value, not the offer. What problem does this solve?"
-    hookRecommendation = "Start with their desired outcome, then reveal how your offer gets them there."
-    ctaRecommendation = "Make the next step crystal clear and low-friction."
-  } else {
-    captionStrategy = "General content benefits from a strong opinion or unexpected angle. Don't just inform - intrigue."
-    hookRecommendation = "Lead with your hottest take or most surprising insight."
-    ctaRecommendation = "End with a question that invites genuine response."
-  }
+  return randomItem(captions)
+}
+
+// Bold & Direct - confident, no hedging, strong opinions
+function generateBoldCaption(topic: string, cta: string | null): string {
+  const captions = [
+    `Hard truth about ${topic}:
+
+Most people won't succeed.
+
+Not because they can't. Because they won't.
+
+They'll make excuses. Wait for perfect timing. Give up too early.
+
+Don't be most people.${cta ? `\n\n${cta}` : ""}`,
+
+    `Stop overcomplicating ${topic}.
+
+It's not that hard.
+
+Show up. Do the work. Be consistent.
+
+That's it. That's the whole secret.
+
+Everything else is just noise.${cta ? `\n\n${cta}` : ""}`,
+
+    `Unpopular opinion about ${topic}:
+
+You don't need another course.
+You don't need more information.
+You don't need to wait until you're ready.
+
+You need to start. Today.
+
+Not tomorrow. Today.${cta ? `\n\n${cta}` : ""}`,
+
+    `The ${topic} advice nobody wants to hear:
+
+Your strategy isn't the problem.
+
+Your execution is.
+
+You know what to do. You're just not doing it.
+
+Time to be honest with yourself.${cta ? `\n\n${cta}` : ""}`
+  ]
   
-  // Tone-specific guidance
-  let toneGuidance = ""
-  if (tone === "Inspirational") {
-    toneGuidance = "Inspirational doesn't mean generic. Ground your message in specific experience. Avoid clichés like 'believe in yourself' - show, don't tell."
-  } else if (tone === "Educational") {
-    toneGuidance = "Teach one thing well rather than everything poorly. The best educational content makes complex things feel simple."
-  } else if (tone === "Conversational") {
-    toneGuidance = "Write like you talk. Read it out loud - if it sounds stiff, rewrite it. Use contractions. Start sentences with 'And' or 'But'."
-  } else if (tone === "Bold & Direct") {
-    toneGuidance = "Commit to your stance. Hedging language ('I think maybe', 'kind of', 'sort of') kills bold content. Say it like you mean it."
-  } else if (tone === "Vulnerable & Honest") {
-    toneGuidance = "Vulnerability isn't oversharing - it's sharing what's relevant with intention. The goal is connection, not sympathy."
-  }
+  return randomItem(captions)
+}
+
+// Vulnerable & Honest - authentic, personal, relatable
+function generateVulnerableCaption(topic: string, cta: string | null): string {
+  const captions = [
+    `Honest moment about ${topic}:
+
+I almost quit so many times.
+
+Not publicly. Quietly. In my head. Convincing myself it wasn't worth it.
+
+But I kept going. Not because I was confident. Because I was stubborn.
+
+If you're in that place right now - I get it. Keep going anyway.${cta ? `\n\n${cta}` : ""}`,
+
+    `I used to pretend ${topic} came easily to me.
+
+It didn't.
+
+I struggled. I failed. I questioned everything.
+
+And honestly? Sometimes I still do.
+
+But I've learned that's normal. The doubt doesn't mean you're failing. It means you're trying.${cta ? `\n\n${cta}` : ""}`,
+
+    `Something I don't share often about ${topic}:
+
+Behind every win was a hundred small failures.
+
+Behind every confident post was a moment of doubt.
+
+Behind every success was someone who almost gave up.
+
+It's okay to not have it all figured out. None of us do.${cta ? `\n\n${cta}` : ""}`,
+
+    `Real talk: ${topic} has been humbling.
+
+Every time I think I've got it figured out, something new challenges me.
+
+And that's actually a good thing.
+
+Growth happens in discomfort. Progress comes from persistence.
+
+Still learning. Still growing.${cta ? `\n\n${cta}` : ""}`
+  ]
   
-  return {
-    captionStrategy,
-    hookRecommendation,
-    ctaRecommendation,
-    toneGuidance,
-    contentType: isAnnouncement ? "Announcement" : isEducational ? "Educational" : isPersonal ? "Personal" : isPromotional ? "Promotional" : "General"
-  }
+  return randomItem(captions)
 }
 
 export default function CaptionsPage() {
   const [topic, setTopic] = useState("")
   const [cta, setCta] = useState("")
   const [tone, setTone] = useState("")
-  const [length, setLength] = useState("")
   const [result, setResult] = useState("")
   const [loading, setLoading] = useState(false)
   const [copied, setCopied] = useState(false)
 
-  const generateCaption = async () => {
+  const handleGenerate = async () => {
     if (!topic) return
     setLoading(true)
 
     await new Promise((resolve) => setTimeout(resolve, 1500))
 
-    const strategy = analyzeCaption(topic, tone, length, cta)
     const selectedTone = tone || "Conversational"
+    const caption = generateCaption(topic, selectedTone, cta)
 
-    // Dynamic hook generation based on topic and tone
-    const generateHook = () => {
-      const hooks: Record<string, string[]> = {
-        Inspirational: [
-          `This ${topic} truth took me years to learn.`,
-          `What if I told you ${topic} doesn't have to be hard?`,
-          `The moment everything changed with ${topic}...`,
-          `I stopped fighting ${topic} and started flowing with it.`,
-          `${topic} taught me something I'll never forget.`,
-          `Here's what nobody tells you about ${topic}.`,
-          `The ${topic} mindset shift that changed everything.`,
-        ],
-        Educational: [
-          `Here's what most people get wrong about ${topic}.`,
-          `${topic} simplified: The version you actually need.`,
-          `The ${topic} mistake that's costing you results.`,
-          `Let me save you months of ${topic} frustration.`,
-          `${topic} in 60 seconds (bookmark this).`,
-          `Stop overcomplicating ${topic}. Here's the simple version.`,
-          `The ${topic} framework that actually works.`,
-        ],
-        Conversational: [
-          `Can we talk about ${topic} for a second?`,
-          `Okay but why does nobody talk about ${topic} like this?`,
-          `Real talk: ${topic} doesn't have to be complicated.`,
-          `So I've been thinking about ${topic}...`,
-          `Hot take about ${topic} incoming.`,
-          `Here's my honest ${topic} opinion.`,
-          `${topic} thoughts while I have my coffee.`,
-        ],
-        "Bold & Direct": [
-          `Stop overcomplicating ${topic}. Seriously.`,
-          `The ${topic} truth you need to hear.`,
-          `If you're still struggling with ${topic}, read this.`,
-          `${topic} advice that actually works (no fluff).`,
-          `Forget everything you know about ${topic}.`,
-          `The only ${topic} advice you actually need.`,
-          `Your ${topic} approach is probably wrong.`,
-        ],
-        "Vulnerable & Honest": [
-          `I used to really struggle with ${topic}.`,
-          `Being honest about my ${topic} journey...`,
-          `${topic} almost made me give up. Here's what changed.`,
-          `The ${topic} mistake I'm embarrassed to admit.`,
-          `What I wish I knew about ${topic} sooner.`,
-          `Here's something I don't share about ${topic}...`,
-          `My honest ${topic} confession.`,
-        ],
-      }
-      return randomItem(hooks[selectedTone] || hooks.Conversational)
-    }
+    // Generate hashtags based on topic
+    const topicWords = topic.toLowerCase().split(" ")
+    const mainHashtag = `#${topicWords.join("")}`
+    const secondaryHashtags = [
+      "#contentcreator",
+      "#growthmindset",
+      "#realtalk",
+      "#authenticity",
+      "#personalbrand"
+    ]
 
-    // Dynamic body generation
-    const generateBody = () => {
-      const bodies: Record<string, string[]> = {
-        Inspirational: [
-          `I remember when ${topic} felt impossible.\n\nWaking up stressed. Nothing working. Feeling like everyone else had it figured out except me.\n\nThen something clicked.\n\nI stopped trying to be perfect and started being consistent.`,
-          `The thing about ${topic}?\n\nIt's not about knowing more. It's about doing more with what you know.\n\nI spent so long collecting information when I should have been taking action.`,
-          `Here's what ${topic} taught me:\n\nThe struggle is part of the process. The confusion is normal. The slow progress is still progress.\n\nEveryone figuring it out started exactly where you are.`,
-        ],
-        Educational: [
-          `Here's the thing about ${topic}:\n\n1. Most people overcomplicate it\n2. Consistency beats perfection\n3. The basics actually work\n\nThat's it. That's the whole secret.`,
-          `Let me break ${topic} down simply:\n\n→ Start before you're ready\n→ Do it badly until you do it well\n→ Adjust based on what works\n\nRepeat until results.`,
-          `${topic} in a nutshell:\n\nThe people who win aren't smarter or luckier.\n\nThey're just more consistent. They show up when they don't feel like it. They iterate when others quit.`,
-        ],
-        Conversational: [
-          `I know what you're thinking.\n\n"Does this actually work?"\n\nHonest answer: it did for me.\n\nWill it work for you? Only one way to find out.`,
-          `Can I be real with you?\n\n${topic} isn't magic. There's no secret formula.\n\nBut there IS a simple approach that works if you actually follow it.\n\nHere's what I mean:`,
-          `Here's the thing nobody tells you...\n\n${topic} is supposed to be hard at first.\n\nThe confusion? Normal. The slow progress? Expected. The wanting to quit? Everyone feels that.`,
-        ],
-        "Bold & Direct": [
-          `Here's the hard truth:\n\nNobody is coming to save you.\n\nStop waiting. Stop planning. Stop overthinking.\n\nThe only way through ${topic} is through it.`,
-          `I'm not going to sugarcoat this.\n\n${topic} requires work. Real, consistent, showing-up-when-you-don't-want-to work.\n\nIf that's not you, keep scrolling.`,
-          `Stop doing this:\n→ Making excuses\n→ Waiting for motivation\n→ Overcomplicating things\n\nStart doing this:\n→ Taking action today\n→ Being consistent\n→ Trusting the process`,
-        ],
-        "Vulnerable & Honest": [
-          `I'm going to be vulnerable here...\n\nI didn't always have ${topic} figured out.\n\nI've failed more times than I can count. There were days I wanted to quit.\n\nWhat got me through: remembering why I started.`,
-          `Here's something I don't share often:\n\n${topic} nearly broke me at one point.\n\nBut looking back, that struggle taught me everything I know now.\n\nThe hard season became my biggest teacher.`,
-          `The truth is...\n\nI still don't have all the answers with ${topic}.\n\nBut I've learned that's okay. Growth isn't linear. Imperfect action beats perfect planning.`,
-        ],
-      }
-      return randomItem(bodies[selectedTone] || bodies.Conversational)
-    }
-
-    // CTA generation
-    const generateCTA = () => {
-      if (cta) return cta
-      
-      const ctas = [
-        "Save this for when you need it.",
-        "Drop a comment if this resonated.",
-        "Share with someone who needs to hear this.",
-        "Which part hit hardest? Tell me below.",
-        "Tag someone on this journey with you.",
-        "Save now, thank me later.",
-        "What's your experience with this?",
-        "Agree? Disagree? Let's discuss.",
-        "Your turn - what would you add?",
-        "Follow for more real talk like this.",
-      ]
-      return randomItem(ctas)
-    }
-
-    // Generate hashtags
-    const topicHashtag = `#${topic.toLowerCase().replace(/[^a-z0-9]/g, "")}`
-    const nicheHashtags = shuffleArray([
-      "#contentcreator", "#growthmindset", "#motivation", "#success",
-      "#entrepreneur", "#personaldevelopment", "#mindset", "#inspiration",
-      "#businesstips", "#realtalk", "#authenticcontent", "#creatortips"
-    ]).slice(0, 5)
-
-    const hook = generateHook()
-    const body = generateBody()
-    const ctaText = generateCTA()
-
-    // Build caption based on length
-    let fullCaption = ""
-    
-    if (length === "Short (1-2 lines)") {
-      fullCaption = `${hook.split(".")[0]}.\n\n${ctaText}`
-    } else if (length === "Long (story format)") {
-      fullCaption = `${hook}\n\n${body}\n\n---\n\n${ctaText}`
-    } else {
-      // Medium
-      fullCaption = `${hook}\n\n${body.split("\n\n").slice(0, 2).join("\n\n")}\n\n${ctaText}`
-    }
-
-    const result = `STRATEGIC CAPTION FOR: "${topic.toUpperCase()}"
+    const result = `YOUR CAPTION
 
 
-ASSISTANT INSIGHT:
-
-${strategy.captionStrategy}
-
-${strategy.hookRecommendation ? `Hook Tip: ${strategy.hookRecommendation}` : ""}
-${strategy.toneGuidance ? `\nTone Tip: ${strategy.toneGuidance}` : ""}
+${caption}
 
 
 ---
 
 
-YOUR CAPTION:
+HASHTAGS
 
-${fullCaption}
-
-
----
-
-
-HASHTAGS:
-
-${topicHashtag} ${nicheHashtags.join(" ")}
+${mainHashtag} ${secondaryHashtags.slice(0, 4).join(" ")}
 
 
 ---
 
 
-CAPTION BREAKDOWN:
+TONE: ${selectedTone}
 
-Tone: ${selectedTone}
-Length: ${length || "Medium"}
-Content Type: ${strategy.contentType}
-
-
----
-
-
-STRATEGIC NOTES:
-
-• Your first line is your hook - it determines if people expand the caption
-• Line breaks improve readability on mobile (break every 1-2 sentences)
-• End with engagement drivers: questions, saves, shares
-• Read it out loud before posting - awkward phrasing will show
-
-
----
-
-
-QUICK REFINEMENT:
-
-If this doesn't feel quite right, try adjusting the tone. The same message lands differently when said casually vs boldly.
-
-Trust your gut - you know your audience best.`
+${selectedTone === "Educational" ? "Note: Educational tone includes tips/structure by design." : "Note: This caption flows naturally without forced structure."}`
 
     setResult(result)
     setLoading(false)
@@ -315,7 +355,7 @@ Trust your gut - you know your audience best.`
             Caption Generator
           </CardTitle>
           <CardDescription>
-            Create strategic captions with hook, body, and CTA.
+            Create natural, engaging captions that match your tone and topic.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -325,7 +365,7 @@ Trust your gut - you know your audience best.`
                 <Label htmlFor="topic">Post Topic *</Label>
                 <Input
                   id="topic"
-                  placeholder="e.g., Morning routine tips, Product launch"
+                  placeholder="e.g., Morning routine, Product launch, My journey"
                   value={topic}
                   onChange={(e) => setTopic(e.target.value)}
                   className="bg-input border-border"
@@ -333,25 +373,14 @@ Trust your gut - you know your audience best.`
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="cta">Call to Action (optional)</Label>
-                <Input
-                  id="cta"
-                  placeholder="e.g., Save this post, Comment 'READY'"
-                  value={cta}
-                  onChange={(e) => setCta(e.target.value)}
-                  className="bg-input border-border"
-                />
-              </div>
-
-              <div className="space-y-2">
-                <Label htmlFor="tone">Tone</Label>
+                <Label htmlFor="tone">Tone *</Label>
                 <Select onValueChange={setTone}>
                   <SelectTrigger className="bg-input border-border">
-                    <SelectValue placeholder="Auto-match to topic" />
+                    <SelectValue placeholder="Choose how it should sound" />
                   </SelectTrigger>
                   <SelectContent className="bg-card border-border">
                     <SelectItem value="Inspirational">Inspirational</SelectItem>
-                    <SelectItem value="Educational">Educational</SelectItem>
+                    <SelectItem value="Educational">Educational (includes tips/steps)</SelectItem>
                     <SelectItem value="Conversational">Conversational</SelectItem>
                     <SelectItem value="Bold & Direct">Bold & Direct</SelectItem>
                     <SelectItem value="Vulnerable & Honest">Vulnerable & Honest</SelectItem>
@@ -360,33 +389,30 @@ Trust your gut - you know your audience best.`
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="length">Caption Length</Label>
-                <Select onValueChange={setLength}>
-                  <SelectTrigger className="bg-input border-border">
-                    <SelectValue placeholder="Medium (recommended)" />
-                  </SelectTrigger>
-                  <SelectContent className="bg-card border-border">
-                    <SelectItem value="Short (1-2 lines)">Short (1-2 lines)</SelectItem>
-                    <SelectItem value="Medium (paragraph)">Medium (paragraph)</SelectItem>
-                    <SelectItem value="Long (story format)">Long (story format)</SelectItem>
-                  </SelectContent>
-                </Select>
+                <Label htmlFor="cta">Call to Action (optional)</Label>
+                <Input
+                  id="cta"
+                  placeholder="e.g., Save this post, Comment below"
+                  value={cta}
+                  onChange={(e) => setCta(e.target.value)}
+                  className="bg-input border-border"
+                />
               </div>
 
               <Button
-                onClick={generateCaption}
+                onClick={handleGenerate}
                 disabled={!topic || loading}
                 className="w-full bg-primary text-primary-foreground hover:bg-primary/90"
               >
                 {loading ? (
                   <>
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    Crafting Caption...
+                    Creating Caption...
                   </>
                 ) : (
                   <>
                     <MessageSquare className="mr-2 h-4 w-4" />
-                    Generate Strategic Caption
+                    Generate Caption
                   </>
                 )}
               </Button>
@@ -419,7 +445,7 @@ Trust your gut - you know your audience best.`
               <Textarea
                 readOnly
                 value={result}
-                placeholder="Your strategic caption will appear here..."
+                placeholder="Your caption will appear here..."
                 className="min-h-[350px] bg-input border-border font-mono text-sm resize-none"
               />
             </div>

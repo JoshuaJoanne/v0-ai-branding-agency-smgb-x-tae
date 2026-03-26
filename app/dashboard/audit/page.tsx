@@ -15,7 +15,7 @@ import {
 import { ClipboardCheck, Copy, Check, Loader2 } from "lucide-react"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 
-// Utility functions for randomization
+// Utility functions
 const shuffleArray = <T,>(array: T[]): T[] => {
   const shuffled = [...array]
   for (let i = shuffled.length - 1; i > 0; i--) {
@@ -25,12 +25,233 @@ const shuffleArray = <T,>(array: T[]): T[] => {
   return shuffled
 }
 
-const randomItem = <T,>(array: T[]): T => {
-  return array[Math.floor(Math.random() * array.length)]
+const randomItem = <T,>(array: T[]): T => array[Math.floor(Math.random() * array.length)]
+const pickRandom = <T,>(array: T[], count: number): T[] => shuffleArray(array).slice(0, count)
+
+// GENERATOR PURPOSE: Give realistic feedback on content or brand
+// Must feel honest and useful, identify real gaps, give simple improvements
+// Output: What's working, What's not, What to improve
+
+// Generate audit based on ALL inputs together
+function generateAudit(handle: string, platform: string, niche: string): string {
+  const selectedPlatform = platform || "Instagram"
+  const selectedNiche = niche || "General"
+  
+  // What's working - realistic positives based on niche
+  const whatsWorking = generateWhatsWorking(selectedNiche)
+  
+  // What's not working - honest gaps
+  const whatsNot = generateWhatsNot(selectedNiche, selectedPlatform)
+  
+  // What to improve - actionable steps
+  const improvements = generateImprovements(selectedNiche, selectedPlatform)
+  
+  return `AUDIT FOR @${handle}
+Platform: ${selectedPlatform}
+Niche: ${selectedNiche}
+
+
+---
+
+
+WHAT'S WORKING:
+
+${whatsWorking.map((item, i) => `${i + 1}. ${item}`).join("\n\n")}
+
+
+---
+
+
+WHAT NEEDS WORK:
+
+${whatsNot.map((item, i) => `${i + 1}. ${item}`).join("\n\n")}
+
+
+---
+
+
+WHAT TO IMPROVE (Priority Order):
+
+${improvements.map((item, i) => `${i + 1}. ${item}`).join("\n\n")}
+
+
+---
+
+
+QUICK WINS (Do This Week):
+
+${generateQuickWins(selectedNiche, selectedPlatform).join("\n")}
+
+
+---
+
+
+BOTTOM LINE:
+
+${generateBottomLine(selectedNiche)}`
 }
 
-const pickRandom = <T,>(array: T[], count: number): T[] => {
-  return shuffleArray(array).slice(0, count)
+function generateWhatsWorking(niche: string): string[] {
+  const generalPositives = [
+    "You're showing up consistently - that alone puts you ahead of most",
+    "Your niche focus is clear - people know what you're about",
+    "You're creating content (many talk about it, you're doing it)",
+    "Your profile has a clear direction",
+    "You're putting yourself out there - that takes courage",
+  ]
+  
+  const nicheSpecific: Record<string, string[]> = {
+    coaching: [
+      "Your expertise comes through in your content",
+      "You're positioning yourself as helpful, not salesy",
+      "Your content shows you understand your audience's pain points",
+    ],
+    fitness: [
+      "Your content shows real experience, not just theory",
+      "You're demonstrating rather than just telling",
+      "Your authenticity shows - not overly polished, just real",
+    ],
+    business: [
+      "You're sharing real insights, not just motivational fluff",
+      "Your content has substance over style",
+      "You're building credibility through your posts",
+    ],
+    creative: [
+      "Your work showcases your unique style",
+      "You're showing process, not just results",
+      "Your personality comes through in your content",
+    ],
+  }
+  
+  const nicheLower = niche.toLowerCase()
+  let specific: string[] = []
+  
+  if (/coach|consult|mentor/.test(nicheLower)) specific = nicheSpecific.coaching
+  else if (/fitness|health|workout/.test(nicheLower)) specific = nicheSpecific.fitness
+  else if (/business|marketing|entrepreneur/.test(nicheLower)) specific = nicheSpecific.business
+  else if (/design|creative|art|photo/.test(nicheLower)) specific = nicheSpecific.creative
+  else specific = []
+  
+  return [
+    ...pickRandom(generalPositives, 2),
+    ...pickRandom(specific.length > 0 ? specific : generalPositives, 1),
+  ]
+}
+
+function generateWhatsNot(niche: string, platform: string): string[] {
+  const gaps = [
+    "Bio could be clearer about what you actually do and who it's for",
+    "Hooks aren't stopping the scroll - first line needs more punch",
+    "Content format is repetitive - mixing it up would help",
+    "No clear call-to-action - people don't know what to do next",
+    "Posting consistency is inconsistent - algorithm rewards regularity",
+    "Engagement with others is low - social media is a two-way street",
+    "Value-to-promotion ratio feels off - more giving, less asking",
+    "Not leveraging all platform features (stories, reels, etc.)",
+    "No clear content pillars - posts feel scattered",
+    "Captions are too short/long - match platform expectations",
+  ]
+  
+  const platformSpecific: Record<string, string[]> = {
+    Instagram: [
+      "Not using all format types (Reels, Carousels, Stories)",
+      "Hashtag strategy seems random or outdated",
+      "No highlights organized or outdated highlights",
+    ],
+    TikTok: [
+      "Not using trending sounds/formats",
+      "Videos could hook faster - TikTok needs instant attention",
+      "Not engaging with comments enough",
+    ],
+    LinkedIn: [
+      "Posts feel too promotional for the platform",
+      "Not commenting on others' content enough",
+      "Not leveraging long-form or document posts",
+    ],
+    "Twitter/X": [
+      "Not threading content effectively",
+      "Tweet frequency could be higher for the algorithm",
+      "Not engaging in relevant conversations",
+    ],
+    YouTube: [
+      "Thumbnails could be more click-worthy",
+      "Titles don't create enough curiosity",
+      "Not using Shorts to drive channel growth",
+    ],
+  }
+  
+  return [
+    ...pickRandom(gaps, 2),
+    ...pickRandom(platformSpecific[platform] || platformSpecific.Instagram, 1),
+  ]
+}
+
+function generateImprovements(niche: string, platform: string): string[] {
+  const improvements = [
+    "Rewrite your bio: [What you do] + [Who you help] + [Clear CTA]",
+    "Create 3-5 content pillars and rotate between them",
+    "Spend 15-30 min daily engaging with accounts in your niche",
+    "Strengthen your hooks - test curiosity, controversy, or story openings",
+    "Add a clear CTA to every piece of content",
+    "Batch create content so you can post consistently",
+    "Study what's working for similar accounts - adapt, don't copy",
+    "Reply to every comment within the first hour of posting",
+    "Create a signature content series people associate with you",
+    "Focus on saves and shares as metrics, not just likes",
+  ]
+  
+  const nicheLower = niche.toLowerCase()
+  let nicheSpecific: string[] = []
+  
+  if (/coach|consult/.test(nicheLower)) {
+    nicheSpecific = [
+      "Share more client transformations (with permission)",
+      "Create a free resource that showcases your expertise",
+      "Position your DMs as a service, not just a contact point",
+    ]
+  } else if (/fitness|health/.test(nicheLower)) {
+    nicheSpecific = [
+      "Show more 'day in the life' content - people want to see the real stuff",
+      "Create before/after content (your own or clients)",
+      "Make your routines easy to follow and save-worthy",
+    ]
+  } else if (/business|marketing/.test(nicheLower)) {
+    nicheSpecific = [
+      "Share more real numbers and case studies",
+      "Create frameworks and templates people can use",
+      "Position yourself with a unique take, not generic advice",
+    ]
+  }
+  
+  return [
+    ...pickRandom(improvements, 3),
+    ...pickRandom(nicheSpecific.length > 0 ? nicheSpecific : improvements, 1),
+  ]
+}
+
+function generateQuickWins(niche: string, platform: string): string[] {
+  const quickWins = [
+    `• Update your bio with a clear value proposition`,
+    `• Pin your best-performing or most important post`,
+    `• Reply to your last 20 comments with value, not just "thanks"`,
+    `• Engage with 10 accounts in your niche today`,
+    `• Add a clear CTA to your bio (DM keyword, link, etc.)`,
+    `• Post one piece of content that addresses your audience's #1 struggle`,
+  ]
+  
+  return pickRandom(quickWins, 4)
+}
+
+function generateBottomLine(niche: string): string {
+  const bottomLines = [
+    "You have the foundation. Now it's about consistency and refinement. Focus on one improvement at a time rather than trying to fix everything at once.",
+    "Your content has potential. The key is optimizing what's already there, not starting from scratch. Small tweaks, big results.",
+    "The basics are in place. Now it's about standing out. Find your unique angle and lean into it harder.",
+    "You're doing more than most people. The difference between where you are and where you want to be is consistent, strategic action.",
+    "Progress over perfection. A good post today beats a perfect post never. Keep showing up and iterating.",
+  ]
+  
+  return randomItem(bottomLines)
 }
 
 export default function AuditPage() {
@@ -41,265 +262,13 @@ export default function AuditPage() {
   const [loading, setLoading] = useState(false)
   const [copied, setCopied] = useState(false)
 
-  const generateAudit = async () => {
+  const handleGenerate = async () => {
     if (!handle) return
     setLoading(true)
 
     await new Promise((resolve) => setTimeout(resolve, 1500))
 
-    const selectedPlatform = platform || "Instagram"
-    const selectedNiche = niche || "General"
-
-    // Platform-specific bio tips
-    const bioTips: Record<string, string[]> = {
-      Instagram: [
-        "Use line breaks strategically for readability",
-        "Add a clear value prop in the first line",
-        "Include relevant keywords for search",
-        "Use a strong CTA (DM keyword, link, etc.)",
-        "Add a credibility element (results, features, etc.)",
-      ],
-      TikTok: [
-        "Keep it short and punchy - max 80 characters",
-        "Lead with personality over credentials",
-        "Use a simple, memorable CTA",
-        "Include your content niche clearly",
-        "Consider adding a catchphrase or signature line",
-      ],
-      LinkedIn: [
-        "Lead with your professional value proposition",
-        "Include industry keywords for search visibility",
-        "Add measurable achievements when possible",
-        "Mention who you help and how",
-        "End with a connection invitation",
-      ],
-      "Twitter/X": [
-        "Every character counts - be concise",
-        "Show personality in limited space",
-        "Include your main topic/expertise",
-        "Consider a pinned tweet strategy",
-        "Use the website field strategically",
-      ],
-      YouTube: [
-        "First 100 characters are most visible",
-        "Include posting schedule if consistent",
-        "Mention your content categories",
-        "Add a collaboration/business email",
-        "Link to other social platforms",
-      ],
-    }
-
-    // Content pillar suggestions by niche type
-    const contentPillars = {
-      educational: [
-        "How-to tutorials and guides",
-        "Industry news and trends",
-        "Tool and resource reviews",
-        "Common mistakes and fixes",
-        "Expert interviews and insights",
-      ],
-      personal: [
-        "Behind-the-scenes content",
-        "Personal story and journey",
-        "Day in the life",
-        "Wins and lessons learned",
-        "Q&A and community engagement",
-      ],
-      promotional: [
-        "Product/service showcases",
-        "Testimonials and case studies",
-        "Offers and announcements",
-        "Results and transformations",
-        "FAQ and objection handling",
-      ],
-      engagement: [
-        "Polls and questions",
-        "Hot takes and opinions",
-        "Memes and relatable content",
-        "Community spotlights",
-        "Interactive challenges",
-      ],
-    }
-
-    // Immediate action items pool
-    const immediateActions = [
-      `Update your bio with a clear "${selectedNiche}" value proposition`,
-      "Create or update 3-5 highlight categories",
-      "Batch create 7 pieces of content for the week",
-      "Set up a consistent posting schedule",
-      "Pin your best-performing recent post",
-      "Add a clear CTA to your bio (DM keyword, link, etc.)",
-      "Reply to your last 20 comments with value",
-      "Update your profile picture if it's been 6+ months",
-      `Engage with 10 accounts in the ${selectedNiche} space`,
-      "Create a welcome story sequence for new followers",
-    ]
-
-    // Short-term action items pool
-    const shortTermActions = [
-      "Develop 3-4 distinct content pillars",
-      "Create hook templates for each content pillar",
-      "Engage authentically for 30+ mins daily",
-      "Test different content formats (Reels vs Carousels vs Stories)",
-      "Build an engagement pod or community group",
-      "Create a content repurposing system",
-      "Set up analytics tracking and review weekly",
-      "Develop a collaboration strategy with similar accounts",
-      "Create a series or recurring content format",
-      "Build an email list from your social following",
-    ]
-
-    // Long-term action items pool
-    const longTermActions = [
-      "Develop a signature content series people associate with you",
-      "Create a monetization strategy (products, services, sponsors)",
-      "Build strategic partnerships with complementary brands",
-      "Implement a content repurposing system across platforms",
-      "Create and launch a lead magnet or free resource",
-      "Develop a community (Discord, Circle, etc.)",
-      "Build a referral or affiliate program",
-      "Create user-generated content opportunities",
-      "Establish thought leadership in your niche",
-      "Scale content production with systems and/or team",
-    ]
-
-    // Quick wins pool
-    const quickWins = [
-      `Add "DM me ${randomItem(["START", "READY", "INFO", "YES", selectedNiche.toUpperCase().split(" ")[0]])}" to your bio`,
-      "Pin your best-performing post from the last month",
-      "Reply to 10 accounts in your niche with valuable comments",
-      "Share 3-5 stories with engagement stickers today",
-      "Update your profile picture if it doesn't match your brand",
-      "Create a simple link-in-bio landing page",
-      "Send a value-add DM to 5 engaged followers",
-      "Post a question sticker asking what content they want",
-      "Respond to every comment from the last 48 hours",
-      `Save 10 viral posts in your ${selectedNiche} niche for inspiration`,
-      "Create a 'Start Here' or 'About Me' highlight",
-      "Repost your best evergreen content with a fresh angle",
-    ]
-
-    // Platform-specific content mix suggestions
-    const contentMix: Record<string, string> = {
-      Instagram: "Reels (60%), Carousels (25%), Single posts (10%), Stories daily",
-      TikTok: "Trending sounds (40%), Original content (40%), Duets/Stitches (20%)",
-      LinkedIn: "Text posts (50%), Carousels/Docs (30%), Videos (15%), Polls (5%)",
-      "Twitter/X": "Threads (30%), Single tweets (40%), Replies/Quotes (25%), Media (5%)",
-      YouTube: "Long-form (40%), Shorts (40%), Community posts (20%)",
-    }
-
-    // Engagement strategies pool
-    const engagementStrategies = [
-      "Reply to all comments within 1 hour of posting",
-      "Use the 'first 30 minutes' rule - engage heavily right after posting",
-      "Create 'save-worthy' content (tutorials, lists, templates)",
-      "Ask questions that invite personal responses",
-      "Use engagement stickers strategically in stories",
-      "Create controversy-free hot takes in your niche",
-      "Respond with questions to keep conversations going",
-      "DM thank-you notes to engaged followers",
-      "Create inside jokes or references for your community",
-      "Host regular Q&A or AMA sessions",
-    ]
-
-    // Select random items for each section
-    const selectedBioTips = pickRandom(bioTips[selectedPlatform] || bioTips.Instagram, 4)
-    const selectedPillars = [
-      ...pickRandom(contentPillars.educational, 2),
-      ...pickRandom(contentPillars.personal, 1),
-      ...pickRandom(contentPillars.engagement, 1),
-      ...pickRandom(contentPillars.promotional, 1),
-    ].slice(0, 5)
-    const selectedImmediate = pickRandom(immediateActions, 4)
-    const selectedShortTerm = pickRandom(shortTermActions, 4)
-    const selectedLongTerm = pickRandom(longTermActions, 3)
-    const selectedQuickWins = pickRandom(quickWins, 5)
-    const selectedEngagement = pickRandom(engagementStrategies, 4)
-
-    const audit = `CONTENT & ACCOUNT AUDIT
-Account: @${handle}
-Platform: ${selectedPlatform}
-Niche: ${selectedNiche}
-
----
-
-PROFILE OPTIMIZATION
-
-Bio Checklist:
-${selectedBioTips.map(tip => `[ ] ${tip}`).join("\n")}
-
-Profile Picture:
-[ ] High quality and well-lit
-[ ] Face clearly visible (for personal brands)
-[ ] Consistent with brand identity
-[ ] Works as small thumbnail
-
-Highlights (if applicable):
-[ ] ${randomItem(["Organized by topic/category", "Clear, descriptive titles", "Updated with recent content"])}
-[ ] Custom covers matching brand aesthetic
-[ ] Include: ${randomItem(["About, Services, Results, FAQ", "Start Here, Tips, Behind-the-Scenes, Contact", "Intro, Value, Testimonials, Offers"])}
-
----
-
-CONTENT STRATEGY AUDIT
-
-Recommended Content Pillars for ${selectedNiche}:
-${selectedPillars.map((pillar, i) => `${i + 1}. ${pillar}`).join("\n")}
-
-Ideal Content Mix (${selectedPlatform}):
-${contentMix[selectedPlatform]}
-
-Content Questions to Ask:
-- Are you posting ${randomItem(["consistently", "at optimal times", "with strategic hashtags"])}?
-- Balance of ${randomItem(["value and promotion", "education and entertainment", "depth and quick hits"])}?
-- Using ${randomItem(["all available formats", "trending features", "native tools"]} effectively?
-- Hooks grabbing attention in first ${randomItem(["3 seconds", "2-3 words", "opening frame"])}?
-
----
-
-ENGAGEMENT AUDIT
-
-Priority Strategies:
-${selectedEngagement.map(strategy => `[ ] ${strategy}`).join("\n")}
-
-Community Building:
-[ ] ${randomItem(["DM strategy in place for leads and fans", "Clear response system for comments/DMs", "Automated welcome sequence for new followers"])}
-[ ] ${randomItem(["Creating saveable/shareable content", "Encouraging UGC (user-generated content)", "Building genuine relationships in niche"])}
-[ ] ${randomItem(["Engaging with similar accounts daily", "Participating in niche conversations", "Supporting and promoting others authentically"])}
-
----
-
-ACTION ITEMS (Priority Order)
-
-IMMEDIATE (This Week):
-${selectedImmediate.map((action, i) => `${i + 1}. ${action}`).join("\n")}
-
-SHORT-TERM (This Month):
-${selectedShortTerm.map((action, i) => `${i + 1}. ${action}`).join("\n")}
-
-LONG-TERM (90 Days):
-${selectedLongTerm.map((action, i) => `${i + 1}. ${action}`).join("\n")}
-
----
-
-QUICK WINS TO IMPLEMENT TODAY:
-
-${selectedQuickWins.map((win, i) => `${i + 1}. ${win}`).join("\n")}
-
----
-
-Audit generated for @${handle}
-Platform: ${selectedPlatform}
-Niche: ${selectedNiche}
-
-PRO TIP: ${randomItem([
-  "Focus on one improvement at a time rather than trying to fix everything at once.",
-  "Track your metrics before and after changes to see what actually works.",
-  "Consistency beats perfection - a good-enough post today beats a perfect post never.",
-  "Engagement is a two-way street - the more you give, the more you get.",
-  "Your bio is your first impression - test different versions and track follower growth.",
-])}`
-
+    const audit = generateAudit(handle, platform, niche)
     setResult(audit)
     setLoading(false)
   }
@@ -321,7 +290,7 @@ PRO TIP: ${randomItem([
             Content & Account Audit
           </CardTitle>
           <CardDescription>
-            Get a simple content and account audit with actionable steps to improve.
+            Get honest feedback: what's working, what's not, and what to improve.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -358,7 +327,7 @@ PRO TIP: ${randomItem([
                 <Label htmlFor="niche">Your Niche</Label>
                 <Input
                   id="niche"
-                  placeholder="e.g., Fitness, Business coaching"
+                  placeholder="e.g., Fitness coaching, Business marketing"
                   value={niche}
                   onChange={(e) => setNiche(e.target.value)}
                   className="bg-input border-border"
@@ -366,14 +335,14 @@ PRO TIP: ${randomItem([
               </div>
 
               <Button
-                onClick={generateAudit}
+                onClick={handleGenerate}
                 disabled={!handle || loading}
                 className="w-full bg-primary text-primary-foreground hover:bg-primary/90"
               >
                 {loading ? (
                   <>
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    Generating...
+                    Generating Audit...
                   </>
                 ) : (
                   <>

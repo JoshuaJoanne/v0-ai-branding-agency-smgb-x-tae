@@ -8,442 +8,299 @@ import { AtSign, Copy, Check, Loader2 } from "lucide-react"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { cn } from "@/lib/utils"
 
+// Utility
+const randomItem = <T,>(array: T[]): T => array[Math.floor(Math.random() * array.length)]
+
+// GENERATOR PURPOSE: Create engaging Threads-style posts
+// Must feel platform-native, not overly structured
+// QUICK THREAD = 1 line only, FULL THREAD = 5-8 posts
+// CTA ONLY if tone/goal fits
+
 const goals = ["More Engagement", "More Followers", "More Sales"]
 const tones = ["Relatable", "Bold", "Educational", "Storytelling", "Funny", "Casual"]
 
-// Strategic thread analysis
-function analyzeThreadStrategy(niche: string, topic: string, goal: string, tone: string) {
-  const topicLower = topic.toLowerCase()
+// Generate thread content based on ALL inputs together
+function generateThread(niche: string, topic: string, goal: string, tone: string): { quick: string; thread: string[]; cta: string | null } {
   
-  let strategicInsight = ""
-  let toneRationale = ""
-  let threadTip = ""
+  // Quick thread - ONE LINE ONLY based on tone
+  const quick = generateQuickThread(topic, tone)
   
-  // Goal-specific strategy
-  if (goal === "More Engagement") {
-    strategicInsight = "For engagement, your thread needs to create conversation, not just deliver information. Every tweet should make people want to respond, quote, or save."
-    threadTip = "End 2-3 tweets with questions or hot takes that invite responses. Controversy (done thoughtfully) drives comments."
-  } else if (goal === "More Followers") {
-    strategicInsight = "For followers, you need to prove you're worth following through this single thread. Deliver undeniable value AND show personality."
-    threadTip = "Make the thread feel complete but hint at more. End with a reason to follow for future value."
-  } else if (goal === "More Sales") {
-    strategicInsight = "For sales, the thread should solve a small problem completely while revealing a bigger problem only you can solve. Create the gap, then fill it."
-    threadTip = "Don't pitch until you've delivered massive value. The CTA should feel like a logical next step, not a hard sell."
-  }
+  // Full thread - 5-8 posts based on tone (tone controls everything)
+  const thread = generateFullThread(niche, topic, goal, tone)
   
-  // Tone-specific rationale
-  const toneInsights: Record<string, string> = {
-    Relatable: "Relatable threads build parasocial connection. People follow people they see themselves in. Vulnerability is your superpower here.",
-    Bold: "Bold threads polarize - and that's the point. You'll lose some people but the ones who stay become loyal fans. Commit to your stance.",
-    Educational: "Educational threads position you as the expert. But don't just share info - share your unique angle on the info. That's what makes you irreplaceable.",
-    Storytelling: "Story threads create emotional investment. People who feel something remember you. Focus on specific moments and sensory details.",
-    Funny: "Funny threads spread fastest but are hardest to make work. If it doesn't make YOU laugh out loud, don't post it. Forced humor kills engagement.",
-    Casual: "Casual threads feel like a peek inside your head. They work best for established audiences who already trust you. New followers might need more structure.",
-  }
-  toneRationale = toneInsights[tone] || toneInsights.Educational
+  // CTA - ONLY for certain tone/goal combos
+  const needsCTA = (tone === "Educational" || tone === "Bold") && (goal === "More Sales" || goal === "More Followers")
+  const cta = needsCTA ? generateCTA(topic, goal) : null
   
-  return { strategicInsight, toneRationale, threadTip }
+  return { quick, thread, cta }
 }
 
-// Tone variations for dynamic content
-const toneStyles: Record<string, { quickVariations: string[]; threadStyles: string[]; useCta: boolean }> = {
-  Relatable: {
-    quickVariations: [
-      "This is literally me trying to {topic} at 2am",
-      "Nobody warned me {topic} would be this hard",
-      "POV: You finally understand {topic}",
-      "Me pretending I have {topic} figured out",
-      "The {topic} struggle is real and I'm not okay",
-      "When {topic} hits different at midnight",
+// Quick thread - punchy one-liners
+function generateQuickThread(topic: string, tone: string): string {
+  const templates: Record<string, string[]> = {
+    Relatable: [
+      `Me trying to figure out ${topic} at 2am`,
+      `Nobody warned me ${topic} would be this hard`,
+      `The ${topic} struggle is real`,
+      `When ${topic} finally clicks after months`,
+      `${topic} expectations vs what actually happened`,
     ],
-    threadStyles: [
-      "personal-story",
-      "confession",
-      "day-in-life",
+    Bold: [
+      `Hot take: Most ${topic} advice is wrong`,
+      `Stop overcomplicating ${topic}`,
+      `The ${topic} truth nobody wants to hear`,
+      `Unpopular ${topic} opinion incoming`,
+      `${topic} gurus hate this`,
     ],
-    useCta: false,
-  },
-  Bold: {
-    quickVariations: [
-      "Hot take: Most people are doing {topic} completely wrong",
-      "Unpopular opinion about {topic} that needs to be said",
-      "I'm tired of pretending {topic} isn't broken",
-      "The truth about {topic} nobody wants to hear",
-      "Stop lying to yourself about {topic}",
-      "This {topic} advice is keeping you stuck",
+    Educational: [
+      `${topic} in 60 seconds`,
+      `The ${topic} framework that works`,
+      `Everything you need to know about ${topic}`,
+      `${topic} simplified`,
+      `Quick ${topic} breakdown`,
     ],
-    threadStyles: [
-      "controversial-take",
-      "myth-busting",
-      "reality-check",
+    Storytelling: [
+      `This ${topic} moment changed everything`,
+      `My ${topic} journey in a nutshell`,
+      `What ${topic} taught me about life`,
+      `From zero to ${topic}`,
+      `The ${topic} lesson I'll never forget`,
     ],
-    useCta: true,
-  },
-  Educational: {
-    quickVariations: [
-      "I spent 100+ hours learning {topic}. Here's everything:",
-      "{topic} explained in under 60 seconds",
-      "The complete beginner's guide to {topic}",
-      "5 {topic} mistakes I wish I knew earlier",
-      "How to master {topic} (step-by-step)",
-      "Everything you need to know about {topic}:",
+    Funny: [
+      `My ${topic} era is unhinged`,
+      `${topic} is my toxic trait`,
+      `Me explaining ${topic} to my friends:`,
+      `${topic} personality types (I'm all of them)`,
+      `Things ${topic} people understand`,
     ],
-    threadStyles: [
-      "step-by-step",
-      "tips-list",
-      "breakdown",
+    Casual: [
+      `Some ${topic} thoughts`,
+      `Been thinking about ${topic} lately`,
+      `Quick ${topic} observation`,
+      `Random ${topic} update`,
+      `${topic} vibes today`,
     ],
-    useCta: true,
-  },
-  Storytelling: {
-    quickVariations: [
-      "6 months ago, I knew nothing about {topic}. Today...",
-      "The moment {topic} changed everything for me",
-      "I almost gave up on {topic}. Then this happened:",
-      "From zero to {topic} expert: my journey",
-      "What {topic} taught me about life",
-      "The day I discovered {topic} was the day everything changed",
-    ],
-    threadStyles: [
-      "transformation",
-      "journey",
-      "lessons-learned",
-    ],
-    useCta: false,
-  },
-  Funny: {
-    quickVariations: [
-      "Me explaining {topic} to my family at dinner",
-      "{topic} is my toxic trait and I'm not sorry",
-      "Nobody: ... Me: *obsessing over {topic}*",
-      "My {topic} era is unhinged and I love it",
-      "When someone asks about {topic} and I black out for 2 hours",
-      "My therapist: So tell me about {topic}. Me:",
-    ],
-    threadStyles: [
-      "exaggerated",
-      "self-deprecating",
-      "chaotic",
-    ],
-    useCta: false,
-  },
-  Casual: {
-    quickVariations: [
-      "Been thinking about {topic} lately",
-      "Random {topic} thoughts while making coffee",
-      "Just some {topic} things I've noticed",
-      "Casual {topic} update for anyone interested",
-      "Quick {topic} thought before I forget",
-      "Nothing crazy, just some {topic} vibes",
-    ],
-    threadStyles: [
-      "thoughts",
-      "observations",
-      "stream-of-consciousness",
-    ],
-    useCta: false,
-  },
+  }
+  
+  return randomItem(templates[tone] || templates.Casual)
 }
 
-// Generate varied thread content based on tone
-function generateThreadContent(niche: string, topic: string, goal: string, tone: string): { quick: string; thread: string[]; cta: string | null } {
-  const toneConfig = toneStyles[tone]
-  const randomIndex = Math.floor(Math.random() * toneConfig.quickVariations.length)
-  const styleIndex = Math.floor(Math.random() * toneConfig.threadStyles.length)
-  
-  const quick = toneConfig.quickVariations[randomIndex].replace(/{topic}/g, topic)
-  
-  let thread: string[] = []
-  let cta: string | null = null
-  
-  const style = toneConfig.threadStyles[styleIndex]
-  
-  // Generate thread based on tone and style
+// Full thread - tone controls everything
+function generateFullThread(niche: string, topic: string, goal: string, tone: string): string[] {
   switch (tone) {
     case "Relatable":
-      thread = generateRelatableThread(niche, topic, style)
-      break
+      return generateRelatableThread(topic)
     case "Bold":
-      thread = generateBoldThread(niche, topic, style, goal)
-      cta = `Ready to actually fix your ${topic}? DM me "START" and let's talk.`
-      break
+      return generateBoldThread(topic)
     case "Educational":
-      thread = generateEducationalThread(niche, topic, style)
-      cta = goal === "More Sales" 
-        ? `Want the full ${topic} playbook? Link in bio.`
-        : `Save this for later. Follow for more ${niche} content.`
-      break
+      return generateEducationalThread(topic)
     case "Storytelling":
-      thread = generateStorytellingThread(niche, topic, style)
-      if (goal === "More Sales") {
-        cta = `This journey led me to create something special. Check the link in bio.`
-      }
-      break
+      return generateStorytellingThread(topic)
     case "Funny":
-      thread = generateFunnyThread(niche, topic, style)
-      break
+      return generateFunnyThread(topic)
     case "Casual":
-      thread = generateCasualThread(niche, topic, style)
-      break
+      return generateCasualThread(topic)
+    default:
+      return generateCasualThread(topic)
   }
-  
-  return { quick, thread, cta: toneConfig.useCta ? cta : null }
 }
 
-function generateRelatableThread(niche: string, topic: string, style: string): string[] {
-  const variations = [
+function generateRelatableThread(topic: string): string[] {
+  const threads = [
     [
       `Started ${topic} thinking it would be easy.`,
       `Spoiler: it was not easy.`,
-      `The amount of times I wanted to quit... honestly lost count.`,
-      `But here's the thing nobody tells you—`,
+      `The amount of times I wanted to quit...`,
+      `But here's the thing nobody tells you:`,
       `The struggle IS the story.`,
-      `Every "failure" was just data. Every setback was setup.`,
-      `Now when I look back, I wouldn't change a thing.`,
-      `If you're in the messy middle right now... keep going.`,
+      `Every setback was setup for something better.`,
+      `If you're in the messy middle right now - keep going.`,
     ],
     [
-      `Can we talk about how hard ${topic} actually is?`,
-      `Because I feel like everyone online makes it look effortless.`,
-      `Meanwhile I'm over here like... struggling.`,
-      `The comparison game is real and it's exhausting.`,
+      `Can we talk about ${topic}?`,
+      `Because everyone makes it look effortless online.`,
+      `Meanwhile I'm over here... struggling.`,
+      `The comparison game is exhausting.`,
       `But you know what I've realized?`,
       `Everyone's figuring it out as they go.`,
-      `Nobody has it all together. Nobody.`,
-      `We're all just doing our best with ${topic}.`,
+      `Nobody has it all together. We're all just doing our best.`,
     ],
     [
-      `My ${topic} journey in a nutshell:`,
-      `Week 1: "This is amazing I'm gonna crush it"`,
-      `Week 2: "Okay this is harder than I thought"`,
+      `My ${topic} journey:`,
+      `Week 1: "I've got this"`,
+      `Week 2: "This is harder than I thought"`,
       `Week 3: "Why did I start this"`,
-      `Week 4: "Actually... I think I'm getting it"`,
-      `Week 5+: The rollercoaster continues`,
-      `Sound familiar? Yeah. Same.`,
-    ],
-    [
-      `Nobody warns you about the ${topic} learning curve.`,
-      `It's not just hard. It's "question your entire life choices" hard.`,
-      `I've googled "is ${topic} worth it" at least 47 times.`,
-      `The answer is always the same: yes, but also... pain.`,
-      `Anyway, still here. Still trying.`,
-      `If you're going through it too, you're not alone.`,
-      `We're all just pretending we know what we're doing.`,
-    ],
-    [
-      `Things I wish someone told me about ${topic}:`,
-      `1. It takes longer than you think`,
-      `2. Everyone else is also confused`,
-      `3. The "overnight success" took 3 years`,
-      `4. It's okay to rest (not quit, just rest)`,
-      `5. You're doing better than you think`,
-      `Save this for your bad days.`,
-    ],
-    [
-      `Me vs ${topic}:`,
-      `Round 1: ${topic} wins`,
-      `Round 2: ${topic} wins again`,
-      `Round 3: ...still ${topic}`,
-      `Round 47: Wait... did I just figure something out?`,
-      `Round 48: Yep. Progress is real.`,
-      `The game isn't about winning every round. It's about staying in the ring.`,
+      `Week 4: "Wait... it's clicking"`,
+      `Sound familiar?`,
+      `The rollercoaster never really stops. You just get better at riding it.`,
     ],
   ]
-  return variations[Math.floor(Math.random() * variations.length)]
+  return randomItem(threads)
 }
 
-function generateBoldThread(niche: string, topic: string, style: string, goal: string): string[] {
-  const variations = [
+function generateBoldThread(topic: string): string[] {
+  const threads = [
     [
       `Unpopular opinion about ${topic}:`,
-      `Most "experts" are teaching you outdated strategies.`,
-      `I used to follow all the "rules" too.`,
-      `Guess what happened? Nothing. Zero results.`,
+      `Most "experts" are teaching outdated strategies.`,
+      `I followed all the rules. Got zero results.`,
       `Then I started questioning everything.`,
       `Tested what actually works vs what sounds good.`,
       `The difference? Night and day.`,
       `Stop blindly following. Start thinking critically.`,
     ],
     [
-      `Hard truth about ${topic} nobody wants to admit:`,
+      `Hard truth about ${topic}:`,
       `Your strategy isn't the problem.`,
       `Your consistency isn't the problem.`,
-      `Your execution is the problem.`,
+      `Your execution is.`,
       `You know what to do. You're just not doing it right.`,
       `Harsh? Maybe. True? Absolutely.`,
-      `This isn't meant to hurt you. It's meant to wake you up.`,
-    ],
-    [
-      `The ${topic} industry lied to you.`,
-      `They said you need to [common advice].`,
-      `They said it takes [unrealistic timeline].`,
-      `They said you need [expensive thing].`,
-      `All lies designed to keep you dependent.`,
-      `Here's the actual truth:`,
-      `You need less than you think. You just need the RIGHT things.`,
-    ],
-    [
-      `Hot take: Most ${topic} advice is garbage.`,
-      `I've tested it. I've tried it all.`,
-      `The fancy strategies? Mostly noise.`,
-      `The "secrets"? Usually common sense.`,
-      `What actually moves the needle:`,
-      `Doing the boring stuff. Consistently. For longer than is comfortable.`,
-      `That's it. That's the whole thread.`,
     ],
     [
       `Stop asking for permission to succeed at ${topic}.`,
       `You don't need another course.`,
       `You don't need to wait until you're "ready."`,
-      `You don't need anyone's approval.`,
       `You need to start. Today.`,
-      `The people ahead of you? They just started before you.`,
+      `The people ahead of you just started before you.`,
       `Your move.`,
     ],
-    [
-      `I'm going to say the quiet part loud about ${topic}:`,
-      `Most of you won't make it.`,
-      `Not because you can't. Because you won't.`,
-      `You'll get distracted. Give up too early. Chase shortcuts.`,
-      `But some of you? Some of you will go all in.`,
-      `This thread is for those people.`,
-      `For everyone else: keep scrolling. This isn't for you.`,
-    ],
   ]
-  return variations[Math.floor(Math.random() * variations.length)]
+  return randomItem(threads)
 }
 
-function generateEducationalThread(niche: string, topic: string, style: string): string[] {
-  const variations = [
+function generateEducationalThread(topic: string): string[] {
+  const threads = [
     [
       `${topic} masterclass (save this):`,
       `Step 1: Start with the fundamentals. Don't skip this.`,
-      `Step 2: Focus on one thing at a time. Depth > breadth.`,
+      `Step 2: Focus on one thing at a time.`,
       `Step 3: Apply immediately. Knowledge without action is useless.`,
-      `Step 4: Get feedback. You can't improve what you can't measure.`,
-      `Step 5: Iterate and refine. Progress, not perfection.`,
-      `Step 6: Teach others. This solidifies your understanding.`,
-      `Follow this framework and you'll be ahead of 90% of people.`,
+      `Step 4: Get feedback. Track what works.`,
+      `Step 5: Iterate and refine.`,
+      `Follow this and you'll be ahead of 90% of people.`,
     ],
     [
-      `5 ${topic} mistakes that cost me months:`,
-      `1. Trying to do everything at once (focus is everything)`,
-      `2. Not tracking my results (data beats feelings)`,
-      `3. Listening to too many voices (pick one mentor)`,
-      `4. Waiting for "perfect" timing (it doesn't exist)`,
-      `5. Giving up too early (compound results take time)`,
-      `Learn from my mistakes. Don't repeat them.`,
+      `5 ${topic} mistakes I made:`,
+      `1. Trying to do everything at once`,
+      `2. Not tracking my results`,
+      `3. Listening to too many voices`,
+      `4. Waiting for "perfect" timing`,
+      `5. Giving up too early`,
+      `Learn from my mistakes.`,
     ],
     [
-      `The ${topic} framework that changed everything:`,
-      `I call it the 3P System:`,
-      `PLAN: Know exactly what you're doing and why`,
-      `PRACTICE: Execute consistently, even when you don't feel like it`,
-      `PIVOT: Adjust based on results, not emotions`,
+      `The ${topic} framework that works:`,
+      `PLAN: Know what you're doing and why`,
+      `PRACTICE: Execute consistently`,
+      `PIVOT: Adjust based on results`,
       `Simple? Yes. Easy? No.`,
       `But simple + consistent = unstoppable.`,
     ],
   ]
-  return variations[Math.floor(Math.random() * variations.length)]
+  return randomItem(threads)
 }
 
-function generateStorytellingThread(niche: string, topic: string, style: string): string[] {
-  const variations = [
+function generateStorytellingThread(topic: string): string[] {
+  const threads = [
     [
-      `This time last year, I was completely lost with ${topic}.`,
-      `I'd tried everything. Nothing worked.`,
-      `I was ready to give up. Seriously.`,
+      `This time last year, I was lost with ${topic}.`,
+      `Tried everything. Nothing worked.`,
+      `Ready to give up. Seriously.`,
       `Then something shifted.`,
       `I stopped chasing tactics and started building systems.`,
-      `I stopped comparing and started creating.`,
-      `I stopped waiting and started doing.`,
-      `Today? Everything is different. And it started with that one decision.`,
+      `Today? Everything is different.`,
+      `It started with one decision to keep going.`,
     ],
     [
-      `The moment I knew ${topic} was going to work:`,
+      `The moment I knew ${topic} would work:`,
       `It wasn't a big win. It was a tiny one.`,
-      `Someone reached out and said my content helped them.`,
+      `Someone said my content helped them.`,
       `One person. That's all it took.`,
       `Because that one person proved it was possible.`,
       `That one person became ten. Then a hundred.`,
-      `Never underestimate the power of helping one person.`,
+      `Never underestimate helping one person.`,
     ],
     [
-      `3 years of ${topic} taught me this:`,
-      `Year 1: I thought I knew everything. I knew nothing.`,
-      `Year 2: I realized how much I didn't know. Growth began.`,
-      `Year 3: I learned the power of unlearning. Everything clicked.`,
+      `3 years of ${topic} taught me:`,
+      `Year 1: Thought I knew everything. Knew nothing.`,
+      `Year 2: Realized how much I didn't know. Growth began.`,
+      `Year 3: Learned the power of unlearning.`,
       `The journey isn't linear. It's a spiral.`,
-      `You keep revisiting the same lessons at deeper levels.`,
-      `That's not failure. That's mastery in progress.`,
+      `You revisit lessons at deeper levels.`,
+      `That's mastery in progress.`,
     ],
   ]
-  return variations[Math.floor(Math.random() * variations.length)]
+  return randomItem(threads)
 }
 
-function generateFunnyThread(niche: string, topic: string, style: string): string[] {
-  const variations = [
+function generateFunnyThread(topic: string): string[] {
+  const threads = [
     [
       `My ${topic} journey as a movie:`,
       `Genre: Comedy/Horror`,
       `Runtime: Still going`,
       `Rating: "Would not recommend but can't stop"`,
       `Best scene: Me at 3am going "just one more try"`,
-      `Worst scene: Explaining what I do to my relatives`,
       `Post-credits: There is no end. Send help.`,
     ],
     [
       `Things I say vs what I mean (${topic} edition):`,
-      `"I'm taking a break" = I'll be back in 5 minutes`,
+      `"I'm taking a break" = Back in 5 minutes`,
       `"Just testing something" = About to waste 3 hours`,
-      `"I have a strategy" = I'm completely winging it`,
+      `"I have a strategy" = Completely winging it`,
       `"It's fine" = It's not fine`,
       `"One more try" = 47 more tries`,
-      `We're all in this chaos together tbh`,
     ],
     [
       `${topic} personality types:`,
       `The Over-Thinker: Plans for 6 months, executes for 6 minutes`,
       `The Chaotic Creator: No plan, pure vibes, somehow works`,
-      `The Data Obsessed: Has 47 spreadsheets, analysis paralysis`,
-      `The Early Bird: Posts at 4am, wonders why no engagement`,
-      `The Night Owl: Best ideas at 2am, forgets them by morning`,
-      `Tag yourself (I'm all of them depending on the day)`,
+      `The Data Obsessed: 47 spreadsheets, analysis paralysis`,
+      `The Night Owl: Best ideas at 2am, forgets by morning`,
+      `Tag yourself (I'm all of them)`,
     ],
   ]
-  return variations[Math.floor(Math.random() * variations.length)]
+  return randomItem(threads)
 }
 
-function generateCasualThread(niche: string, topic: string, style: string): string[] {
-  const variations = [
+function generateCasualThread(topic: string): string[] {
+  const threads = [
     [
-      `Some ${topic} thoughts while I have my coffee:`,
+      `Some ${topic} thoughts with my coffee:`,
       `Been doing this for a while now.`,
       `Some days are great. Some days are meh.`,
       `But I keep showing up anyway.`,
-      `That's really the whole secret, isn't it?`,
-      `Just... keep going.`,
-      `Anyway, hope you're having a good day.`,
+      `That's really the whole secret.`,
+      `Just keep going.`,
     ],
     [
-      `Random ${topic} observations lately:`,
+      `Random ${topic} observations:`,
       `Things don't have to be complicated.`,
-      `Simple usually works better than clever.`,
-      `Consistency beats intensity every time.`,
-      `Taking breaks is actually productive.`,
+      `Simple usually beats clever.`,
+      `Consistency beats intensity.`,
+      `Taking breaks is productive.`,
       `Progress is progress, even when it's slow.`,
-      `That's it. Just some thoughts.`,
     ],
     [
-      `Quick ${topic} update for anyone who cares:`,
+      `Quick ${topic} update:`,
       `Still figuring things out.`,
-      `Made some progress this week though.`,
-      `Nothing groundbreaking, just steady.`,
+      `Made some progress this week.`,
+      `Nothing groundbreaking. Just steady.`,
       `Sometimes that's enough.`,
       `Thanks for being here.`,
     ],
   ]
-  return variations[Math.floor(Math.random() * variations.length)]
+  return randomItem(threads)
+}
+
+function generateCTA(topic: string, goal: string): string {
+  if (goal === "More Sales") {
+    return `Want the full ${topic} system? Link in bio.`
+  } else if (goal === "More Followers") {
+    return `Follow for more ${topic} content like this.`
+  }
+  return `Save this for later.`
 }
 
 export default function ThreadPage() {
@@ -456,25 +313,16 @@ export default function ThreadPage() {
   const [copiedQuick, setCopiedQuick] = useState(false)
   const [copiedThread, setCopiedThread] = useState(false)
 
-  const generateThread = async () => {
-    if (!niche || !topic || !goal || !tone) return
+  const handleGenerate = async () => {
+    if (!niche || !topic || !tone) return
     setLoading(true)
     setResult(null)
 
-  await new Promise((resolve) => setTimeout(resolve, 1500))
-  
-  // Get strategic analysis
-  const strategy = analyzeThreadStrategy(niche, topic, goal, tone)
-  
-  const content = generateThreadContent(niche, topic, goal, tone)
-  
-  // Add strategy to content
-  const enhancedContent = {
-    ...content,
-    strategy
-  }
-  
-  setResult(enhancedContent)
+    await new Promise((resolve) => setTimeout(resolve, 1500))
+
+    const selectedGoal = goal || "More Engagement"
+    const content = generateThread(niche, topic, selectedGoal, tone)
+    setResult(content)
     setLoading(false)
   }
 
@@ -504,209 +352,170 @@ export default function ThreadPage() {
             Thread Generator
           </CardTitle>
           <CardDescription>
-            Create scroll-stopping threads that match your voice and goals.
+            Create platform-native threads. Quick thread = 1 line. Full thread = 5-8 posts.
           </CardDescription>
         </CardHeader>
-        <CardContent className="space-y-6">
+        <CardContent>
           <div className="grid gap-6 md:grid-cols-2">
-            <div className="space-y-2">
-              <Label htmlFor="niche">Niche *</Label>
-              <Input
-                id="niche"
-                placeholder="e.g., Fitness, Marketing, Tech"
-                value={niche}
-                onChange={(e) => setNiche(e.target.value)}
-                className="bg-input border-border"
-              />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="topic">What is your thread about? *</Label>
-              <Input
-                id="topic"
-                placeholder="e.g., Building habits, Growing on social media"
-                value={topic}
-                onChange={(e) => setTopic(e.target.value)}
-                className="bg-input border-border"
-              />
-            </div>
-          </div>
-
-          <div className="space-y-2">
-            <Label>Goal *</Label>
-            <div className="flex flex-wrap gap-2">
-              {goals.map((g) => (
-                <Button
-                  key={g}
-                  type="button"
-                  variant={goal === g ? "default" : "outline"}
-                  size="sm"
-                  onClick={() => setGoal(g)}
-                  className={cn(
-                    goal === g 
-                      ? "bg-primary text-primary-foreground" 
-                      : "border-border hover:bg-secondary"
-                  )}
-                >
-                  {g}
-                </Button>
-              ))}
-            </div>
-          </div>
-
-          <div className="space-y-2">
-            <Label>Tone *</Label>
-            <div className="flex flex-wrap gap-2">
-              {tones.map((t) => (
-                <Button
-                  key={t}
-                  type="button"
-                  variant={tone === t ? "default" : "outline"}
-                  size="sm"
-                  onClick={() => setTone(t)}
-                  className={cn(
-                    tone === t 
-                      ? "bg-primary text-primary-foreground" 
-                      : "border-border hover:bg-secondary"
-                  )}
-                >
-                  {t}
-                </Button>
-              ))}
-            </div>
-          </div>
-
-          <Button
-            onClick={generateThread}
-            disabled={!niche || !topic || !goal || !tone || loading}
-            className="w-full bg-primary text-primary-foreground hover:bg-primary/90"
-          >
-            {loading ? (
-              <>
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                Generating your thread...
-              </>
-            ) : (
-              <>
-                <AtSign className="mr-2 h-4 w-4" />
-                Generate Thread
-              </>
-            )}
-          </Button>
-        </CardContent>
-      </Card>
-
-      {result && (
-        <div className="space-y-6 animate-in fade-in-0 duration-500">
-          {/* Strategic Insight */}
-          {result.strategy && (
-            <Card className="bg-card border-border border-primary/20">
-              <CardHeader className="pb-3">
-                <CardTitle className="text-lg text-foreground">Strategic Insight</CardTitle>
-                <CardDescription>Why this approach works for your goal</CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div>
-                  <p className="text-sm text-muted-foreground mb-1">Strategy:</p>
-                  <p className="text-foreground text-sm">{result.strategy.strategicInsight}</p>
-                </div>
-                <div>
-                  <p className="text-sm text-muted-foreground mb-1">Tone Rationale:</p>
-                  <p className="text-foreground text-sm">{result.strategy.toneRationale}</p>
-                </div>
-                <div>
-                  <p className="text-sm text-muted-foreground mb-1">Pro Tip:</p>
-                  <p className="text-foreground text-sm">{result.strategy.threadTip}</p>
-                </div>
-              </CardContent>
-            </Card>
-          )}
-
-          {/* Quick Thread */}
-          <Card className="bg-card border-border">
-            <CardHeader className="pb-3">
-              <div className="flex items-center justify-between">
-                <CardTitle className="text-lg text-foreground">Quick Thread</CardTitle>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={copyQuickThread}
-                  className="text-muted-foreground hover:text-foreground"
-                >
-                  {copiedQuick ? (
-                    <>
-                      <Check className="mr-1 h-4 w-4" />
-                      Copied
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="mr-1 h-4 w-4" />
-                      Copy
-                    </>
-                  )}
-                </Button>
+            <div className="space-y-4">
+              <div className="space-y-2">
+                <Label htmlFor="niche">Your Niche *</Label>
+                <Input
+                  id="niche"
+                  placeholder="e.g., Business coaching, Fitness"
+                  value={niche}
+                  onChange={(e) => setNiche(e.target.value)}
+                  className="bg-input border-border"
+                />
               </div>
-              <CardDescription>Short, scroll-stopping, punchy</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <p className="text-foreground text-lg font-medium">{result.quick}</p>
-            </CardContent>
-          </Card>
 
-          {/* Full Thread */}
-          <Card className="bg-card border-border">
-            <CardHeader className="pb-3">
-              <div className="flex items-center justify-between">
-                <CardTitle className="text-lg text-foreground">Full Thread</CardTitle>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={copyFullThread}
-                  className="text-muted-foreground hover:text-foreground"
-                >
-                  {copiedThread ? (
-                    <>
-                      <Check className="mr-1 h-4 w-4" />
-                      Copied
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="mr-1 h-4 w-4" />
-                      Copy Thread
-                    </>
-                  )}
-                </Button>
+              <div className="space-y-2">
+                <Label htmlFor="topic">Thread Topic *</Label>
+                <Input
+                  id="topic"
+                  placeholder="e.g., Building habits, Client results"
+                  value={topic}
+                  onChange={(e) => setTopic(e.target.value)}
+                  className="bg-input border-border"
+                />
               </div>
-              <CardDescription>{result.thread.length} posts • {tone} tone</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              {result.thread.map((post, index) => (
-                <div
-                  key={index}
-                  className="p-4 rounded-lg bg-secondary/50 border border-border"
-                >
-                  <div className="flex items-start gap-3">
-                    <span className="flex-shrink-0 h-6 w-6 rounded-full bg-primary/10 text-primary text-xs font-medium flex items-center justify-center">
-                      {index + 1}
-                    </span>
-                    <p className="text-foreground leading-relaxed">{post}</p>
-                  </div>
+
+              <div className="space-y-2">
+                <Label>Goal</Label>
+                <div className="flex flex-wrap gap-2">
+                  {goals.map((g) => (
+                    <Button
+                      key={g}
+                      type="button"
+                      variant={goal === g ? "default" : "outline"}
+                      size="sm"
+                      onClick={() => setGoal(g)}
+                      className={cn(
+                        goal === g
+                          ? "bg-primary text-primary-foreground"
+                          : "border-border hover:bg-muted"
+                      )}
+                    >
+                      {g}
+                    </Button>
+                  ))}
                 </div>
-              ))}
-              
-              {result.cta && (
-                <div className="p-4 rounded-lg bg-primary/5 border border-primary/20">
-                  <div className="flex items-start gap-3">
-                    <span className="flex-shrink-0 h-6 w-6 rounded-full bg-primary text-primary-foreground text-xs font-medium flex items-center justify-center">
-                      CTA
-                    </span>
-                    <p className="text-foreground leading-relaxed font-medium">{result.cta}</p>
+              </div>
+
+              <div className="space-y-2">
+                <Label>Tone *</Label>
+                <div className="flex flex-wrap gap-2">
+                  {tones.map((t) => (
+                    <Button
+                      key={t}
+                      type="button"
+                      variant={tone === t ? "default" : "outline"}
+                      size="sm"
+                      onClick={() => setTone(t)}
+                      className={cn(
+                        tone === t
+                          ? "bg-primary text-primary-foreground"
+                          : "border-border hover:bg-muted"
+                      )}
+                    >
+                      {t}
+                    </Button>
+                  ))}
+                </div>
+              </div>
+
+              <Button
+                onClick={handleGenerate}
+                disabled={!niche || !topic || !tone || loading}
+                className="w-full bg-primary text-primary-foreground hover:bg-primary/90"
+              >
+                {loading ? (
+                  <>
+                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                    Generating...
+                  </>
+                ) : (
+                  <>
+                    <AtSign className="mr-2 h-4 w-4" />
+                    Generate Thread
+                  </>
+                )}
+              </Button>
+            </div>
+
+            <div className="space-y-4">
+              {result && (
+                <>
+                  {/* Quick Thread */}
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between">
+                      <Label className="text-sm font-medium">Quick Thread (1 line)</Label>
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={copyQuickThread}
+                        className="text-muted-foreground hover:text-foreground"
+                      >
+                        {copiedQuick ? (
+                          <><Check className="mr-1 h-3 w-3" /> Copied</>
+                        ) : (
+                          <><Copy className="mr-1 h-3 w-3" /> Copy</>
+                        )}
+                      </Button>
+                    </div>
+                    <div className="p-3 bg-muted/50 rounded-lg border border-border">
+                      <p className="text-sm text-foreground">{result.quick}</p>
+                    </div>
                   </div>
+
+                  {/* Full Thread */}
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between">
+                      <Label className="text-sm font-medium">Full Thread ({result.thread.length} posts{result.cta ? " + CTA" : ""})</Label>
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={copyFullThread}
+                        className="text-muted-foreground hover:text-foreground"
+                      >
+                        {copiedThread ? (
+                          <><Check className="mr-1 h-3 w-3" /> Copied</>
+                        ) : (
+                          <><Copy className="mr-1 h-3 w-3" /> Copy</>
+                        )}
+                      </Button>
+                    </div>
+                    <div className="space-y-2 max-h-[300px] overflow-y-auto">
+                      {result.thread.map((post, i) => (
+                        <div key={i} className="p-3 bg-muted/50 rounded-lg border border-border">
+                          <p className="text-xs text-muted-foreground mb-1">Post {i + 1}</p>
+                          <p className="text-sm text-foreground">{post}</p>
+                        </div>
+                      ))}
+                      {result.cta && (
+                        <div className="p-3 bg-primary/10 rounded-lg border border-primary/20">
+                          <p className="text-xs text-primary mb-1">CTA</p>
+                          <p className="text-sm text-foreground">{result.cta}</p>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
+                  <p className="text-xs text-muted-foreground mt-2">
+                    Tone: {tone} • No CTA added for {tone} tone unless goal requires it
+                  </p>
+                </>
+              )}
+
+              {!result && !loading && (
+                <div className="flex items-center justify-center h-[300px] text-muted-foreground text-sm">
+                  Fill in the form and generate your thread
                 </div>
               )}
-            </CardContent>
-          </Card>
-        </div>
-      )}
+            </div>
+          </div>
+        </CardContent>
+      </Card>
     </div>
   )
 }
