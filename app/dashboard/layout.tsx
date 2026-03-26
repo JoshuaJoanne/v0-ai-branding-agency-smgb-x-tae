@@ -16,6 +16,7 @@ import {
   Video,
   Home,
   Building2,
+  AtSign,
 } from "lucide-react"
 import {
   SidebarProvider,
@@ -58,6 +59,11 @@ const tools = [
     name: "Caption Generator",
     href: "/dashboard/captions",
     icon: MessageSquare,
+  },
+  {
+    name: "Thread Generator",
+    href: "/dashboard/thread",
+    icon: AtSign,
   },
   {
     name: "Storytelling",
@@ -114,7 +120,7 @@ export default function DashboardLayout({
         </SidebarHeader>
         <SidebarContent>
           <SidebarGroup>
-            <SidebarGroupLabel>AI Tools (11)</SidebarGroupLabel>
+            <SidebarGroupLabel>AI Tools (12)</SidebarGroupLabel>
             <SidebarGroupContent>
               <SidebarMenu>
                 {tools.map((tool) => {
