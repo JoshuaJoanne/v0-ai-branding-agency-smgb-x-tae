@@ -15,7 +15,7 @@ import {
 import { User, Copy, Check, Loader2 } from "lucide-react"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 
-// Utility functions for randomization
+// Utility functions
 const shuffleArray = <T,>(array: T[]): T[] => {
   const shuffled = [...array]
   for (let i = shuffled.length - 1; i > 0; i--) {
@@ -48,146 +48,242 @@ export default function BioPage() {
 
     await new Promise((resolve) => setTimeout(resolve, 1500))
 
-    // Bio templates categorized by style
-    const bioTemplates = {
-      authority: [
-        {
-          name: "The Expert",
-          template: `${name} | ${role}\n${achievement || `Helping ${randomItem(["thousands", "hundreds", "clients worldwide"])} achieve results`}\n${randomItem(["Building in public", "Sharing what works", "Documenting the journey"])} | ${randomItem(["DM for collabs", "Let's connect", "Open to partnerships"])}`,
-          formula: "Name + Title + Credibility + CTA"
-        },
-        {
-          name: "The Specialist",
-          template: `${name}\n${role} | ${randomItem(["Featured in", "As seen on", "Trusted by"])} ${randomItem(["100+ brands", "Fortune 500s", "leading companies"])}\n${achievement || `${randomItem(["Expert", "Specialist", "Authority"])} in delivering results`}\n${randomItem(["Link below", "Resources in bio", "Free guide available"])}`,
-          formula: "Name + Role + Social proof + Achievement + CTA"
-        },
-        {
-          name: "The Credentialed",
-          template: `${name} | ${role}\n${randomItem(["Certified", "Licensed", "Accredited"])} ${role.toLowerCase()}\n${achievement || `${randomItem(["10+ years", "15+ years", "Decade"])} of experience`}\n${randomItem(["Book a call", "Free consultation", "Work with me"])} below`,
-          formula: "Name + Title + Credentials + Experience + CTA"
-        },
-      ],
-      relatable: [
-        {
-          name: "The Friendly Guide",
-          template: `${randomItem(["Just", "Simply", "Really just"])} a ${role.toLowerCase()} who ${randomItem(["figured some stuff out", "learned the hard way", "loves to share"])}.\n${randomItem(["Sharing what actually works", "No BS advice", "Real talk only"])} (not theory)\n${achievement || `${randomItem(["Results speak louder", "Here to help", "In the trenches with you"])} `}\n${randomItem(["Free resources", "Helpful content", "Guides"]} below`},
+    // Different output formats
+    const outputFormats = ["categorized", "ranked", "quick-list", "detailed"]
+    const selectedFormat = randomItem(outputFormats)
+
+    // Bio generation functions - each creates a unique bio
+    const bioGenerators = {
+      authority: () => {
+        const openers = [
+          `${name} | ${role}`,
+          `${name} - ${role}`,
+          `${role} | ${name}`,
+        ]
+        const credibilities = [
+          achievement || `Helping ${randomItem(["thousands", "creators", "brands", "clients worldwide"])} achieve results`,
+          achievement || `${randomItem(["Featured in", "As seen on", "Trusted by"])} ${randomItem(["top publications", "industry leaders", "major brands"])}`,
+          achievement || `${randomItem(["10+", "15+", "8+"])} years in the game`,
+        ]
+        const activities = [
+          randomItem(["Building in public", "Sharing what works", "Documenting the journey", "Teaching what I learn"]),
+          randomItem(["Simplifying the complex", "Making it make sense", "Breaking down the basics"]),
+          randomItem(["Real results, no BS", "Proof over promises", "Results-driven advice"]),
+        ]
+        const ctas = [
+          randomItem(["DM for collabs", "Let's connect", "Open to partnerships", "Link below"]),
+          randomItem(["Free guide in bio", "Resources below", "Start here"]),
+        ]
+        
+        return {
+          bio: `${randomItem(openers)}\n${randomItem(credibilities)}\n${randomItem(activities)} | ${randomItem(ctas)}`,
+          style: "Authority",
+          formula: "Name + Title + Credibility + Activity + CTA"
+        }
+      },
+      
+      relatable: () => {
+        const openers = [
+          `${randomItem(["Just", "Simply", "Really just"])} a ${role.toLowerCase()} who ${randomItem(["figured some stuff out", "learned the hard way", "loves to share"])}`,
+          `Your ${randomItem(["new", "friendly neighborhood", "go-to"])} ${role.toLowerCase()} ${randomItem(["friend", "bestie", "ally"])}`,
+          `${name} | ${randomItem(["Still learning", "Forever student", "Growing daily"])}`,
+        ]
+        const values = [
+          `${randomItem(["Sharing what actually works", "No BS advice", "Real talk only"])} (not theory)`,
+          `${randomItem(["Making", "Here to make", "Simplifying"])} ${role.toLowerCase().split(" ")[0]} ${randomItem(["less overwhelming", "actually fun", "make sense"])}`,
+          `${randomItem(["No gatekeeping here", "Sharing everything I know", "All the secrets, free"])}`,
+        ]
+        const proofs = [
+          achievement || randomItem(["Results speak louder", "Here to help", "In the trenches with you"]),
+          achievement || randomItem(["Making mistakes so you don't have to", "Documenting the process", "Keeping it real"]),
+        ]
+        const ctas = [
+          randomItem(["Free resources", "Helpful content", "Guides"]) + " below",
+          randomItem(["DMs always open", "Let's chat", "Say hi"]),
+        ]
+        
+        return {
+          bio: `${randomItem(openers)}\n${randomItem(values)}\n${randomItem(proofs)}\n${randomItem(ctas)}`,
+          style: "Relatable",
           formula: "Humble intro + Value prop + Social proof + CTA"
-        },
-        {
-          name: "The Real One",
-          template: `${name} | ${randomItem(["Still learning", "Forever student", "Growing daily"])}\n${role} sharing ${randomItem(["the real journey", "honest takes", "unfiltered advice"])}\n${achievement || `${randomItem(["Making mistakes so you don't have to", "Documenting the process", "Keeping it real"])}`}\n${randomItem(["DMs always open", "Let's chat", "Say hi"])}`,
-          formula: "Name + Humble positioning + Authentic value + CTA"
-        },
-        {
-          name: "The Connector",
-          template: `${randomItem(["Your new", "That", "The"])} ${role.toLowerCase()} ${randomItem(["friend", "bestie", "buddy"])}\n${randomItem(["Here to make", "Making", "Simplifying"])} ${role.toLowerCase().split(" ")[0]} ${randomItem(["less overwhelming", "actually fun", "make sense"])}\n${achievement || randomItem(["No gatekeeping here", "Sharing everything I know", "All the secrets, free"])}\nFollow along`,
-          formula: "Friendly position + Value promise + Generosity + Simple CTA"
-        },
-      ],
-      bold: [
-        {
-          name: "The Transformer",
-          template: `${name}\nI help ${randomItem(["ambitious people", "driven individuals", "action-takers"])} achieve ${randomItem(["extraordinary", "remarkable", "life-changing"])} results\n${achievement || `${randomItem(["Built multiple 6-figure businesses", "Transformed 500+ lives", "Generated $1M+ for clients"])}`}\nLink = ${randomItem(["your shortcut", "the fast track", "your next level"])}`,
-          formula: "Name + Clear offer + Proof + Urgency CTA"
-        },
-        {
-          name: "The Bold Statement",
-          template: `${name} | ${role}\n${randomItem(["Doing what they said couldn't be done", "Proving them all wrong", "Building the impossible"])}\n${achievement || `${randomItem(["Top 1% in my field", "Industry disruptor", "Leading the change"])}`}\n${randomItem(["Ready to level up?", "Join the movement", "Let's build"])} Link below`,
-          formula: "Name + Title + Bold claim + Achievement + CTA"
-        },
-        {
-          name: "The No-Fluff Expert",
-          template: `${role}. ${randomItem(["Period.", "That's it.", "Full stop."])}\n${randomItem(["No fluff", "No BS", "Straight talk"])}. ${randomItem(["Just results", "Real strategies", "Actual value"]}.\n${achievement || randomItem(["Numbers don't lie", "Results speak", "Proof in the pudding"])}\n${randomItem(["Tap the link", "Check below", "Link in bio"])} or ${randomItem(["keep scrolling", "stay stuck", "miss out"])}`,
-          formula: "Direct title + Anti-fluff statement + Proof + Challenge CTA"
-        },
-      ],
-      story: [
-        {
-          name: "The Transformation",
-          template: `From ${randomItem(["broke", "lost", "stuck", "confused"])} to ${role.toLowerCase()}\n${achievement || `Now ${randomItem(["living the dream", "doing what I love", "helping others do the same"])}`}\nShowing you the ${randomItem(["blueprint", "roadmap", "exact path"])} daily\nFollow for ${randomItem(["no-BS advice", "real talk", "the truth"])}`,
-          formula: "Transformation + Current state + Value + CTA"
-        },
-        {
-          name: "The Journey",
-          template: `${randomItem(["Plot twist:", "Chapter 2:", "New season:"])} ${name} became a ${role.toLowerCase()}\n${achievement || `${randomItem(["Against all odds", "Despite the doubters", "When everyone said no"])}`}\n${randomItem(["Documenting", "Sharing", "Capturing"])} the ${randomItem(["journey", "process", "adventure"])}\nYour turn is ${randomItem(["coming", "next", "closer than you think"])}`,
-          formula: "Story hook + Achievement + Activity + Encouraging CTA"
-        },
-        {
-          name: "The Before/After",
-          template: `${randomItem(["2 years ago", "Not long ago", "Once upon a time"])}: ${randomItem(["struggling", "clueless", "starting from zero"])}\n${randomItem(["Today", "Now", "These days"])}: ${role} ${randomItem(["changing lives", "making impact", "living proof"])}\n${achievement || "Your story can change too"}\n${randomItem(["Start here", "Begin below", "First step in link"])}`,
-          formula: "Before state + After state + Encouragement + CTA"
-        },
-      ],
-      minimal: [
-        {
-          name: "The Clean",
-          template: `${name}\n${role}\n${achievement || randomItem(["Making the complex simple", "Clarity through chaos", "Less noise, more signal"])}\n${randomItem(["Link in bio", "Resources below", "Tap here"])}`,
+        }
+      },
+      
+      bold: () => {
+        const openers = [
+          `${name} | ${role}`,
+          `${name}`,
+          `${role}. ${randomItem(["Period.", "That's it.", "Full stop."])}`,
+        ]
+        const claims = [
+          `I help ${randomItem(["ambitious people", "driven individuals", "action-takers"])} achieve ${randomItem(["extraordinary", "remarkable", "life-changing"])} results`,
+          `${randomItem(["Doing what they said couldn't be done", "Proving them all wrong", "Building the impossible"])}`,
+          `${randomItem(["No fluff", "No BS", "Straight talk"])}. ${randomItem(["Just results", "Real strategies", "Actual value"])}.`,
+        ]
+        const proofs = [
+          achievement || `${randomItem(["Built multiple 6-figure businesses", "Transformed 500+ lives", "Generated $1M+ for clients"])}`,
+          achievement || `${randomItem(["Top 1% in my field", "Industry disruptor", "Leading the change"])}`,
+          achievement || randomItem(["Numbers don't lie", "Results speak", "Proof in the pudding"]),
+        ]
+        const ctas = [
+          `Link = ${randomItem(["your shortcut", "the fast track", "your next level"])}`,
+          `${randomItem(["Ready to level up?", "Join the movement", "Let's build"])} Link below`,
+          `${randomItem(["Tap the link", "Check below", "Link in bio"])} or ${randomItem(["keep scrolling", "stay stuck", "miss out"])}`,
+        ]
+        
+        return {
+          bio: `${randomItem(openers)}\n${randomItem(claims)}\n${randomItem(proofs)}\n${randomItem(ctas)}`,
+          style: "Bold",
+          formula: "Strong opener + Bold claim + Proof + Urgency CTA"
+        }
+      },
+      
+      story: () => {
+        const befores = [
+          `From ${randomItem(["broke", "lost", "stuck", "confused", "clueless"])} to ${role.toLowerCase()}`,
+          `${randomItem(["Plot twist:", "Chapter 2:", "New season:"])} ${name} became a ${role.toLowerCase()}`,
+          `${randomItem(["2 years ago", "Not long ago", "Once upon a time"])}: ${randomItem(["struggling", "clueless", "starting from zero"])}`,
+        ]
+        const afters = [
+          `Now ${randomItem(["living the dream", "doing what I love", "helping others do the same"])}`,
+          `${randomItem(["Against all odds", "Despite the doubters", "When everyone said no"])}`,
+          `${randomItem(["Today", "Now", "These days"])}: ${role} ${randomItem(["changing lives", "making impact", "living proof"])}`,
+        ]
+        const activities = [
+          `${randomItem(["Documenting", "Sharing", "Capturing"])} the ${randomItem(["journey", "process", "adventure"])}`,
+          `Showing you the ${randomItem(["blueprint", "roadmap", "exact path"])} daily`,
+          achievement || "Your story can change too",
+        ]
+        const ctas = [
+          `Your turn is ${randomItem(["coming", "next", "closer than you think"])}`,
+          `Follow for ${randomItem(["no-BS advice", "real talk", "the truth"])}`,
+          `${randomItem(["Start here", "Begin below", "First step in link"])}`,
+        ]
+        
+        return {
+          bio: `${randomItem(befores)}\n${randomItem(afters)}\n${randomItem(activities)}\n${randomItem(ctas)}`,
+          style: "Story-driven",
+          formula: "Before state + After state + Activity + Encouraging CTA"
+        }
+      },
+      
+      minimal: () => {
+        const lines = [
+          [`${name}`, `${role}`, achievement || randomItem(["Making the complex simple", "Clarity through chaos", "Less noise, more signal"]), randomItem(["Link in bio", "Resources below", "Tap here"])],
+          [`${name} | ${role}`, achievement || randomItem(["Quality over quantity", "Focused on what matters", "Keeping it simple"]), randomItem(["Link", "Bio", "Below"]) + " for " + randomItem(["resources", "more", "everything"])],
+          [`${name}`, `${role.split(" ")[0]} ${randomItem(["enthusiast", "advocate", "believer"])}`, achievement || randomItem(["Simplicity wins", "Less is more", "Focus = freedom"]), randomItem(["More", "Links", "Resources"]) + " below"],
+        ]
+        const selected = randomItem(lines)
+        
+        return {
+          bio: selected.join("\n"),
+          style: "Minimal",
           formula: "Name + Role + One-liner + CTA"
-        },
-        {
-          name: "The Essentialist",
-          template: `${name} | ${role}\n${achievement || randomItem(["Quality over quantity", "Focused on what matters", "Keeping it simple"])}\n${randomItem(["Link", "Bio", "Below"])} for ${randomItem(["resources", "more", "everything"])}`,
-          formula: "Name + Role + Philosophy + Minimal CTA"
-        },
-        {
-          name: "The Zen",
-          template: `${name}\n${role.split(" ")[0]} ${randomItem(["enthusiast", "advocate", "believer"])}\n${achievement || randomItem(["Simplicity wins", "Less is more", "Focus = freedom"])}\n${randomItem(["More", "Links", "Resources"])} below`,
-          formula: "Name + Simple role + Mantra + CTA"
-        },
-      ],
+        }
+      },
     }
 
-    // Platform-specific adjustments
-    const platformTips: Record<string, string> = {
-      Instagram: "Use line breaks and emojis strategically. Keep it scannable.",
-      TikTok: "Short and punchy wins. Lead with personality.",
-      LinkedIn: "Professional tone, but still human. Include credentials.",
-      "Twitter/X": "160 characters max. Every word counts.",
-      YouTube: "Can be longer. Include channel value prop clearly.",
-    }
-
-    // Select one bio from each category
-    const selectedBios = Object.entries(bioTemplates).map(([category, templates]) => {
-      const selected = randomItem(templates)
-      return {
-        category: category.charAt(0).toUpperCase() + category.slice(1),
-        ...selected
-      }
+    // Generate 5 unique bios using different generators
+    const generatorKeys = Object.keys(bioGenerators) as Array<keyof typeof bioGenerators>
+    const selectedGenerators = shuffleArray(generatorKeys).slice(0, 5)
+    
+    const generatedBios = selectedGenerators.map((key, index) => {
+      const generator = bioGenerators[key]
+      return { ...generator(), index: index + 1 }
     })
 
-    // Shuffle and format
-    const shuffledBios = shuffleArray(selectedBios)
+    // Platform-specific tips
+    const platformTips: Record<string, string[]> = {
+      Instagram: [
+        "Use line breaks and emojis strategically. Keep it scannable.",
+        "150 characters max - every word matters.",
+        "Lead with what makes you follow-worthy.",
+      ],
+      TikTok: [
+        "Short and punchy wins. Lead with personality.",
+        "80 characters max. Personality over perfection.",
+        "Humor and authenticity convert best here.",
+      ],
+      LinkedIn: [
+        "Professional tone, but still human. Include credentials.",
+        "Focus on what you do for others, not just titles.",
+        "Keywords matter for discovery - think search terms.",
+      ],
+      "Twitter/X": [
+        "160 characters max. Every word counts.",
+        "Personality shines here - be memorable.",
+        "Hot takes and opinions build following faster.",
+      ],
+      YouTube: [
+        "Can be longer. Include channel value prop clearly.",
+        "Tell viewers exactly what they'll get by subscribing.",
+        "Include posting schedule if consistent.",
+      ],
+    }
 
-    const biosOutput = shuffledBios.map((bio, i) => 
-      `BIO ${i + 1}: The ${bio.name} Bio (${bio.category})\n${bio.template}\n\nFormula: ${bio.formula}`
-    ).join("\n\n---\n\n")
+    // Build output based on format
+    let biosOutput = ""
+    
+    if (selectedFormat === "categorized") {
+      biosOutput = generatedBios.map(bio => 
+        `BIO ${bio.index}: ${bio.style} Style\n\n${bio.bio}\n\nFormula: ${bio.formula}`
+      ).join("\n\n\n---\n\n\n")
+    } else if (selectedFormat === "ranked") {
+      const rankings = ["Best for new accounts", "Best for engagement", "Best for authority", "Best for conversions", "Best for personality"]
+      biosOutput = generatedBios.map((bio, i) => 
+        `BIO ${bio.index}: ${rankings[i]}\n\n${bio.bio}\n\nStyle: ${bio.style}`
+      ).join("\n\n\n---\n\n\n")
+    } else if (selectedFormat === "quick-list") {
+      biosOutput = generatedBios.map(bio => 
+        `${bio.index}. [${bio.style}]\n${bio.bio}`
+      ).join("\n\n\n")
+    } else {
+      // detailed
+      biosOutput = generatedBios.map(bio => 
+        `BIO ${bio.index}: The ${bio.style} Approach\n\n${bio.bio}\n\nFormula: ${bio.formula}\nBest for: ${randomItem(["Building trust", "Standing out", "Driving action", "Creating connection", "Showing expertise"])}`
+      ).join("\n\n\n---\n\n\n")
+    }
 
     const platformTip = platform && platformTips[platform]
-      ? `\nPLATFORM TIP (${platform}): ${platformTips[platform]}`
+      ? `\n\nPLATFORM TIP (${platform}):\n${randomItem(platformTips[platform])}`
       : ""
 
-    const result = `5 Bio Options for ${name}
+    const proTips = [
+      "Test different bios and track which one gets more profile visits.",
+      "Change your bio monthly to keep it fresh and relevant.",
+      "Your bio is prime real estate - make every character count.",
+      "A good bio makes people want to see your content AND follow.",
+      "Ask 3 friends which bio makes them most curious about you.",
+      "Your bio should answer: Who are you? What do you do? Why should I care?",
+    ]
 
----
+    const result = `5 BIO OPTIONS FOR ${name.toUpperCase()}
+
 
 ${biosOutput}
 
+
 ---
+
 
 Platform: ${platform || "All platforms"}
 ${platformTip}
 
-PRO TIP: Your bio should answer three questions:
+
+---
+
+
+YOUR BIO SHOULD ANSWER:
+
 1. Who are you?
 2. What do you do?
 3. Why should someone follow you?
 
-${randomItem([
-  "Test different bios and track which one gets more profile visits.",
-  "Change your bio monthly to keep it fresh and relevant.",
-  "Your bio is prime real estate - make every character count.",
-  "A good bio makes people want to see your content AND follow.",
-])}`
+
+---
+
+
+PRO TIP: ${randomItem(proTips)}`
 
     setResult(result)
     setLoading(false)

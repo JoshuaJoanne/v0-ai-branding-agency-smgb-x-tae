@@ -15,7 +15,7 @@ import {
 import { Building2, Copy, Check, Loader2 } from "lucide-react"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 
-// Utility functions for randomization
+// Utility functions
 const shuffleArray = <T,>(array: T[]): T[] => {
   const shuffled = [...array]
   for (let i = shuffled.length - 1; i > 0; i--) {
@@ -50,240 +50,273 @@ export default function BusinessNamePage() {
 
     await new Promise((resolve) => setTimeout(resolve, 1500))
 
+    // Different output formats
+    const outputFormats = ["categorized", "with-reasoning", "quick-list", "domain-focused"]
+    const selectedFormat = randomItem(outputFormats)
+
     const keywordList = keywords.split(",").map(k => k.trim()).filter(Boolean)
+    const mainKeyword = keywordList[0] || industry.split(" ")[0]
     
-    // Name building blocks
-    const prefixes = ["Peak", "Nova", "Prime", "Apex", "True", "Core", "Bold", "Rise", "Flow", "Spark", "Zen", "Pure", "Edge", "Volt", "Wave", "Shift", "Pulse", "Forge", "Nexus", "Hive"]
-    const suffixes = ["Hub", "Lab", "Co", "Pro", "HQ", "Zone", "Base", "Mind", "Works", "Craft", "Studio", "House", "Space", "Point", "Verse", "Stack", "Club", "Tribe", "Circle", "Collective"]
-    const actions = ["Launch", "Build", "Create", "Grow", "Scale", "Boost", "Level", "Drive", "Power", "Fuel", "Ignite", "Elevate", "Transform", "Amplify", "Accelerate"]
-    const qualities = ["Elite", "Premium", "Bright", "Swift", "Smart", "Fresh", "Bold", "Wild", "Clear", "Alpha", "Steady", "Agile", "Sleek", "Keen", "Vivid"]
+    // Name building blocks - massive variety
+    const prefixes = shuffleArray(["Peak", "Nova", "Prime", "Apex", "True", "Core", "Bold", "Rise", "Flow", "Spark", "Zen", "Pure", "Edge", "Volt", "Wave", "Shift", "Pulse", "Forge", "Nexus", "Hive", "Bloom", "Dash", "Aura", "Sync", "Flex", "Lume", "Beam", "Orbit", "Echo", "Vibe"])
+    const suffixes = shuffleArray(["Hub", "Lab", "Co", "Pro", "HQ", "Zone", "Base", "Mind", "Works", "Craft", "Studio", "House", "Space", "Point", "Verse", "Stack", "Club", "Tribe", "Circle", "Collective", "Agency", "Group", "Media", "Digital", "Creative"])
+    const actions = shuffleArray(["Launch", "Build", "Create", "Grow", "Scale", "Boost", "Level", "Drive", "Power", "Fuel", "Ignite", "Elevate", "Transform", "Amplify", "Accelerate", "Unlock", "Ascend", "Master"])
+    const qualities = shuffleArray(["Elite", "Premium", "Bright", "Swift", "Smart", "Fresh", "Bold", "Wild", "Clear", "Alpha", "Steady", "Agile", "Sleek", "Keen", "Vivid", "Vital", "Calm", "Lush"])
 
-    // Style-specific patterns
-    const namePatterns: Record<string, Array<() => { name: string; why: string }>> = {
-      "Modern & Minimal": [
-        () => {
-          const word = keywordList[0] ? capitalize(keywordList[0]) : randomItem(prefixes)
-          return { name: `${word}ly`, why: "Clean, tech-forward, easy to remember" }
-        },
-        () => {
-          const word = industry.split(" ")[0]
-          return { name: `${word}.io`, why: "Modern, digital-first, startup vibes" }
-        },
-        () => {
-          const prefix = keywordList[0] ? capitalize(keywordList[0]) : randomItem(prefixes)
-          return { name: prefix, why: "Single word, memorable, versatile" }
-        },
-        () => {
-          const word = randomItem(qualities)
-          return { name: `${word}${randomItem(["box", "kit", "app", "now"])}`, why: "Punchy, action-oriented, modern" }
-        },
-        () => {
-          const base = keywordList[0] ? capitalize(keywordList[0]) : randomItem(prefixes)
-          return { name: `Go${base}`, why: "Dynamic, inviting, action-focused" }
-        },
-      ],
-      "Bold & Edgy": [
-        () => {
-          const word = keywordList[0] ? keywordList[0].toUpperCase() : randomItem(prefixes).toUpperCase()
-          return { name: `${word} ${industry.split(" ")[0].toUpperCase()}`, why: "Strong, confident, industry leader vibe" }
-        },
-        () => {
-          const prefix = keywordList[0] ? capitalize(keywordList[0]) : randomItem(qualities)
-          return { name: `${prefix}Punk`, why: "Rebellious, disruptive, memorable" }
-        },
-        () => {
-          const action = randomItem(actions)
-          return { name: `${action}Mode`, why: "Action-oriented, energetic, bold" }
-        },
-        () => {
-          const word = randomItem(["Rogue", "Rebel", "Outlaw", "Maverick", "Titan"])
-          return { name: `${word} ${capitalize(industry.split(" ")[0])}`, why: "Stands out, challenges norms" }
-        },
-        () => {
-          const prefix = keywordList[0] ? capitalize(keywordList[0]) : randomItem(qualities)
-          return { name: `Un${prefix}`, why: "Contrarian, unique positioning" }
-        },
-      ],
-      "Professional & Corporate": [
-        () => {
-          const word = keywordList[0] ? capitalize(keywordList[0]) : randomItem(prefixes)
-          return { name: `${word} & Associates`, why: "Established, credible, B2B friendly" }
-        },
-        () => {
-          const word = keywordList[0] ? capitalize(keywordList[0]) : randomItem(qualities)
-          return { name: `${word} Group`, why: "Corporate, scalable, trustworthy" }
-        },
-        () => {
-          return { name: `${industry.split(" ")[0]} Partners`, why: "Professional, partnership-focused" }
-        },
-        () => {
-          const prefix = keywordList[0] ? capitalize(keywordList[0]) : randomItem(prefixes)
-          return { name: `${prefix} Consulting`, why: "Expert positioning, service-oriented" }
-        },
-        () => {
-          const word = randomItem(["Cornerstone", "Foundation", "Keystone", "Benchmark", "Standard"])
-          return { name: `${word} ${capitalize(industry.split(" ")[0])}`, why: "Reliable, foundational, trusted" }
-        },
-      ],
-      "Playful & Creative": [
-        () => {
-          const prefix = keywordList[0] ? capitalize(keywordList[0]) : randomItem(qualities)
-          return { name: `${prefix}Bee`, why: "Friendly, busy, approachable" }
-        },
-        () => {
-          const word = randomItem(["Happy", "Lucky", "Sunny", "Zippy", "Fizzy"])
-          return { name: `${word}${capitalize(industry.split(" ")[0])}`, why: "Positive vibes, memorable" }
-        },
-        () => {
-          return { name: `The ${capitalize(industry.split(" ")[0])} Club`, why: "Community feel, inclusive" }
-        },
-        () => {
-          const word = keywordList[0] ? capitalize(keywordList[0]) : randomItem(["Sprout", "Bloom", "Pop", "Zest", "Spark"])
-          return { name: `${word} Studio`, why: "Creative, boutique feel" }
-        },
-        () => {
-          const prefix = randomItem(["Little", "Tiny", "Mini", "Mighty", "Magic"])
-          return { name: `${prefix} ${capitalize(industry.split(" ")[0])}`, why: "Endearing, approachable, unique" }
-        },
-      ],
-      "Luxury & Premium": [
-        () => {
-          const word = keywordList[0] ? capitalize(keywordList[0]) : randomItem(["Luxe", "Elite", "Premier", "Prestige", "Opulent"])
-          return { name: `${word} ${capitalize(industry.split(" ")[0])}`, why: "High-end positioning, exclusive" }
-        },
-        () => {
-          return { name: `Maison ${capitalize(industry.split(" ")[0])}`, why: "French elegance, sophisticated" }
-        },
-        () => {
-          const word = randomItem(["Noir", "Blanc", "Or", "Argent", "Velvet"])
-          return { name: `${word} & Co`, why: "Timeless, refined, classic luxury" }
-        },
-        () => {
-          const prefix = keywordList[0] ? capitalize(keywordList[0]) : randomItem(qualities)
-          return { name: `The ${prefix} Collection`, why: "Curated, exclusive, premium" }
-        },
-        () => {
-          const word = randomItem(["Crown", "Crest", "Royal", "Heritage", "Legacy"])
-          return { name: `${word} ${capitalize(industry.split(" ")[0])}`, why: "Regal, established, premium" }
-        },
-      ],
-      "Friendly & Approachable": [
-        () => {
-          const prefix = keywordList[0] ? capitalize(keywordList[0]) : randomItem(prefixes)
-          return { name: `Hey${prefix}`, why: "Casual, inviting, modern" }
-        },
-        () => {
-          return { name: `${capitalize(industry.split(" ")[0])} Buddy`, why: "Helpful, supportive, friendly" }
-        },
-        () => {
-          const word = randomItem(["Neighbor", "Friend", "Helper", "Guide", "Ally"])
-          return { name: `Your ${capitalize(industry.split(" ")[0])} ${word}`, why: "Personal, relatable, trustworthy" }
-        },
-        () => {
-          const prefix = keywordList[0] ? capitalize(keywordList[0]) : randomItem(["Simple", "Easy", "Smooth", "Breeze", "Snap"])
-          return { name: `${prefix}Path`, why: "Solution-focused, accessible" }
-        },
-        () => {
-          return { name: `Together ${capitalize(industry.split(" ")[0])}`, why: "Community-driven, collaborative" }
-        },
-      ],
-    }
-
-    // Additional creative patterns that work for any style
-    const universalPatterns = [
-      () => {
-        const prefix = keywordList[0] ? capitalize(keywordList[0]) : randomItem(prefixes)
-        const suffix = randomItem(suffixes)
-        return { name: `${prefix}${suffix}`, why: "Combines strength word with community suffix" }
-      },
-      () => {
-        const word = industry.split(" ")[0]
-        return { name: `${word} Collective`, why: "Community-focused, collaborative feel" }
-      },
+    // Generate unique names with different methods
+    const nameGenerators = [
+      // Method 1: Prefix + Industry word
       () => {
         const prefix = randomItem(prefixes)
-        const word = keywordList[0] ? capitalize(keywordList[0]) : capitalize(industry.split(" ")[0])
-        return { name: `${prefix}${word}`, why: "Compound name, unique combination" }
+        const industryWord = capitalize(industry.split(" ")[0])
+        return {
+          name: `${prefix}${industryWord}`,
+          why: `Combines strength prefix with industry clarity`,
+          method: "Compound"
+        }
       },
+      // Method 2: Keyword + Suffix
+      () => {
+        const keyword = capitalize(mainKeyword)
+        const suffix = randomItem(suffixes)
+        return {
+          name: `${keyword} ${suffix}`,
+          why: `Your keyword paired with a professional suffix`,
+          method: "Classic"
+        }
+      },
+      // Method 3: Made-up tech word
+      () => {
+        const bases = ["Avi", "Cleo", "Dex", "Zeno", "Luma", "Nori", "Vex", "Quil", "Tova", "Mira"]
+        const endings = ["fy", "ly", "io", "ify", "er", "o", "a", "i", "x", "y"]
+        const base = randomItem(bases)
+        const ending = randomItem(endings)
+        return {
+          name: `${base}${ending}`,
+          why: `Modern, tech-forward, easy to trademark`,
+          method: "Invented"
+        }
+      },
+      // Method 4: Action + Target
       () => {
         const action = randomItem(actions)
-        const suffix = randomItem(["Lab", "Studio", "Works"])
-        return { name: `${action} ${suffix}`, why: "Action-oriented, creative positioning" }
+        const targets = ["Minds", "Brands", "Dreams", "Goals", "Growth", "Impact", "Results", "Success"]
+        return {
+          name: `${action} ${randomItem(targets)}`,
+          why: `Action-oriented, results-focused`,
+          method: "Action"
+        }
       },
+      // Method 5: The [Quality] [Noun]
       () => {
-        const word = keywordList[1] ? capitalize(keywordList[1]) : randomItem(qualities)
-        return { name: `The ${word} Co.`, why: "Classic, trustworthy, scalable" }
+        const quality = randomItem(qualities)
+        const nouns = ["Path", "Way", "Method", "Code", "Edge", "Shift", "Move", "Play"]
+        return {
+          name: `The ${quality} ${randomItem(nouns)}`,
+          why: `Distinctive with "The" - feels established`,
+          method: "Definitive"
+        }
+      },
+      // Method 6: Portmanteau
+      () => {
+        const word1 = capitalize(mainKeyword).slice(0, 3)
+        const word2 = randomItem(["verse", "wave", "flow", "sync", "hub", "rise", "shift", "mint"])
+        return {
+          name: `${word1}${word2}`,
+          why: `Unique blend of your keyword + modern suffix`,
+          method: "Portmanteau"
+        }
+      },
+      // Method 7: [Name] & Co / & Associates
+      () => {
+        const formats = [`${capitalize(mainKeyword)} & Co`, `${capitalize(mainKeyword)} & Associates`, `${capitalize(mainKeyword)} Group`]
+        return {
+          name: randomItem(formats),
+          why: `Classic, trustworthy, scalable`,
+          method: "Traditional"
+        }
+      },
+      // Method 8: Go/Hey/My prefix
+      () => {
+        const starters = ["Go", "Hey", "My", "Get", "Try"]
+        const word = capitalize(mainKeyword)
+        return {
+          name: `${randomItem(starters)}${word}`,
+          why: `Friendly, approachable, action-oriented`,
+          method: "Casual"
+        }
+      },
+      // Method 9: Single powerful word
+      () => {
+        const powerWords = shuffleArray(["Beacon", "Catalyst", "Maven", "Anchor", "Ember", "Summit", "Harbor", "Compass", "Venture", "Pioneer"])
+        return {
+          name: randomItem(powerWords),
+          why: `Single word = memorable, versatile, premium feel`,
+          method: "Single Word"
+        }
+      },
+      // Method 10: [Industry] + Creative suffix
+      () => {
+        const creativeSuffixes = ["ology", "ery", "ism", "ista", "ica", "ium"]
+        const base = capitalize(industry.split(" ")[0])
+        return {
+          name: `${base}${randomItem(creativeSuffixes)}`,
+          why: `Creates a new word around your industry`,
+          method: "Neologism"
+        }
+      },
+      // Method 11: Two keywords combined
+      () => {
+        const word1 = capitalize(mainKeyword)
+        const word2 = keywordList[1] ? capitalize(keywordList[1]) : randomItem(qualities)
+        return {
+          name: `${word1}${word2}`,
+          why: `Combines two meaningful words`,
+          method: "Double"
+        }
+      },
+      // Method 12: [Adjective] [Industry]
+      () => {
+        const adjectives = ["Brilliant", "Radiant", "Infinite", "Elevated", "Refined", "Curated", "Authentic"]
+        const industryWord = capitalize(industry.split(" ")[0])
+        return {
+          name: `${randomItem(adjectives)} ${industryWord}`,
+          why: `Descriptive + clear positioning`,
+          method: "Descriptive"
+        }
+      },
+      // Method 13: Alliterative
+      () => {
+        const letter = mainKeyword.charAt(0).toUpperCase()
+        const alliteratives: Record<string, string[]> = {
+          "A": ["Ace", "Arrow", "Atlas"], "B": ["Bold", "Bright", "Beyond"], "C": ["Core", "Clear", "Craft"],
+          "D": ["Dynamic", "Direct", "Drive"], "E": ["Elite", "Edge", "Evolve"], "F": ["First", "Fresh", "Forward"],
+          "G": ["Growth", "Glow", "Gain"], "H": ["Hub", "Harbor", "Horizon"], "I": ["Impact", "Ignite", "Infinite"],
+          "J": ["Journey", "Jolt", "Jump"], "K": ["Key", "Kinetic", "Keen"], "L": ["Launch", "Level", "Lift"],
+          "M": ["Momentum", "Maven", "Master"], "N": ["Next", "Nova", "North"], "O": ["Origin", "Orbit", "Onward"],
+          "P": ["Peak", "Pulse", "Prime"], "Q": ["Quest", "Quick", "Quality"], "R": ["Rise", "Reach", "Rapid"],
+          "S": ["Spark", "Swift", "Summit"], "T": ["Transform", "True", "Thrive"], "U": ["Up", "Ultra", "Unified"],
+          "V": ["Venture", "Vivid", "Vital"], "W": ["Wave", "Win", "Wild"], "X": ["Xcel", "Xtend", "Xpand"],
+          "Y": ["Yield", "Yes", "Yonder"], "Z": ["Zen", "Zero", "Zone"]
+        }
+        const words = alliteratives[letter] || alliteratives["S"]
+        return {
+          name: `${randomItem(words)} ${capitalize(mainKeyword)}`,
+          why: `Alliteration = memorable and catchy`,
+          method: "Alliterative"
+        }
+      },
+      // Method 14: Location-inspired (without actual location)
+      () => {
+        const locations = ["North", "South", "East", "West", "Central", "Urban", "Coastal", "Valley", "Highland"]
+        const industryWord = capitalize(industry.split(" ")[0])
+        return {
+          name: `${randomItem(locations)} ${industryWord}`,
+          why: `Geographic feel without being limiting`,
+          method: "Geographic"
+        }
+      },
+      // Method 15: Metaphorical
+      () => {
+        const metaphors = ["Lighthouse", "Bridge", "Gateway", "Cornerstone", "Foundation", "Keystone", "Trailhead", "Launchpad"]
+        const industryWord = capitalize(industry.split(" ")[0])
+        return {
+          name: `${randomItem(metaphors)} ${industryWord}`,
+          why: `Metaphor creates meaning and memorability`,
+          method: "Metaphorical"
+        }
       },
     ]
 
-    // Generate names based on style
-    const selectedStyle = style || randomItem(Object.keys(namePatterns))
-    const styleGenerators = namePatterns[selectedStyle] || namePatterns["Modern & Minimal"]
-    
-    // Get style-specific names
-    const styleNames = shuffleArray(styleGenerators).slice(0, 6).map(fn => fn())
-    
-    // Get universal names
-    const universalNames = shuffleArray(universalPatterns).slice(0, 4).map(fn => fn())
-    
-    // Combine and shuffle
-    const allNames = shuffleArray([...styleNames, ...universalNames]).slice(0, 10)
+    // Generate 10 unique names
+    const shuffledGenerators = shuffleArray(nameGenerators)
+    const generatedNames = shuffledGenerators.slice(0, 10).map(gen => gen())
 
-    // Format output by category
-    const categories = {
-      "MODERN & CLEAN": allNames.slice(0, 3),
-      "CREATIVE & UNIQUE": allNames.slice(3, 6),
-      "PROFESSIONAL": allNames.slice(6, 8),
-      "BOLD & MEMORABLE": allNames.slice(8, 10),
+    // Build output based on format
+    let namesOutput = ""
+    
+    if (selectedFormat === "categorized") {
+      const modern = generatedNames.slice(0, 3)
+      const creative = generatedNames.slice(3, 6)
+      const professional = generatedNames.slice(6, 8)
+      const bold = generatedNames.slice(8, 10)
+      
+      namesOutput = `MODERN & CLEAN:\n\n${modern.map((n, i) => `${i + 1}. ${n.name}\n   Why: ${n.why}`).join("\n\n")}\n\n\n---\n\n\nCREATIVE & UNIQUE:\n\n${creative.map((n, i) => `${i + 4}. ${n.name}\n   Why: ${n.why}`).join("\n\n")}\n\n\n---\n\n\nPROFESSIONAL:\n\n${professional.map((n, i) => `${i + 7}. ${n.name}\n   Why: ${n.why}`).join("\n\n")}\n\n\n---\n\n\nBOLD & MEMORABLE:\n\n${bold.map((n, i) => `${i + 9}. ${n.name}\n   Why: ${n.why}`).join("\n\n")}`
+    } else if (selectedFormat === "with-reasoning") {
+      namesOutput = generatedNames.map((n, i) => 
+        `${i + 1}. ${n.name}\n\n   Method: ${n.method}\n   Why it works: ${n.why}`
+      ).join("\n\n\n")
+    } else if (selectedFormat === "quick-list") {
+      namesOutput = generatedNames.map((n, i) => 
+        `${i + 1}. ${n.name}`
+      ).join("\n\n")
+      namesOutput += "\n\n\n(Check domain availability for your favorites!)"
+    } else {
+      // domain-focused
+      namesOutput = generatedNames.map((n, i) => {
+        const domainSuggestions = [
+          n.name.toLowerCase().replace(/\s+/g, "") + ".com",
+          "get" + n.name.toLowerCase().replace(/\s+/g, "") + ".com",
+          n.name.toLowerCase().replace(/\s+/g, "") + ".io",
+          "try" + n.name.toLowerCase().replace(/\s+/g, "") + ".com",
+        ]
+        return `${i + 1}. ${n.name}\n\n   Try: ${randomItem(domainSuggestions)}\n   Why: ${n.why}`
+      }).join("\n\n\n")
     }
 
-    let nameCount = 1
-    const namesOutput = Object.entries(categories).map(([category, names]) => {
-      const namesStr = names.map(n => {
-        const str = `${nameCount}. ${n.name}\n   Why it works: ${n.why}`
-        nameCount++
-        return str
-      }).join("\n\n")
-      return `CATEGORY: ${category}\n\n${namesStr}`
-    }).join("\n\n---\n\n")
+    const keywordText = keywordList.length > 0 ? keywordList.join(", ") : "Not specified"
 
-    const keywordText = keywordList.length > 0 ? keywordList.join(", ") : "growth, success, innovation"
+    const namingChecklist = shuffleArray([
+      "Easy to spell and pronounce",
+      "Domain available (.com preferred)",
+      "Social handles available",
+      "No trademark conflicts",
+      "Works internationally",
+      "Tells a story or evokes emotion",
+      "Easy to remember after one mention",
+      "Looks good as a logo",
+      "Passes the radio test (can spell after hearing)",
+      "No unintended meanings in other languages",
+    ]).slice(0, 6)
 
-    const result = `10 Business Name Ideas for ${industry}
+    const proTips = [
+      "Say it out loud 10 times. Does it still feel good?",
+      "Write it in a logo sketch. Does it look good visually?",
+      "The 'radio test' - Can someone spell it after hearing it once?",
+      "Check domain availability before falling in love with a name.",
+      "Get feedback from your target audience, not just friends and family.",
+      "Sleep on it - The right name should still feel good tomorrow.",
+      "Google it - Make sure there's no negative associations.",
+      "Check the name works as an email address.",
+      "Test it in a sentence: 'I work at [name]' - does it sound right?",
+    ]
+
+    const result = `10 BUSINESS NAME IDEAS FOR ${industry.toUpperCase()}
+
 
 Keywords: ${keywordText}
-Style: ${selectedStyle}
-Target Audience: ${audience || "General"}
+Style: ${style || "Mixed"}
+Target: ${audience || "General"}
+
 
 ---
+
 
 ${namesOutput}
 
+
 ---
+
 
 NAMING CHECKLIST:
 
-[ ] Easy to spell and pronounce
-[ ] Domain available (.com preferred)
-[ ] Social handles available
-[ ] No trademark conflicts
-[ ] Works internationally
-[ ] Tells a story or evokes emotion
+${namingChecklist.map(item => `[ ] ${item}`).join("\n")}
+
 
 ---
 
-PRO TIPS:
 
-${randomItem([
-  "Say it out loud - Does it roll off the tongue?",
-  "Write it in a logo - Does it look good visually?",
-  "The 'radio test' - Can someone spell it after hearing it once?",
-  "Check domain availability before falling in love with a name",
-  "Get feedback from your target audience, not just friends and family",
-  "Sleep on it - The right name should still feel good tomorrow",
-  "Google it - Make sure there's no negative associations",
-  "Consider how it'll look in an email address",
-])}`
+PRO TIP: ${randomItem(proTips)}`
 
     setResult(result)
     setLoading(false)

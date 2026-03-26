@@ -15,7 +15,7 @@ import {
 import { MessageSquare, Copy, Check, Loader2 } from "lucide-react"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 
-// Utility functions for randomization
+// Utility functions
 const shuffleArray = <T,>(array: T[]): T[] => {
   const shuffled = [...array]
   for (let i = shuffled.length - 1; i > 0; i--) {
@@ -48,8 +48,12 @@ export default function CaptionsPage() {
 
     await new Promise((resolve) => setTimeout(resolve, 1500))
 
-    // Hook templates by tone
-    const hooks = {
+    // Choose a completely random structure for the entire output
+    const structures = ["classic", "story-first", "bullet-heavy", "conversational", "minimal"]
+    const selectedStructure = randomItem(structures)
+
+    // Massive hook bank by tone
+    const hookBank = {
       Inspirational: [
         `Your ${topic} journey starts with a single decision.`,
         `What if I told you ${topic} could change everything?`,
@@ -57,22 +61,40 @@ export default function CaptionsPage() {
         `The moment I stopped fighting ${topic} and started flowing with it...`,
         `${topic} taught me something I'll never forget.`,
         `Ready to transform your relationship with ${topic}?`,
+        `Here's the ${topic} truth that set me free.`,
+        `Everything changed when I stopped overthinking ${topic}.`,
+        `${topic} isn't just a skill. It's a lifestyle.`,
+        `The ${topic} breakthrough you've been waiting for.`,
+        `What they don't tell you about ${topic}...`,
+        `${topic} looked impossible until I started.`,
       ],
       Educational: [
-        `Here's what ${randomItem(["99%", "95%", "most"])} of people get wrong about ${topic}.`,
+        `Here's what ${randomItem(["99%", "95%", "most", "too many"])} people get wrong about ${topic}.`,
         `${topic} breakdown: The simple version you needed.`,
         `The ${topic} framework that actually works.`,
         `Let's talk about ${topic}. This is important.`,
         `Save this ${topic} guide. You'll need it.`,
         `${topic} explained in a way that finally makes sense.`,
+        `The ${topic} truth nobody wants to share for free.`,
+        `I spent ${randomItem(["hours", "months", "years"])} learning ${topic} so you don't have to.`,
+        `${topic} 101: Everything you need in one post.`,
+        `The ${topic} mistake even experts make.`,
+        `Quick ${topic} breakdown (bookmark this).`,
+        `Here's the ${topic} cheat code.`,
       ],
       Conversational: [
         `Can we talk about ${topic} for a second?`,
-        `Okay but why is ${topic} so underrated?`,
+        `Okay but why is ${topic} so ${randomItem(["underrated", "complicated", "misunderstood"])}?`,
         `Real talk: ${topic} isn't as complicated as people make it.`,
         `Hot take about ${topic} coming in...`,
         `Honestly? ${topic} used to stress me out too.`,
         `So I tried something new with ${topic}...`,
+        `Nobody asked but here's my ${topic} opinion.`,
+        `${topic} thoughts while I have my coffee.`,
+        `Hear me out about ${topic}...`,
+        `Can we be real about ${topic}?`,
+        `Random ${topic} thought that might help you.`,
+        `Just some ${topic} things I've been thinking about.`,
       ],
       "Bold & Direct": [
         `Stop overcomplicating ${topic}. Seriously.`,
@@ -81,6 +103,12 @@ export default function CaptionsPage() {
         `If you're not doing this with ${topic}, you're falling behind.`,
         `Forget everything you know about ${topic}.`,
         `This ${topic} approach will change your life.`,
+        `${topic} is simpler than you think. Here's proof.`,
+        `The ${topic} BS nobody calls out.`,
+        `Stop making ${topic} harder than it needs to be.`,
+        `Your ${topic} approach is probably wrong. Here's why.`,
+        `The only ${topic} advice you actually need.`,
+        `${topic} myth that needs to die.`,
       ],
       "Vulnerable & Honest": [
         `I used to really struggle with ${topic}. Here's what changed.`,
@@ -89,113 +117,185 @@ export default function CaptionsPage() {
         `I almost gave up on ${topic}. This kept me going.`,
         `The ${topic} mistake I'm embarrassed to admit.`,
         `What I wish I knew about ${topic} sooner.`,
+        `I wasn't always good at ${topic}. Far from it.`,
+        `The ${topic} failure that taught me everything.`,
+        `Here's something I don't share about ${topic}...`,
+        `My honest ${topic} confession.`,
+        `The ${topic} struggle nobody sees behind the posts.`,
+        `I'm still figuring out ${topic}. And that's okay.`,
       ],
     }
 
-    // Body content templates
-    const bodyTemplates = {
-      Inspirational: [
-        `Every single person you admire started exactly where you are right now.\n\nThey had doubts. They had fears. They had ${randomItem(["moments of wanting to quit", "days where nothing worked", "people telling them no"])}.\n\nThe difference? They kept going anyway.`,
-        `Here's what changed everything for me:\n\nI stopped waiting for the ${randomItem(["perfect moment", "right time", "ideal conditions"])}.\nI stopped needing ${randomItem(["permission", "validation", "certainty"])}.\nI started ${randomItem(["taking imperfect action", "betting on myself", "trusting the process"])}.`,
-        `The truth about ${topic}?\n\nIt's not about being perfect.\nIt's not about having it all figured out.\nIt's about showing up ${randomItem(["day after day", "consistently", "even when it's hard"])}.`,
+    // Body content templates - completely different structures
+    const bodyStyles = {
+      story: [
+        `I remember ${randomItem(["exactly", "vividly", "clearly"])} when ${topic} felt impossible.\n\nI'd wake up ${randomItem(["stressed", "anxious", "overwhelmed"])} thinking about it. Nothing seemed to work.\n\nThen something clicked.\n\nI stopped trying to be ${randomItem(["perfect", "an expert", "like everyone else"])} and started ${randomItem(["being consistent", "focusing on basics", "trusting the process"])}.`,
+        
+        `${randomItem(["Last year", "A few months ago", "Not long ago"])}, I was in a completely different place with ${topic}.\n\nI thought I needed ${randomItem(["more time", "more resources", "to be different"])} to make it work.\n\nTurns out, I just needed to ${randomItem(["start", "simplify", "commit"])}.`,
+        
+        `Here's what they don't show you:\n\nThe ${randomItem(["late nights", "early mornings", "failures", "doubts"])} that come with ${topic}.\n\nThe moments where you question everything.\n\nBut also? The moments where it all comes together.`,
       ],
-      Educational: [
-        `Let me break this down:\n\n1. ${randomItem(["Start with clarity", "Know your why", "Define your goal"])} - without this, everything else falls apart\n\n2. ${randomItem(["Build systems", "Create habits", "Develop routines"])} - motivation fades, systems last\n\n3. ${randomItem(["Track progress", "Measure results", "Review regularly"])} - what gets measured gets managed`,
-        `Here's the ${randomItem(["3-step", "simple", "proven"])} framework:\n\nStep 1: ${randomItem(["Identify the problem", "Get clear on what you want", "Assess where you are"])}\nStep 2: ${randomItem(["Create a plan", "Map out the path", "Break it into chunks"])}\nStep 3: ${randomItem(["Execute consistently", "Take daily action", "Iterate and improve"])}`,
-        `${randomItem(["Research shows", "Studies prove", "Data confirms"])} that ${topic} success comes down to ${randomItem(["consistency over intensity", "progress over perfection", "action over planning"])}.\n\nThe people who win aren't ${randomItem(["smarter", "luckier", "more talented"])}. They're just more ${randomItem(["consistent", "persistent", "committed"])}.`,
+      educational: [
+        `Here's the thing about ${topic}:\n\n1. Most people overcomplicate it\n2. Consistency beats perfection\n3. The basics actually work\n\nThat's it. That's the whole secret.`,
+        
+        `Let me break down ${topic}:\n\nStep 1: Start before you're ready\nStep 2: Do it badly until you do it well\nStep 3: Adjust based on what works\n\nRepeat until results.`,
+        
+        `${topic} in a nutshell:\n\n${randomItem(["Research shows", "Studies prove", "Experience confirms"])} that ${randomItem(["consistency", "simplicity", "focus"])} beats ${randomItem(["intensity", "complexity", "trying everything"])} every time.\n\nThe people who win aren't ${randomItem(["smarter", "luckier", "more talented"])}. They're just more ${randomItem(["consistent", "patient", "committed"])}.`,
       ],
-      Conversational: [
-        `I know what you're thinking.\n\n"But does this actually work?"\n\nHonest answer: ${randomItem(["Yes, but only if you commit", "It did for me and hundreds of others", "See for yourself"])}.\n\nI was skeptical too. Then I ${randomItem(["tried it for 30 days", "gave it a real shot", "committed fully"])}.`,
-        `Here's the thing nobody tells you about ${topic}...\n\nIt's not supposed to be ${randomItem(["easy", "perfect", "instant"])}.\n\nThe ${randomItem(["struggle", "challenge", "difficulty"]} is part of it. And that's actually ${randomItem(["okay", "normal", "where growth happens"])}.`,
-        `Can I be real with you?\n\n${randomItem(["Most advice out there is garbage", "Everyone overcomplicates this", "The 'gurus' don't tell you the full story"])}.\n\nWhat actually matters: ${randomItem(["Doing the work", "Staying consistent", "Learning from failure"])}.`,
+      conversational: [
+        `I know what you're thinking.\n\n"But does this actually work?"\n\nHonest answer: it did for me.\n\nWill it work for you? Only one way to find out.`,
+        
+        `Can I be real with you for a second?\n\n${topic} isn't magic. There's no secret formula.\n\nBut there is a simple approach that works if you actually follow it.`,
+        
+        `Here's the thing nobody tells you about ${topic}...\n\nIt's not supposed to be ${randomItem(["easy", "quick", "perfect"])}.\n\nThe ${randomItem(["struggle", "learning curve", "challenges"])} is part of the process. And honestly? That's where growth happens.`,
       ],
-      "Bold & Direct": [
-        `Here's the hard truth:\n\n${randomItem(["Nobody is coming to save you", "Your excuses are holding you back", "You already know what to do"])}.\n\nStop ${randomItem(["waiting", "planning", "overthinking"])}.\nStart ${randomItem(["doing", "executing", "taking action"])}.\n\nThat's it. That's the whole strategy.`,
-        `I'm not going to sugarcoat this.\n\n${topic} requires ${randomItem(["sacrifice", "discipline", "uncomfortable action"])}.\n\nIf you're not willing to ${randomItem(["put in the work", "make changes", "get uncomfortable"])}, keep scrolling.\n\nBut if you're ready? Let's go.`,
-        `Stop doing this:\n- ${randomItem(["Making excuses", "Waiting for motivation", "Comparing yourself to others"])}\n- ${randomItem(["Overcomplicating things", "Seeking perfection", "Needing validation"])}\n\nStart doing this:\n- ${randomItem(["Taking imperfect action", "Showing up daily", "Betting on yourself"])}`,
+      bold: [
+        `Here's the hard truth:\n\n${randomItem(["Nobody is coming to save you", "Your excuses are holding you back", "You already know what to do"])}.\n\nStop ${randomItem(["waiting", "planning", "overthinking"])}. Start ${randomItem(["doing", "executing", "taking action"])}.\n\nThat's it. That's the whole strategy.`,
+        
+        `I'm not going to sugarcoat this.\n\n${topic} requires ${randomItem(["work", "commitment", "real effort"])}.\n\nIf you're not willing to ${randomItem(["show up daily", "put in the reps", "do the hard stuff"])}, keep scrolling.\n\nBut if you're ready? Let's go.`,
+        
+        `Stop doing this:\n- Making excuses\n- Waiting for motivation\n- Overcomplicating things\n\nStart doing this:\n- Taking action today\n- Being consistent\n- Trusting the process`,
       ],
-      "Vulnerable & Honest": [
-        `I'm going to be vulnerable here...\n\n${randomItem(["I didn't always have it figured out", "I've failed more times than I can count", "There were days I wanted to quit"])}.\n\nWhat got me through: ${randomItem(["One small step at a time", "Surrounding myself with the right people", "Remembering why I started"])}.`,
-        `Here's something I don't share often:\n\n${topic} nearly ${randomItem(["broke me", "made me give up", "crushed my confidence"])}.\n\nBut looking back, that ${randomItem(["struggle", "challenge", "failure"])} taught me ${randomItem(["everything I needed to know", "who I really was", "what truly matters"])}.`,
-        `The truth is...\n\nI still ${randomItem(["have doubts", "struggle sometimes", "don't have all the answers"])}.\n\nBut I've learned that ${randomItem(["progress isn't linear", "vulnerability is strength", "it's okay to not be okay"])}.\n\nAnd that's actually ${randomItem(["freeing", "empowering", "beautiful"])}.`,
+      vulnerable: [
+        `I'm going to be vulnerable here...\n\n${randomItem(["I didn't always have it figured out", "I've failed more times than I can count", "There were days I wanted to quit"])}.\n\nWhat got me through: ${randomItem(["One small step at a time", "Remembering why I started", "Believing it would get easier"])}.`,
+        
+        `Here's something I don't share often:\n\n${topic} nearly ${randomItem(["broke me", "made me give up", "crushed my confidence"])}.\n\nBut looking back, that ${randomItem(["struggle", "challenge", "season"])} taught me ${randomItem(["everything", "who I really am", "what I'm capable of"])}.`,
+        
+        `The truth is...\n\nI still ${randomItem(["have doubts", "struggle sometimes", "don't have all the answers"])}.\n\nBut I've learned that ${randomItem(["that's okay", "growth isn't linear", "imperfect action beats perfect planning"])}.`,
       ],
     }
 
-    // Value points templates
-    const valuePoints = shuffleArray([
-      `${randomItem(["The key insight", "What matters most", "The real secret"])}: ${randomItem(["Consistency beats perfection", "Small steps lead to big results", "Action creates clarity"])}`,
-      `${randomItem(["Remember this", "Don't forget", "Keep in mind"])}: ${randomItem(["Your pace is valid", "Comparison kills progress", "Every expert was once a beginner"])}`,
-      `${randomItem(["Pro tip", "Quick tip", "Hot tip"])}: ${randomItem(["Start before you're ready", "Done is better than perfect", "Progress is progress, no matter how small"])}`,
-    ]).slice(0, randomItem([1, 2]))
-
-    // Default CTAs if none provided
-    const defaultCTAs = [
+    // CTA options - varied and fresh
+    const ctaBank = [
       "Save this post and come back when you need it.",
       "Drop a comment if this resonated with you.",
-      "Share this with someone who needs to hear it today.",
-      "Follow for more content like this.",
+      "Share this with someone who needs to hear it.",
+      "Follow for more real talk about this stuff.",
       "Double tap if you agree.",
-      "Which point hit hardest? Tell me below.",
+      "Which part hit hardest? Tell me below.",
       "Tag someone who's on this journey with you.",
       "Save now, thank me later.",
+      "Bookmark this for when you need a reminder.",
+      "Leave a comment with your biggest takeaway.",
+      "Send this to a friend who needs it.",
+      "Your turn - what's your experience?",
+      "Agree? Disagree? Let's talk about it.",
+      "Share your thoughts in the comments.",
+      "This helped? There's more where this came from. Follow.",
     ]
 
-    // Hashtag pools by category
-    const hashtagPools = {
-      general: ["growth", "mindset", "motivation", "success", "entrepreneur", "personaldevelopment"],
-      topic: topic.toLowerCase().replace(/\s+/g, ""),
-      action: ["levelup", "grindmode", "nevergiveup", "keepgoing", "dailymotivation"],
-      community: ["supportsmallbusiness", "communityovercompetition", "togetherwerise"],
+    // Hashtag generation - more variety
+    const hashtagCategories = {
+      topic: `#${topic.toLowerCase().replace(/\s+/g, "")}`,
+      growth: shuffleArray(["#growth", "#mindset", "#motivation", "#success", "#personaldevelopment", "#selfimprovement", "#dailyinspiration"]),
+      content: shuffleArray(["#contentcreator", "#creatortips", "#contentstrategy", "#socialmedatips", "#instagramtips"]),
+      community: shuffleArray(["#community", "#support", "#together", "#realtalk", "#authentic"]),
     }
 
-    // Build the caption based on tone and length
-    const selectedTone = tone || randomItem(Object.keys(hooks))
-    const hook = randomItem(hooks[selectedTone as keyof typeof hooks] || hooks.Inspirational)
-    const body = randomItem(bodyTemplates[selectedTone as keyof typeof bodyTemplates] || bodyTemplates.Inspirational)
-    const finalCTA = cta || randomItem(defaultCTAs)
+    // Select tone or randomize
+    const selectedTone = tone || randomItem(Object.keys(hookBank))
+    const hook = randomItem(hookBank[selectedTone as keyof typeof hookBank] || hookBank.Inspirational)
+    
+    // Select body style based on tone mapping
+    const toneToBodyMap: Record<string, keyof typeof bodyStyles> = {
+      "Inspirational": randomItem(["story", "vulnerable"]),
+      "Educational": "educational",
+      "Conversational": "conversational",
+      "Bold & Direct": "bold",
+      "Vulnerable & Honest": "vulnerable",
+    }
+    const bodyStyle = toneToBodyMap[selectedTone] || randomItem(Object.keys(bodyStyles) as Array<keyof typeof bodyStyles>)
+    const body = randomItem(bodyStyles[bodyStyle])
+    
+    const finalCTA = cta || randomItem(ctaBank)
 
     // Build hashtags
     const hashtags = [
-      `#${hashtagPools.topic}`,
-      ...pickRandom(hashtagPools.general, 3).map(h => `#${h}`),
-      ...pickRandom(hashtagPools.action, 2).map(h => `#${h}`),
-      ...pickRandom(hashtagPools.community, 1).map(h => `#${h}`),
+      hashtagCategories.topic,
+      ...pickRandom(hashtagCategories.growth, 2),
+      ...pickRandom(hashtagCategories.content, 2),
+      ...pickRandom(hashtagCategories.community, 1),
     ].join(" ")
 
-    // Adjust output based on length
+    // Build caption based on length and structure
     let fullCaption = ""
+    
     if (length === "Short (1-2 lines)") {
-      fullCaption = `${hook}\n\n${finalCTA}`
+      // Super short - hook + cta
+      const shortHooks = [
+        `${topic} tip: ${randomItem(["Start before you're ready.", "Done beats perfect.", "Consistency over intensity."])}`,
+        hook.split(".")[0] + ".",
+        `${topic}? ${randomItem(["Simpler than you think.", "Stop overthinking it.", "Start today."])}`,
+      ]
+      fullCaption = `${randomItem(shortHooks)}\n\n${finalCTA}`
     } else if (length === "Long (story format)") {
-      fullCaption = `${hook}\n\n${body}\n\n${valuePoints.join("\n\n")}\n\n${finalCTA}`
+      // Full story format with clear sections
+      const valuePoint = randomItem([
+        `The key insight: ${randomItem(["Consistency beats perfection", "Small steps lead to big results", "Action creates clarity"])}`,
+        `Remember this: ${randomItem(["Your pace is valid", "Comparison kills progress", "Every expert was once a beginner"])}`,
+        `Pro tip: ${randomItem(["Start before you're ready", "Done is better than perfect", "Progress is progress, no matter how small"])}`,
+      ])
+      
+      fullCaption = `${hook}\n\n\n${body}\n\n\n${valuePoint}\n\n\n${finalCTA}`
     } else {
-      // Medium - default
-      fullCaption = `${hook}\n\n${body}\n\n${finalCTA}`
+      // Medium - hook + body + cta (most common, varied structures)
+      if (selectedStructure === "classic") {
+        fullCaption = `${hook}\n\n${body}\n\n${finalCTA}`
+      } else if (selectedStructure === "story-first") {
+        fullCaption = `${body}\n\n${hook}\n\n${finalCTA}`
+      } else if (selectedStructure === "bullet-heavy") {
+        const bullets = pickRandom([
+          "Consistency over intensity",
+          "Progress over perfection",
+          "Action over planning",
+          "Start before you're ready",
+          "Trust the process",
+          "Keep showing up",
+        ], 3)
+        fullCaption = `${hook}\n\n- ${bullets.join("\n- ")}\n\n${finalCTA}`
+      } else if (selectedStructure === "conversational") {
+        fullCaption = `${hook}\n\n${body}\n\n...anyway, that's my ${topic} take.\n\n${finalCTA}`
+      } else {
+        fullCaption = `${hook}\n\n${body.split("\n\n")[0]}\n\n${finalCTA}`
+      }
     }
 
-    const caption = `Full Caption for "${topic}"
-
----
-
-${fullCaption}
-
----
-
-HASHTAGS:
-${hashtags}
-
----
-
-Tone: ${selectedTone}
-Length: ${length || "Medium"}
-
-PRO TIP: ${randomItem([
+    const proTips = [
       "Break up text with line breaks every 1-2 sentences for mobile readability.",
       "Your first line is your hook - make it count.",
       "End with a question to boost comments.",
-      "Use emojis sparingly to break up text blocks.",
       "The algorithm favors posts that get saves and shares.",
-    ])}`
+      "Authenticity beats polish. Don't overthink it.",
+      "Post when your audience is active, not when you finish writing.",
+      "Read it out loud before posting. If it sounds awkward, rewrite it.",
+    ]
+
+    const caption = `CAPTION FOR "${topic.toUpperCase()}"
+
+
+---
+
+
+${fullCaption}
+
+
+---
+
+
+HASHTAGS:
+
+${hashtags}
+
+
+---
+
+
+Tone: ${selectedTone}
+Length: ${length || "Medium"}
+Structure: ${selectedStructure}
+
+
+PRO TIP: ${randomItem(proTips)}`
 
     setResult(caption)
     setLoading(false)
@@ -218,7 +318,7 @@ PRO TIP: ${randomItem([
             Caption Generator
           </CardTitle>
           <CardDescription>
-            Create complete captions with hook, body, value points, CTA, and hashtags.
+            Create complete captions with hook, body, CTA, and hashtags.
           </CardDescription>
         </CardHeader>
         <CardContent>

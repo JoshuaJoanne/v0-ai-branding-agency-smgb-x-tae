@@ -187,6 +187,33 @@ function generateRelatableThread(niche: string, topic: string, style: string): s
       `Week 5+: The rollercoaster continues`,
       `Sound familiar? Yeah. Same.`,
     ],
+    [
+      `Nobody warns you about the ${topic} learning curve.`,
+      `It's not just hard. It's "question your entire life choices" hard.`,
+      `I've googled "is ${topic} worth it" at least 47 times.`,
+      `The answer is always the same: yes, but also... pain.`,
+      `Anyway, still here. Still trying.`,
+      `If you're going through it too, you're not alone.`,
+      `We're all just pretending we know what we're doing.`,
+    ],
+    [
+      `Things I wish someone told me about ${topic}:`,
+      `1. It takes longer than you think`,
+      `2. Everyone else is also confused`,
+      `3. The "overnight success" took 3 years`,
+      `4. It's okay to rest (not quit, just rest)`,
+      `5. You're doing better than you think`,
+      `Save this for your bad days.`,
+    ],
+    [
+      `Me vs ${topic}:`,
+      `Round 1: ${topic} wins`,
+      `Round 2: ${topic} wins again`,
+      `Round 3: ...still ${topic}`,
+      `Round 47: Wait... did I just figure something out?`,
+      `Round 48: Yep. Progress is real.`,
+      `The game isn't about winning every round. It's about staying in the ring.`,
+    ],
   ]
   return variations[Math.floor(Math.random() * variations.length)]
 }
@@ -220,6 +247,33 @@ function generateBoldThread(niche: string, topic: string, style: string, goal: s
       `All lies designed to keep you dependent.`,
       `Here's the actual truth:`,
       `You need less than you think. You just need the RIGHT things.`,
+    ],
+    [
+      `Hot take: Most ${topic} advice is garbage.`,
+      `I've tested it. I've tried it all.`,
+      `The fancy strategies? Mostly noise.`,
+      `The "secrets"? Usually common sense.`,
+      `What actually moves the needle:`,
+      `Doing the boring stuff. Consistently. For longer than is comfortable.`,
+      `That's it. That's the whole thread.`,
+    ],
+    [
+      `Stop asking for permission to succeed at ${topic}.`,
+      `You don't need another course.`,
+      `You don't need to wait until you're "ready."`,
+      `You don't need anyone's approval.`,
+      `You need to start. Today.`,
+      `The people ahead of you? They just started before you.`,
+      `Your move.`,
+    ],
+    [
+      `I'm going to say the quiet part loud about ${topic}:`,
+      `Most of you won't make it.`,
+      `Not because you can't. Because you won't.`,
+      `You'll get distracted. Give up too early. Chase shortcuts.`,
+      `But some of you? Some of you will go all in.`,
+      `This thread is for those people.`,
+      `For everyone else: keep scrolling. This isn't for you.`,
     ],
   ]
   return variations[Math.floor(Math.random() * variations.length)]
