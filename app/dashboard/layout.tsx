@@ -42,14 +42,34 @@ const tools = [
     icon: Building2,
   },
   {
+    name: "Logo Prompts",
+    href: "/dashboard/logo",
+    icon: Palette,
+  },
+  {
     name: "Bio Generator",
     href: "/dashboard/bio",
     icon: User,
   },
   {
+    name: "Storytelling",
+    href: "/dashboard/storytelling",
+    icon: BookOpen,
+  },
+  {
     name: "Content Ideas",
     href: "/dashboard",
     icon: Lightbulb,
+  },
+  {
+    name: "Create Image Prompt",
+    href: "/dashboard/image-prompts",
+    icon: ImageIcon,
+  },
+  {
+    name: "Create Video Prompt",
+    href: "/dashboard/video-prompts",
+    icon: Video,
   },
   {
     name: "Hook Generator",
@@ -67,34 +87,14 @@ const tools = [
     icon: AtSign,
   },
   {
-    name: "Storytelling",
-    href: "/dashboard/storytelling",
-    icon: BookOpen,
-  },
-  {
-    name: "Logo Prompts",
-    href: "/dashboard/logo",
-    icon: Palette,
-  },
-  {
-    name: "Story Slides",
-    href: "/dashboard/story-slides",
-    icon: Layers,
-  },
-  {
     name: "Audit",
     href: "/dashboard/audit",
     icon: ClipboardCheck,
   },
   {
-    name: "Create Image Prompt",
-    href: "/dashboard/image-prompts",
-    icon: ImageIcon,
-  },
-  {
-    name: "Create Video Prompt",
-    href: "/dashboard/video-prompts",
-    icon: Video,
+    name: "Story Slides",
+    href: "/dashboard/story-slides",
+    icon: Layers,
   },
   {
     name: "Branding Support",
