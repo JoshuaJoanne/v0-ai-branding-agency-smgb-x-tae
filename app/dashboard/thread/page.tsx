@@ -11,6 +11,40 @@ import { cn } from "@/lib/utils"
 const goals = ["More Engagement", "More Followers", "More Sales"]
 const tones = ["Relatable", "Bold", "Educational", "Storytelling", "Funny", "Casual"]
 
+// Strategic thread analysis
+function analyzeThreadStrategy(niche: string, topic: string, goal: string, tone: string) {
+  const topicLower = topic.toLowerCase()
+  
+  let strategicInsight = ""
+  let toneRationale = ""
+  let threadTip = ""
+  
+  // Goal-specific strategy
+  if (goal === "More Engagement") {
+    strategicInsight = "For engagement, your thread needs to create conversation, not just deliver information. Every tweet should make people want to respond, quote, or save."
+    threadTip = "End 2-3 tweets with questions or hot takes that invite responses. Controversy (done thoughtfully) drives comments."
+  } else if (goal === "More Followers") {
+    strategicInsight = "For followers, you need to prove you're worth following through this single thread. Deliver undeniable value AND show personality."
+    threadTip = "Make the thread feel complete but hint at more. End with a reason to follow for future value."
+  } else if (goal === "More Sales") {
+    strategicInsight = "For sales, the thread should solve a small problem completely while revealing a bigger problem only you can solve. Create the gap, then fill it."
+    threadTip = "Don't pitch until you've delivered massive value. The CTA should feel like a logical next step, not a hard sell."
+  }
+  
+  // Tone-specific rationale
+  const toneInsights: Record<string, string> = {
+    Relatable: "Relatable threads build parasocial connection. People follow people they see themselves in. Vulnerability is your superpower here.",
+    Bold: "Bold threads polarize - and that's the point. You'll lose some people but the ones who stay become loyal fans. Commit to your stance.",
+    Educational: "Educational threads position you as the expert. But don't just share info - share your unique angle on the info. That's what makes you irreplaceable.",
+    Storytelling: "Story threads create emotional investment. People who feel something remember you. Focus on specific moments and sensory details.",
+    Funny: "Funny threads spread fastest but are hardest to make work. If it doesn't make YOU laugh out loud, don't post it. Forced humor kills engagement.",
+    Casual: "Casual threads feel like a peek inside your head. They work best for established audiences who already trust you. New followers might need more structure.",
+  }
+  toneRationale = toneInsights[tone] || toneInsights.Educational
+  
+  return { strategicInsight, toneRationale, threadTip }
+}
+
 // Tone variations for dynamic content
 const toneStyles: Record<string, { quickVariations: string[]; threadStyles: string[]; useCta: boolean }> = {
   Relatable: {
@@ -427,10 +461,20 @@ export default function ThreadPage() {
     setLoading(true)
     setResult(null)
 
-    await new Promise((resolve) => setTimeout(resolve, 1500))
-
-    const content = generateThreadContent(niche, topic, goal, tone)
-    setResult(content)
+  await new Promise((resolve) => setTimeout(resolve, 1500))
+  
+  // Get strategic analysis
+  const strategy = analyzeThreadStrategy(niche, topic, goal, tone)
+  
+  const content = generateThreadContent(niche, topic, goal, tone)
+  
+  // Add strategy to content
+  const enhancedContent = {
+    ...content,
+    strategy
+  }
+  
+  setResult(enhancedContent)
     setLoading(false)
   }
 
@@ -553,6 +597,30 @@ export default function ThreadPage() {
 
       {result && (
         <div className="space-y-6 animate-in fade-in-0 duration-500">
+          {/* Strategic Insight */}
+          {result.strategy && (
+            <Card className="bg-card border-border border-primary/20">
+              <CardHeader className="pb-3">
+                <CardTitle className="text-lg text-foreground">Strategic Insight</CardTitle>
+                <CardDescription>Why this approach works for your goal</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div>
+                  <p className="text-sm text-muted-foreground mb-1">Strategy:</p>
+                  <p className="text-foreground text-sm">{result.strategy.strategicInsight}</p>
+                </div>
+                <div>
+                  <p className="text-sm text-muted-foreground mb-1">Tone Rationale:</p>
+                  <p className="text-foreground text-sm">{result.strategy.toneRationale}</p>
+                </div>
+                <div>
+                  <p className="text-sm text-muted-foreground mb-1">Pro Tip:</p>
+                  <p className="text-foreground text-sm">{result.strategy.threadTip}</p>
+                </div>
+              </CardContent>
+            </Card>
+          )}
+
           {/* Quick Thread */}
           <Card className="bg-card border-border">
             <CardHeader className="pb-3">

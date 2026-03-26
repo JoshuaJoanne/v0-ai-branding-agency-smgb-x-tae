@@ -35,6 +35,58 @@ const pickRandom = <T,>(array: T[], count: number): T[] => {
 
 const capitalize = (str: string) => str.charAt(0).toUpperCase() + str.slice(1).toLowerCase()
 
+// Strategic naming analysis
+function analyzeNamingStrategy(industry: string, style: string, audience: string) {
+  const industryLower = industry.toLowerCase()
+  
+  // Industry-specific naming guidance
+  let industryInsight = ""
+  let audienceConsideration = ""
+  let namingTip = ""
+  
+  const isTech = /tech|software|saas|app|digital|ai|startup/.test(industryLower)
+  const isCreative = /design|creative|art|content|media|agency/.test(industryLower)
+  const isService = /consulting|coach|service|freelanc|agency/.test(industryLower)
+  const isEcommerce = /retail|shop|store|ecommerce|product|brand/.test(industryLower)
+  const isHealth = /health|wellness|fitness|coach|therapy/.test(industryLower)
+  
+  if (isTech) {
+    industryInsight = "Tech names benefit from being short, memorable, and domain-friendly. Avoid hyphens. Made-up words trademark easier."
+    namingTip = "Check if the .com and social handles are available BEFORE you fall in love with a name."
+  } else if (isCreative) {
+    industryInsight = "Creative industry names should feel... creative. Unexpected combinations, evocative words, or names with personality stand out."
+    namingTip = "Your name is part of your portfolio. Make it reflect the quality of work you do."
+  } else if (isService) {
+    industryInsight = "Service business names should build trust. Clear beats clever. People need to understand what you do quickly."
+    namingTip = "Consider including what you do OR who you serve in the name. Clarity accelerates trust."
+  } else if (isEcommerce) {
+    industryInsight = "E-commerce names should be easy to spell, say, and remember. Avoid anything that sounds similar to competitors."
+    namingTip = "Say the name out loud 10 times. If it feels awkward, it probably is."
+  } else if (isHealth) {
+    industryInsight = "Health and wellness names should feel calming and trustworthy. Avoid anything that sounds clinical or corporate."
+    namingTip = "Names with soft sounds (L, M, N) feel more approachable than hard sounds (K, T, X)."
+  } else {
+    industryInsight = "Strong business names are memorable, easy to spell, and create the right first impression."
+    namingTip = "Test your top 3 names with 5 people in your target market. Their reactions tell you everything."
+  }
+  
+  // Audience-specific considerations
+  if (audience) {
+    const audienceLower = audience.toLowerCase()
+    if (/young|gen z|millennial|student/.test(audienceLower)) {
+      audienceConsideration = "Younger audiences prefer casual, punchy names. Traditional corporate names can feel dated to them."
+    } else if (/professional|executive|b2b|corporate|enterprise/.test(audienceLower)) {
+      audienceConsideration = "Professional audiences value credibility. Consider more established-sounding names with gravitas."
+    } else if (/creative|artist|freelanc/.test(audienceLower)) {
+      audienceConsideration = "Creative audiences appreciate bold, unique names that show personality and differentiation."
+    } else {
+      audienceConsideration = "Consider what associations your target audience has with different name styles."
+    }
+  }
+  
+  return { industryInsight, audienceConsideration, namingTip }
+}
+
 export default function BusinessNamePage() {
   const [industry, setIndustry] = useState("")
   const [keywords, setKeywords] = useState("")
@@ -291,8 +343,25 @@ export default function BusinessNamePage() {
       "Test it in a sentence: 'I work at [name]' - does it sound right?",
     ]
 
-    const result = `10 BUSINESS NAME IDEAS FOR ${industry.toUpperCase()}
+// Get strategic analysis
+    const strategy = analyzeNamingStrategy(industry, style, audience)
 
+    const result = `STRATEGIC BUSINESS NAME IDEAS FOR: ${industry.toUpperCase()}
+
+
+ASSISTANT INSIGHT:
+
+${strategy.industryInsight}
+
+${strategy.audienceConsideration ? `Audience Note: ${strategy.audienceConsideration}` : ""}
+
+Naming Tip: ${strategy.namingTip}
+
+
+---
+
+
+BRIEF:
 
 Keywords: ${keywordText}
 Style: ${style || "Mixed"}

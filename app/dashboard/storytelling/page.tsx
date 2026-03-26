@@ -33,6 +33,63 @@ const pickRandom = <T,>(array: T[], count: number): T[] => {
   return shuffleArray(array).slice(0, count)
 }
 
+// Strategic story analysis
+function analyzeStoryStrategy(transformation: string, struggle: string, format: string) {
+  const transformLower = transformation.toLowerCase()
+  
+  // Determine story type
+  const isFinancial = /money|income|salary|business|revenue|client|sales|k\b|figure/.test(transformLower)
+  const isHealth = /weight|fitness|health|body|pounds|kg|fat|muscle|workout/.test(transformLower)
+  const isCareer = /job|career|business|quit|promotion|role|position|company/.test(transformLower)
+  const isPersonal = /confidence|mindset|relationship|happy|peace|anxiety|fear/.test(transformLower)
+  
+  let storyStrategy = ""
+  let audienceInsight = ""
+  let emotionalArc = ""
+  
+  if (isFinancial) {
+    storyStrategy = "Financial transformations need specificity to be credible. Include actual numbers and timeframes. Show the emotional toll, not just the financial one."
+    audienceInsight = "Your audience wants to believe it's possible for them. Emphasize the 'average person' parts of your journey, not just the wins."
+    emotionalArc = "Start with desperation/fear, move through doubt, land on freedom and possibility."
+  } else if (isHealth) {
+    storyStrategy = "Health stories resonate when they go beyond the physical. What changed mentally? Emotionally? That's the real transformation."
+    audienceInsight = "Most people have tried and failed multiple times. Acknowledge this. Show why THIS time was different."
+    emotionalArc = "Start with shame/frustration, move through small wins, land on self-acceptance and strength."
+  } else if (isCareer) {
+    storyStrategy = "Career stories work best when they reveal the invisible struggles. The self-doubt, imposter syndrome, fear of failure."
+    audienceInsight = "Your audience is likely stuck and afraid to make a move. Give them permission to take the leap."
+    emotionalArc = "Start with feeling trapped, move through uncertainty, land on purpose and fulfillment."
+  } else if (isPersonal) {
+    storyStrategy = "Personal growth stories need vulnerability to land. The more specific and honest, the more universal they feel."
+    audienceInsight = "Personal transformation stories attract people at rock bottom. Speak directly to that pain."
+    emotionalArc = "Start with isolation/struggle, move through breakthrough moments, land on peace and self-awareness."
+  } else {
+    storyStrategy = "Your transformation story is unique. Focus on the specific moment everything changed - that's your hook."
+    audienceInsight = "People remember stories that make them feel something. Don't hold back on the emotions."
+    emotionalArc = "Start with the problem at its peak, move through the turning point, land on transformation."
+  }
+  
+  // Format-specific guidance
+  let formatGuidance = ""
+  if (format === "Video/Reel") {
+    formatGuidance = "For video: Hook in first 2 seconds, maintain eye contact, let pauses land. Show emotion on your face - viewers mirror what they see."
+  } else if (format === "Carousel") {
+    formatGuidance = "For carousel: One story beat per slide. End each slide with a hook for the next. Save the transformation reveal for slide 6-8."
+  } else if (format === "Long-form post") {
+    formatGuidance = "For long-form: Hook first line. Use short paragraphs and white space. Build tension before the breakthrough."
+  } else if (format === "Thread") {
+    formatGuidance = "For threads: Each tweet must stand alone AND drive to the next. The turning point tweet should be the most shareable."
+  }
+  
+  return {
+    storyStrategy,
+    audienceInsight,
+    emotionalArc,
+    formatGuidance,
+    storyType: isFinancial ? "Financial" : isHealth ? "Health" : isCareer ? "Career" : isPersonal ? "Personal Growth" : "General"
+  }
+}
+
 export default function StorytellingPage() {
   const [transformation, setTransformation] = useState("")
   const [struggle, setStruggle] = useState("")
@@ -47,6 +104,9 @@ export default function StorytellingPage() {
     setLoading(true)
 
     await new Promise((resolve) => setTimeout(resolve, 1500))
+
+    // Strategic analysis
+    const strategy = analyzeStoryStrategy(transformation, struggle, format)
 
     // Different story structures for variety
     const storyStructures = ["classic", "in-medias-res", "lesson-first", "conversational", "cinematic"]
@@ -365,7 +425,24 @@ Same person. Completely different story.`
       "End strong - the last line lingers",
     ]
 
-    const result = `STORY FRAMEWORK: ${transformation.toUpperCase()}
+    const result = `STRATEGIC STORY FRAMEWORK: ${transformation.toUpperCase()}
+
+
+ASSISTANT INSIGHT:
+
+${strategy.storyStrategy}
+
+Audience Psychology: ${strategy.audienceInsight}
+
+Emotional Arc: ${strategy.emotionalArc}
+
+${strategy.formatGuidance ? `\nFormat Tip: ${strategy.formatGuidance}` : ""}
+
+
+---
+
+
+STORY FRAMEWORK: ${transformation.toUpperCase()}
 
 
 ---
