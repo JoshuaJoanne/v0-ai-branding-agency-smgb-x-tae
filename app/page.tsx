@@ -14,6 +14,7 @@ import {
   ImageIcon,
   Video,
   ArrowRight,
+  Settings,
 } from "lucide-react"
 
 const tools = [
@@ -86,8 +87,8 @@ export default function Home() {
       <header className="border-b border-border">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="h-10 w-10 rounded-lg bg-primary flex items-center justify-center">
-              <Sparkles className="h-5 w-5 text-primary-foreground" />
+            <div className="h-10 w-10 rounded-xl bg-[#8C52FF] flex items-center justify-center">
+              <Settings className="h-5 w-5 text-white" />
             </div>
             <div className="flex flex-col">
               <span className="font-bold text-primary text-lg leading-tight tracking-wide">SMGB X TAE</span>
@@ -110,17 +111,17 @@ export default function Home() {
       <section className="container mx-auto px-4 py-12 md:py-16 text-center">
         <h1 className="text-4xl md:text-5xl lg:text-6xl font-display mb-6 tracking-tight text-balance uppercase leading-tight">
           <span className="text-black font-bold">Build Your </span>
-          <span className="text-[#FF58C9] font-bold underline decoration-[3px] underline-offset-4">Brand</span>
+          <span className="text-[#8C52FF] font-bold underline decoration-[3px] underline-offset-4">Brand</span>
           <span className="text-black font-bold">.</span>
           <br />
           <span className="text-black font-bold">Convert More.</span>
           <br />
           <span className="text-black font-bold">Create </span>
-          <span className="text-[#FF58C9] italic font-bold">Faster!</span>
+          <span className="text-[#8C52FF] italic font-bold">Faster!</span>
         </h1>
         
         <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary text-foreground/70 text-sm mb-8">
-          <Sparkles className="h-4 w-4 text-primary" />
+          <Sparkles className="h-4 w-4 text-[#8C52FF]" />
           <span>The AI Branding Agency Engines</span>
         </div>
         
