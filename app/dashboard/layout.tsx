@@ -80,12 +80,12 @@ const tools = [
     icon: ClipboardCheck,
   },
   {
-    name: "Image Prompts",
+    name: "Create Image Prompt",
     href: "/dashboard/image-prompts",
     icon: ImageIcon,
   },
   {
-    name: "Video Prompts",
+    name: "Create Video Prompt",
     href: "/dashboard/video-prompts",
     icon: Video,
   },
