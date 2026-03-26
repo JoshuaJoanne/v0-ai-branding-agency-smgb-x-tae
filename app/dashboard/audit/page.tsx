@@ -15,6 +15,24 @@ import {
 import { ClipboardCheck, Copy, Check, Loader2 } from "lucide-react"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 
+// Utility functions for randomization
+const shuffleArray = <T,>(array: T[]): T[] => {
+  const shuffled = [...array]
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]]
+  }
+  return shuffled
+}
+
+const randomItem = <T,>(array: T[]): T => {
+  return array[Math.floor(Math.random() * array.length)]
+}
+
+const pickRandom = <T,>(array: T[], count: number): T[] => {
+  return shuffleArray(array).slice(0, count)
+}
+
 export default function AuditPage() {
   const [handle, setHandle] = useState("")
   const [platform, setPlatform] = useState("")
@@ -29,21 +47,186 @@ export default function AuditPage() {
 
     await new Promise((resolve) => setTimeout(resolve, 1500))
 
+    const selectedPlatform = platform || "Instagram"
+    const selectedNiche = niche || "General"
+
+    // Platform-specific bio tips
+    const bioTips: Record<string, string[]> = {
+      Instagram: [
+        "Use line breaks strategically for readability",
+        "Add a clear value prop in the first line",
+        "Include relevant keywords for search",
+        "Use a strong CTA (DM keyword, link, etc.)",
+        "Add a credibility element (results, features, etc.)",
+      ],
+      TikTok: [
+        "Keep it short and punchy - max 80 characters",
+        "Lead with personality over credentials",
+        "Use a simple, memorable CTA",
+        "Include your content niche clearly",
+        "Consider adding a catchphrase or signature line",
+      ],
+      LinkedIn: [
+        "Lead with your professional value proposition",
+        "Include industry keywords for search visibility",
+        "Add measurable achievements when possible",
+        "Mention who you help and how",
+        "End with a connection invitation",
+      ],
+      "Twitter/X": [
+        "Every character counts - be concise",
+        "Show personality in limited space",
+        "Include your main topic/expertise",
+        "Consider a pinned tweet strategy",
+        "Use the website field strategically",
+      ],
+      YouTube: [
+        "First 100 characters are most visible",
+        "Include posting schedule if consistent",
+        "Mention your content categories",
+        "Add a collaboration/business email",
+        "Link to other social platforms",
+      ],
+    }
+
+    // Content pillar suggestions by niche type
+    const contentPillars = {
+      educational: [
+        "How-to tutorials and guides",
+        "Industry news and trends",
+        "Tool and resource reviews",
+        "Common mistakes and fixes",
+        "Expert interviews and insights",
+      ],
+      personal: [
+        "Behind-the-scenes content",
+        "Personal story and journey",
+        "Day in the life",
+        "Wins and lessons learned",
+        "Q&A and community engagement",
+      ],
+      promotional: [
+        "Product/service showcases",
+        "Testimonials and case studies",
+        "Offers and announcements",
+        "Results and transformations",
+        "FAQ and objection handling",
+      ],
+      engagement: [
+        "Polls and questions",
+        "Hot takes and opinions",
+        "Memes and relatable content",
+        "Community spotlights",
+        "Interactive challenges",
+      ],
+    }
+
+    // Immediate action items pool
+    const immediateActions = [
+      `Update your bio with a clear "${selectedNiche}" value proposition`,
+      "Create or update 3-5 highlight categories",
+      "Batch create 7 pieces of content for the week",
+      "Set up a consistent posting schedule",
+      "Pin your best-performing recent post",
+      "Add a clear CTA to your bio (DM keyword, link, etc.)",
+      "Reply to your last 20 comments with value",
+      "Update your profile picture if it's been 6+ months",
+      `Engage with 10 accounts in the ${selectedNiche} space`,
+      "Create a welcome story sequence for new followers",
+    ]
+
+    // Short-term action items pool
+    const shortTermActions = [
+      "Develop 3-4 distinct content pillars",
+      "Create hook templates for each content pillar",
+      "Engage authentically for 30+ mins daily",
+      "Test different content formats (Reels vs Carousels vs Stories)",
+      "Build an engagement pod or community group",
+      "Create a content repurposing system",
+      "Set up analytics tracking and review weekly",
+      "Develop a collaboration strategy with similar accounts",
+      "Create a series or recurring content format",
+      "Build an email list from your social following",
+    ]
+
+    // Long-term action items pool
+    const longTermActions = [
+      "Develop a signature content series people associate with you",
+      "Create a monetization strategy (products, services, sponsors)",
+      "Build strategic partnerships with complementary brands",
+      "Implement a content repurposing system across platforms",
+      "Create and launch a lead magnet or free resource",
+      "Develop a community (Discord, Circle, etc.)",
+      "Build a referral or affiliate program",
+      "Create user-generated content opportunities",
+      "Establish thought leadership in your niche",
+      "Scale content production with systems and/or team",
+    ]
+
+    // Quick wins pool
+    const quickWins = [
+      `Add "DM me ${randomItem(["START", "READY", "INFO", "YES", selectedNiche.toUpperCase().split(" ")[0]])}" to your bio`,
+      "Pin your best-performing post from the last month",
+      "Reply to 10 accounts in your niche with valuable comments",
+      "Share 3-5 stories with engagement stickers today",
+      "Update your profile picture if it doesn't match your brand",
+      "Create a simple link-in-bio landing page",
+      "Send a value-add DM to 5 engaged followers",
+      "Post a question sticker asking what content they want",
+      "Respond to every comment from the last 48 hours",
+      `Save 10 viral posts in your ${selectedNiche} niche for inspiration`,
+      "Create a 'Start Here' or 'About Me' highlight",
+      "Repost your best evergreen content with a fresh angle",
+    ]
+
+    // Platform-specific content mix suggestions
+    const contentMix: Record<string, string> = {
+      Instagram: "Reels (60%), Carousels (25%), Single posts (10%), Stories daily",
+      TikTok: "Trending sounds (40%), Original content (40%), Duets/Stitches (20%)",
+      LinkedIn: "Text posts (50%), Carousels/Docs (30%), Videos (15%), Polls (5%)",
+      "Twitter/X": "Threads (30%), Single tweets (40%), Replies/Quotes (25%), Media (5%)",
+      YouTube: "Long-form (40%), Shorts (40%), Community posts (20%)",
+    }
+
+    // Engagement strategies pool
+    const engagementStrategies = [
+      "Reply to all comments within 1 hour of posting",
+      "Use the 'first 30 minutes' rule - engage heavily right after posting",
+      "Create 'save-worthy' content (tutorials, lists, templates)",
+      "Ask questions that invite personal responses",
+      "Use engagement stickers strategically in stories",
+      "Create controversy-free hot takes in your niche",
+      "Respond with questions to keep conversations going",
+      "DM thank-you notes to engaged followers",
+      "Create inside jokes or references for your community",
+      "Host regular Q&A or AMA sessions",
+    ]
+
+    // Select random items for each section
+    const selectedBioTips = pickRandom(bioTips[selectedPlatform] || bioTips.Instagram, 4)
+    const selectedPillars = [
+      ...pickRandom(contentPillars.educational, 2),
+      ...pickRandom(contentPillars.personal, 1),
+      ...pickRandom(contentPillars.engagement, 1),
+      ...pickRandom(contentPillars.promotional, 1),
+    ].slice(0, 5)
+    const selectedImmediate = pickRandom(immediateActions, 4)
+    const selectedShortTerm = pickRandom(shortTermActions, 4)
+    const selectedLongTerm = pickRandom(longTermActions, 3)
+    const selectedQuickWins = pickRandom(quickWins, 5)
+    const selectedEngagement = pickRandom(engagementStrategies, 4)
+
     const audit = `CONTENT & ACCOUNT AUDIT
 Account: @${handle}
-Platform: ${platform || "Instagram"}
-Niche: ${niche || "General"}
+Platform: ${selectedPlatform}
+Niche: ${selectedNiche}
 
 ---
 
 PROFILE OPTIMIZATION
 
 Bio Checklist:
-[ ] Clear value proposition (what you do)
-[ ] Target audience identified (who you help)
-[ ] Social proof/credibility element
-[ ] Clear CTA (what to do next)
-[ ] Link in bio optimized
+${selectedBioTips.map(tip => `[ ] ${tip}`).join("\n")}
 
 Profile Picture:
 [ ] High quality and well-lit
@@ -51,83 +234,71 @@ Profile Picture:
 [ ] Consistent with brand identity
 [ ] Works as small thumbnail
 
-Highlights:
-[ ] Organized by topic/category
-[ ] Custom covers matching brand
-[ ] Updated with recent content
-[ ] Include: About, Services, Testimonials, FAQ
+Highlights (if applicable):
+[ ] ${randomItem(["Organized by topic/category", "Clear, descriptive titles", "Updated with recent content"])}
+[ ] Custom covers matching brand aesthetic
+[ ] Include: ${randomItem(["About, Services, Results, FAQ", "Start Here, Tips, Behind-the-Scenes, Contact", "Intro, Value, Testimonials, Offers"])}
 
 ---
 
 CONTENT STRATEGY AUDIT
 
-Content Pillars (aim for 3-5):
-1. Educational content (how-to, tips)
-2. Personal/behind-the-scenes
-3. Social proof (results, testimonials)
-4. Engagement content (questions, polls)
-5. Promotional (offers, CTAs)
+Recommended Content Pillars for ${selectedNiche}:
+${selectedPillars.map((pillar, i) => `${i + 1}. ${pillar}`).join("\n")}
 
-Content Mix Analysis:
-- Are you posting consistently? (aim for daily)
-- Balance of content types?
-- Using all formats? (Reels, carousels, stories)
-- Hooks grabbing attention in first 3 seconds?
+Ideal Content Mix (${selectedPlatform}):
+${contentMix[selectedPlatform]}
+
+Content Questions to Ask:
+- Are you posting ${randomItem(["consistently", "at optimal times", "with strategic hashtags"])}?
+- Balance of ${randomItem(["value and promotion", "education and entertainment", "depth and quick hits"])}?
+- Using ${randomItem(["all available formats", "trending features", "native tools"]} effectively?
+- Hooks grabbing attention in first ${randomItem(["3 seconds", "2-3 words", "opening frame"])}?
 
 ---
 
 ENGAGEMENT AUDIT
 
-Current State Check:
-[ ] Responding to all comments within 1 hour
-[ ] Engaging with similar accounts daily
-[ ] Using relevant hashtags (mix of sizes)
-[ ] Posting at optimal times
-[ ] Using engagement stickers in stories
+Priority Strategies:
+${selectedEngagement.map(strategy => `[ ] ${strategy}`).join("\n")}
 
 Community Building:
-[ ] DM strategy in place
-[ ] Replying with value, not just emojis
-[ ] Creating saveable/shareable content
-[ ] Encouraging UGC (user-generated content)
+[ ] ${randomItem(["DM strategy in place for leads and fans", "Clear response system for comments/DMs", "Automated welcome sequence for new followers"])}
+[ ] ${randomItem(["Creating saveable/shareable content", "Encouraging UGC (user-generated content)", "Building genuine relationships in niche"])}
+[ ] ${randomItem(["Engaging with similar accounts daily", "Participating in niche conversations", "Supporting and promoting others authentically"])}
 
 ---
 
 ACTION ITEMS (Priority Order)
 
 IMMEDIATE (This Week):
-1. Update bio with clear value prop + CTA
-2. Create 3 highlight categories
-3. Batch create 7 pieces of content
-4. Set up posting schedule
+${selectedImmediate.map((action, i) => `${i + 1}. ${action}`).join("\n")}
 
 SHORT-TERM (This Month):
-1. Develop 3 content pillars
-2. Create hook templates for each pillar
-3. Engage 30 mins daily minimum
-4. Test Reels vs Carousels performance
+${selectedShortTerm.map((action, i) => `${i + 1}. ${action}`).join("\n")}
 
 LONG-TERM (90 Days):
-1. Build email list from social
-2. Develop signature content series
-3. Create collaboration strategy
-4. Implement content repurposing system
+${selectedLongTerm.map((action, i) => `${i + 1}. ${action}`).join("\n")}
 
 ---
 
 QUICK WINS TO IMPLEMENT TODAY:
 
-1. Add "DM me [KEYWORD]" to your bio
-2. Pin your best-performing post
-3. Reply to 10 accounts in your niche
-4. Share 3 stories with engagement stickers
-5. Update your profile picture if needed
+${selectedQuickWins.map((win, i) => `${i + 1}. ${win}`).join("\n")}
 
 ---
 
 Audit generated for @${handle}
-Platform: ${platform || "Instagram"}
-Niche: ${niche || "General"}`
+Platform: ${selectedPlatform}
+Niche: ${selectedNiche}
+
+PRO TIP: ${randomItem([
+  "Focus on one improvement at a time rather than trying to fix everything at once.",
+  "Track your metrics before and after changes to see what actually works.",
+  "Consistency beats perfection - a good-enough post today beats a perfect post never.",
+  "Engagement is a two-way street - the more you give, the more you get.",
+  "Your bio is your first impression - test different versions and track follower growth.",
+])}`
 
     setResult(audit)
     setLoading(false)
