@@ -15,6 +15,7 @@ import {
   ImageIcon,
   Video,
   Home,
+  Building2,
 } from "lucide-react"
 import {
   SidebarProvider,
@@ -33,6 +34,11 @@ import {
 import { Button } from "@/components/ui/button"
 
 const tools = [
+  {
+    name: "Business Name",
+    href: "/dashboard/business-name",
+    icon: Building2,
+  },
   {
     name: "Bio Generator",
     href: "/dashboard/bio",
@@ -108,7 +114,7 @@ export default function DashboardLayout({
         </SidebarHeader>
         <SidebarContent>
           <SidebarGroup>
-            <SidebarGroupLabel>AI Tools (10)</SidebarGroupLabel>
+            <SidebarGroupLabel>AI Tools (11)</SidebarGroupLabel>
             <SidebarGroupContent>
               <SidebarMenu>
                 {tools.map((tool) => {
