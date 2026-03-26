@@ -13,7 +13,6 @@ import {
   Layers,
   ClipboardCheck,
   ImageIcon,
-  Video,
   Home,
   Building2,
   AtSign,
@@ -62,14 +61,9 @@ const tools = [
     icon: Lightbulb,
   },
   {
-    name: "Create Image Prompt",
-    href: "/dashboard/image-prompts",
+    name: "Image & Video Prompts",
+    href: "/dashboard/prompts",
     icon: ImageIcon,
-  },
-  {
-    name: "Create Video Prompt",
-    href: "/dashboard/video-prompts",
-    icon: Video,
   },
   {
     name: "Hook Generator",
@@ -126,7 +120,7 @@ export default function DashboardLayout({
         </SidebarHeader>
         <SidebarContent>
           <SidebarGroup>
-            <SidebarGroupLabel>AI Tools (13)</SidebarGroupLabel>
+            <SidebarGroupLabel>AI Tools (12)</SidebarGroupLabel>
             <SidebarGroupContent>
               <SidebarMenu>
                 {tools.map((tool) => {
