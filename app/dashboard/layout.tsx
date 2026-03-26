@@ -17,6 +17,7 @@ import {
   Home,
   Building2,
   AtSign,
+  HeadphonesIcon,
 } from "lucide-react"
 import {
   SidebarProvider,
@@ -95,6 +96,11 @@ const tools = [
     href: "/dashboard/video-prompts",
     icon: Video,
   },
+  {
+    name: "Branding Support",
+    href: "/dashboard/support",
+    icon: HeadphonesIcon,
+  },
 ]
 
 export default function DashboardLayout({
@@ -120,7 +126,7 @@ export default function DashboardLayout({
         </SidebarHeader>
         <SidebarContent>
           <SidebarGroup>
-            <SidebarGroupLabel>AI Tools (12)</SidebarGroupLabel>
+            <SidebarGroupLabel>AI Tools (13)</SidebarGroupLabel>
             <SidebarGroupContent>
               <SidebarMenu>
                 {tools.map((tool) => {
