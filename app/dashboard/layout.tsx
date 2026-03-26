@@ -34,6 +34,11 @@ import { Button } from "@/components/ui/button"
 
 const tools = [
   {
+    name: "Bio Generator",
+    href: "/dashboard/bio",
+    icon: User,
+  },
+  {
     name: "Content Ideas",
     href: "/dashboard",
     icon: Lightbulb,
@@ -47,11 +52,6 @@ const tools = [
     name: "Caption Generator",
     href: "/dashboard/captions",
     icon: MessageSquare,
-  },
-  {
-    name: "Bio Generator",
-    href: "/dashboard/bio",
-    icon: User,
   },
   {
     name: "Storytelling",
