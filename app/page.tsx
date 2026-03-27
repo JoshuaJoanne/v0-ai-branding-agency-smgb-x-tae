@@ -180,8 +180,8 @@ export default function Home() {
         </h2>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {tools.map((tool) => (
-            <Link key={tool.name} href={tool.href} className="group">
-              <div className="bg-card border border-border rounded-xl p-6 h-full transition-all hover:border-primary/50 hover:shadow-lg hover:shadow-primary/5">
+            <Link key={tool.name} href={tool.href} className="group block cursor-pointer">
+              <div className="bg-card border border-border rounded-xl p-6 h-full transition-all hover:border-primary/50 hover:shadow-lg hover:shadow-primary/5 cursor-pointer">
                 <div className="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
                   <tool.icon className="h-6 w-6 text-primary" />
                 </div>
