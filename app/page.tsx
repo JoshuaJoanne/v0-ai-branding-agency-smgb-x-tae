@@ -13,7 +13,7 @@ import {
   ClipboardCheck,
   ImageIcon,
   ArrowRight,
-  Settings,
+  Briefcase,
   AtSign,
   HeadphonesIcon,
   Package,
@@ -109,7 +109,7 @@ export default function Home() {
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="h-10 w-10 rounded-xl bg-[#8C52FF] flex items-center justify-center">
-              <Settings className="h-5 w-5 text-white" />
+              <Briefcase className="h-5 w-5 text-white" />
             </div>
             <div className="flex flex-col">
               <span className="font-bold text-primary text-lg leading-tight tracking-wide">SMGB X TAE</span>
