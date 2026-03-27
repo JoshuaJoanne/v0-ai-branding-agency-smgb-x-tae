@@ -23,33 +23,30 @@ export default function LoginPage() {
     setLoading(true)
     setError(null)
 
-    const { error: signInError } = await supabase.auth.signInWithPassword({
-      email,
-      password,
-    })
+    try {
+      const { data: authData, error: signInError } = await supabase.auth.signInWithPassword({
+        email,
+        password,
+      })
 
-    if (signInError) {
-      setError(signInError.message)
+      if (signInError) {
+        setError(signInError.message)
+        setLoading(false)
+        return
+      }
+
+      if (!authData?.user) {
+        setError("Login failed - no user returned")
+        setLoading(false)
+        return
+      }
+
+      // Successfully authenticated - redirect to dashboard
+      window.location.href = "/dashboard"
+    } catch (err) {
+      setError("An unexpected error occurred")
       setLoading(false)
-      return
     }
-
-    // Check if user is in the allowed users table
-    const { data: userData, error: userError } = await supabase
-      .from("users")
-      .select("is_active")
-      .eq("email", email)
-      .single()
-
-    if (userError || !userData || !userData.is_active) {
-      await supabase.auth.signOut()
-      setError("You are not authorized to access this application.")
-      setLoading(false)
-      return
-    }
-
-    router.push("/dashboard")
-    router.refresh()
   }
 
   return (
@@ -115,8 +112,11 @@ export default function LoginPage() {
             </Button>
           </form>
 
-          <div className="mt-6 text-center text-sm text-gray-600">
-            <Link href="/" className="text-[#8B5CF6] hover:underline">
+          <div className="mt-6 text-center space-y-2">
+            <Link href="/auth/sign-up" className="text-[#FF58C9] hover:underline text-sm block">
+              Don&apos;t have an account? Sign Up
+            </Link>
+            <Link href="/" className="text-[#8B5CF6] hover:underline text-sm block">
               Back to Home
             </Link>
           </div>
