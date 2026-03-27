@@ -24,14 +24,10 @@ export default function LoginPage() {
     setError(null)
 
     try {
-      console.log("[v0] Attempting login for:", email)
-      
       const { data: authData, error: signInError } = await supabase.auth.signInWithPassword({
         email,
         password,
       })
-
-      console.log("[v0] Auth result:", authData?.user ? "Success - user: " + authData.user.email : "No user", "Error:", signInError?.message || "none")
 
       if (signInError) {
         setError(signInError.message)
@@ -45,12 +41,9 @@ export default function LoginPage() {
         return
       }
 
-      // Successfully authenticated with Supabase Auth
-      // Skip users table check for now - just redirect to dashboard
-      console.log("[v0] Login successful, redirecting to dashboard")
+      // Successfully authenticated - redirect to dashboard
       window.location.href = "/dashboard"
     } catch (err) {
-      console.log("[v0] Login error:", err)
       setError("An unexpected error occurred")
       setLoading(false)
     }
@@ -119,8 +112,11 @@ export default function LoginPage() {
             </Button>
           </form>
 
-          <div className="mt-6 text-center text-sm text-gray-600">
-            <Link href="/" className="text-[#8B5CF6] hover:underline">
+          <div className="mt-6 text-center space-y-2">
+            <Link href="/auth/sign-up" className="text-[#FF58C9] hover:underline text-sm block">
+              Don&apos;t have an account? Sign Up
+            </Link>
+            <Link href="/" className="text-[#8B5CF6] hover:underline text-sm block">
               Back to Home
             </Link>
           </div>
