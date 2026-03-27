@@ -1,5 +1,6 @@
 "use client"
 
+// Image & Video Prompts Generator - v2
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
