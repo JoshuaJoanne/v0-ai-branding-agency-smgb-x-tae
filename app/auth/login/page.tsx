@@ -35,19 +35,15 @@ export default function LoginPage() {
     }
 
     // Check if user is in the allowed users table
-    console.log("[v0] Checking users table for email:", email)
     const { data: userData, error: userError } = await supabase
       .from("users")
       .select("is_active")
       .eq("email", email)
       .single()
 
-    console.log("[v0] User data:", userData, "Error:", userError)
-
     if (userError || !userData || !userData.is_active) {
-      console.log("[v0] Authorization failed - signing out")
       await supabase.auth.signOut()
-      setError("You are not authorized to access this application. Error: " + (userError?.message || "User not found or inactive"))
+      setError("You are not authorized to access this application.")
       setLoading(false)
       return
     }
