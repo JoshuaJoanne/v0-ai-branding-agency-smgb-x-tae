@@ -71,7 +71,7 @@ const tools = [
   },
   {
     name: "Thread Generator",
-    description: "Create engaging Twitter/X threads that go viral",
+    description: "Create engaging threads that go viral",
     icon: AtSign,
     href: "/dashboard/thread",
   },
