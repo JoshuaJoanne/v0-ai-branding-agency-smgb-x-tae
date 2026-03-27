@@ -108,140 +108,203 @@ export default function BusinessNamePage() {
 
     const keywordList = keywords.split(",").map(k => k.trim()).filter(Boolean)
     const mainKeyword = keywordList[0] || industry.split(" ")[0]
+    const industryLower = industry.toLowerCase()
+    const industryWord = capitalize(industry.split(" ")[0])
     
-    // Name building blocks - massive variety
-    const prefixes = shuffleArray(["Peak", "Nova", "Prime", "Apex", "True", "Core", "Bold", "Rise", "Flow", "Spark", "Zen", "Pure", "Edge", "Volt", "Wave", "Shift", "Pulse", "Forge", "Nexus", "Hive", "Bloom", "Dash", "Aura", "Sync", "Flex", "Lume", "Beam", "Orbit", "Echo", "Vibe"])
-    const suffixes = shuffleArray(["Hub", "Lab", "Co", "Pro", "HQ", "Zone", "Base", "Mind", "Works", "Craft", "Studio", "House", "Space", "Point", "Verse", "Stack", "Club", "Tribe", "Circle", "Collective", "Agency", "Group", "Media", "Digital", "Creative"])
-    const actions = shuffleArray(["Launch", "Build", "Create", "Grow", "Scale", "Boost", "Level", "Drive", "Power", "Fuel", "Ignite", "Elevate", "Transform", "Amplify", "Accelerate", "Unlock", "Ascend", "Master"])
-    const qualities = shuffleArray(["Elite", "Premium", "Bright", "Swift", "Smart", "Fresh", "Bold", "Wild", "Clear", "Alpha", "Steady", "Agile", "Sleek", "Keen", "Vivid", "Vital", "Calm", "Lush"])
+    // Detect industry type for contextual naming
+    const isFitness = /fitness|gym|workout|training|health|wellness/.test(industryLower)
+    const isCoaching = /coach|mentor|consult|teach|training/.test(industryLower)
+    const isMarketing = /marketing|digital|social|media|content|brand/.test(industryLower)
+    const isDesign = /design|creative|art|photo|video|visual/.test(industryLower)
+    const isTech = /tech|software|app|saas|digital|ai/.test(industryLower)
+    const isBeauty = /beauty|skincare|makeup|salon|spa|hair/.test(industryLower)
+    const isFood = /food|restaurant|cafe|bakery|catering|chef/.test(industryLower)
+    const isFinance = /finance|money|invest|wealth|accounting/.test(industryLower)
+    const isRealEstate = /real estate|property|home|realty/.test(industryLower)
+    
+    // Industry-specific word banks
+    const getIndustryPrefixes = () => {
+      if (isFitness) return ["Peak", "Iron", "Flex", "Power", "Strong", "Fit", "Active", "Vital", "Forge", "Grind"]
+      if (isCoaching) return ["Elevate", "Ascend", "Thrive", "Empower", "Rise", "Unlock", "Ignite", "Catalyst", "Transform", "Clarity"]
+      if (isMarketing) return ["Buzz", "Viral", "Amplify", "Echo", "Reach", "Engage", "Click", "Pixel", "Signal", "Pulse"]
+      if (isDesign) return ["Pixel", "Canvas", "Craft", "Studio", "Form", "Palette", "Vision", "Artisan", "Frame", "Sketch"]
+      if (isTech) return ["Code", "Byte", "Logic", "Stack", "Cloud", "Data", "Node", "Sync", "Loop", "Debug"]
+      if (isBeauty) return ["Glow", "Radiant", "Bloom", "Lush", "Pure", "Velvet", "Blush", "Serene", "Flawless", "Luxe"]
+      if (isFood) return ["Savor", "Harvest", "Fresh", "Craft", "Taste", "Table", "Plate", "Spice", "Fork", "Flavor"]
+      if (isFinance) return ["Capital", "Summit", "Horizon", "Trust", "Equity", "Apex", "Fortune", "Legacy", "Cornerstone", "Pinnacle"]
+      if (isRealEstate) return ["Nest", "Haven", "Keystone", "Threshold", "Domain", "Harbor", "Foundation", "Dwelling", "Vista", "Estate"]
+      return ["Peak", "Nova", "Prime", "Apex", "True", "Core", "Bold", "Rise", "Flow", "Spark"]
+    }
+    
+    const getIndustrySuffixes = () => {
+      if (isFitness) return ["Fitness", "Performance", "Athletics", "Training", "Movement", "Strength", "Body", "Method"]
+      if (isCoaching) return ["Coaching", "Academy", "Method", "Institute", "Path", "Journey", "Collective", "Circle"]
+      if (isMarketing) return ["Media", "Digital", "Agency", "Marketing", "Social", "Creative", "Studios", "Labs"]
+      if (isDesign) return ["Studio", "Creative", "Design", "Labs", "Works", "Collective", "Visual", "Atelier"]
+      if (isTech) return ["Labs", "Tech", "Systems", "Solutions", "Digital", "Software", "IO", "Dev"]
+      if (isBeauty) return ["Beauty", "Studio", "Aesthetics", "Skin", "Spa", "Salon", "Glam", "Glow"]
+      if (isFood) return ["Kitchen", "Eats", "Provisions", "Co", "Table", "Pantry", "Bites", "Culinary"]
+      if (isFinance) return ["Capital", "Financial", "Wealth", "Advisory", "Partners", "Group", "Ventures", "Assets"]
+      if (isRealEstate) return ["Realty", "Properties", "Homes", "Real Estate", "Group", "Partners", "Estates", "Living"]
+      return ["Co", "Pro", "HQ", "Zone", "Works", "Studio", "House", "Labs"]
+    }
+    
+    const getIndustryActions = () => {
+      if (isFitness) return ["Train", "Build", "Push", "Lift", "Move", "Sweat", "Crush", "Sculpt"]
+      if (isCoaching) return ["Grow", "Transform", "Elevate", "Unlock", "Achieve", "Master", "Evolve", "Breakthrough"]
+      if (isMarketing) return ["Launch", "Boost", "Scale", "Grow", "Amplify", "Convert", "Engage", "Captivate"]
+      if (isDesign) return ["Create", "Craft", "Design", "Build", "Shape", "Envision", "Conceptualize", "Illustrate"]
+      if (isTech) return ["Build", "Code", "Deploy", "Scale", "Automate", "Integrate", "Innovate", "Develop"]
+      return ["Launch", "Build", "Create", "Grow", "Scale", "Boost", "Drive", "Transform"]
+    }
+    
+    const prefixes = shuffleArray(getIndustryPrefixes())
+    const suffixes = shuffleArray(getIndustrySuffixes())
+    const actions = shuffleArray(getIndustryActions())
+    const qualities = shuffleArray(["Elite", "Premium", "Bright", "Swift", "Smart", "Fresh", "Bold", "Clear", "Alpha", "Agile"])
 
-    // Generate unique names with different methods
+    // Generate unique names with different methods - all contextual to the industry/keywords
     const nameGenerators = [
-      // Method 1: Prefix + Industry word
+      // Method 1: Industry Prefix + Keyword
       () => {
         const prefix = randomItem(prefixes)
-        const industryWord = capitalize(industry.split(" ")[0])
+        const keyword = capitalize(mainKeyword)
         return {
-          name: `${prefix}${industryWord}`,
-          why: `Combines strength prefix with industry clarity`,
-          method: "Compound"
+          name: `${prefix} ${keyword}`,
+          why: `Industry-relevant prefix paired with your keyword`,
+          method: "Contextual"
         }
       },
-      // Method 2: Keyword + Suffix
+      // Method 2: Keyword + Industry Suffix
       () => {
         const keyword = capitalize(mainKeyword)
         const suffix = randomItem(suffixes)
         return {
           name: `${keyword} ${suffix}`,
-          why: `Your keyword paired with a professional suffix`,
+          why: `Your keyword with an industry-appropriate suffix`,
           method: "Classic"
         }
       },
-      // Method 3: Made-up tech word
+      // Method 3: Industry-specific compound
       () => {
-        const bases = ["Avi", "Cleo", "Dex", "Zeno", "Luma", "Nori", "Vex", "Quil", "Tova", "Mira"]
-        const endings = ["fy", "ly", "io", "ify", "er", "o", "a", "i", "x", "y"]
-        const base = randomItem(bases)
-        const ending = randomItem(endings)
+        const prefix = randomItem(prefixes)
         return {
-          name: `${base}${ending}`,
-          why: `Modern, tech-forward, easy to trademark`,
-          method: "Invented"
+          name: `${prefix}${industryWord}`,
+          why: `Clear industry positioning with dynamic prefix`,
+          method: "Compound"
         }
       },
-      // Method 4: Action + Target
+      // Method 4: Action + Keyword
       () => {
         const action = randomItem(actions)
-        const targets = ["Minds", "Brands", "Dreams", "Goals", "Growth", "Impact", "Results", "Success"]
+        const keyword = capitalize(mainKeyword)
         return {
-          name: `${action} ${randomItem(targets)}`,
-          why: `Action-oriented, results-focused`,
+          name: `${action} ${keyword}`,
+          why: `Action-oriented, shows what you do with your focus area`,
           method: "Action"
         }
       },
-      // Method 5: The [Quality] [Noun]
+      // Method 5: The [Keyword] [Industry Noun]
       () => {
-        const quality = randomItem(qualities)
-        const nouns = ["Path", "Way", "Method", "Code", "Edge", "Shift", "Move", "Play"]
+        const keyword = capitalize(mainKeyword)
+        const suffix = randomItem(suffixes)
         return {
-          name: `The ${quality} ${randomItem(nouns)}`,
-          why: `Distinctive with "The" - feels established`,
+          name: `The ${keyword} ${suffix}`,
+          why: `Distinctive with "The" - feels established and authoritative`,
           method: "Definitive"
         }
       },
-      // Method 6: Portmanteau
+      // Method 6: Portmanteau with keyword
       () => {
-        const word1 = capitalize(mainKeyword).slice(0, 3)
-        const word2 = randomItem(["verse", "wave", "flow", "sync", "hub", "rise", "shift", "mint"])
+        const word1 = capitalize(mainKeyword).slice(0, 4)
+        const industryEndings = isFitness ? ["fit", "flex", "form"] : 
+                                isMarketing ? ["buzz", "reach", "amp"] :
+                                isDesign ? ["viz", "art", "form"] :
+                                isTech ? ["tech", "code", "sync"] :
+                                ["hub", "flow", "sync"]
         return {
-          name: `${word1}${word2}`,
-          why: `Unique blend of your keyword + modern suffix`,
+          name: `${word1}${randomItem(industryEndings)}`,
+          why: `Unique blend of your keyword with industry-specific ending`,
           method: "Portmanteau"
         }
       },
-      // Method 7: [Name] & Co / & Associates
+      // Method 7: [Keyword] & Co / Group
       () => {
-        const formats = [`${capitalize(mainKeyword)} & Co`, `${capitalize(mainKeyword)} & Associates`, `${capitalize(mainKeyword)} Group`]
+        const keyword = capitalize(mainKeyword)
+        const formats = [`${keyword} & Co`, `${keyword} Collective`, `${keyword} Group`]
         return {
           name: randomItem(formats),
-          why: `Classic, trustworthy, scalable`,
+          why: `Classic, trustworthy, works for your ${industry} business`,
           method: "Traditional"
         }
       },
-      // Method 8: Go/Hey/My prefix
+      // Method 8: Prefix + Keyword compound
       () => {
-        const starters = ["Go", "Hey", "My", "Get", "Try"]
-        const word = capitalize(mainKeyword)
+        const starters = isFitness ? ["Go", "Get", "Be"] :
+                        isMarketing ? ["Go", "Try", "Use"] :
+                        isCoaching ? ["Be", "Get", "Become"] :
+                        ["Go", "Get", "Try"]
+        const keyword = capitalize(mainKeyword)
         return {
-          name: `${randomItem(starters)}${word}`,
-          why: `Friendly, approachable, action-oriented`,
+          name: `${randomItem(starters)}${keyword}`,
+          why: `Friendly, action-oriented, perfect for ${industry}`,
           method: "Casual"
         }
       },
-      // Method 9: Single powerful word
+      // Method 9: Industry-specific power word
       () => {
-        const powerWords = shuffleArray(["Beacon", "Catalyst", "Maven", "Anchor", "Ember", "Summit", "Harbor", "Compass", "Venture", "Pioneer"])
+        const industryPowerWords = isFitness ? ["Titan", "Beast", "Champion", "Warrior", "Apex", "Summit"] :
+                                   isCoaching ? ["Maven", "Catalyst", "Compass", "Lighthouse", "Beacon", "Guide"] :
+                                   isMarketing ? ["Catalyst", "Signal", "Beacon", "Pulse", "Spark", "Momentum"] :
+                                   isDesign ? ["Canvas", "Palette", "Vision", "Frame", "Studio", "Atelier"] :
+                                   isTech ? ["Node", "Stack", "Core", "Matrix", "Nexus", "Grid"] :
+                                   ["Beacon", "Catalyst", "Maven", "Summit", "Venture", "Pioneer"]
         return {
-          name: randomItem(powerWords),
-          why: `Single word = memorable, versatile, premium feel`,
+          name: randomItem(industryPowerWords),
+          why: `Single powerful word that resonates with ${industry}`,
           method: "Single Word"
         }
       },
-      // Method 10: [Industry] + Creative suffix
+      // Method 10: [Keyword] + Creative industry suffix
       () => {
-        const creativeSuffixes = ["ology", "ery", "ism", "ista", "ica", "ium"]
-        const base = capitalize(industry.split(" ")[0])
+        const keyword = capitalize(mainKeyword)
+        const creativeSuffixes = isFitness ? ["lete", "form", "fit"] :
+                                 isMarketing ? ["ify", "ly", "amp"] :
+                                 isDesign ? ["ery", "ista", "io"] :
+                                 ["ify", "ly", "io"]
         return {
-          name: `${base}${randomItem(creativeSuffixes)}`,
-          why: `Creates a new word around your industry`,
+          name: `${keyword}${randomItem(creativeSuffixes)}`,
+          why: `Creates a new word around your core focus`,
           method: "Neologism"
         }
       },
       // Method 11: Two keywords combined
       () => {
         const word1 = capitalize(mainKeyword)
-        const word2 = keywordList[1] ? capitalize(keywordList[1]) : randomItem(qualities)
+        const word2 = keywordList[1] ? capitalize(keywordList[1]) : randomItem(prefixes)
         return {
           name: `${word1}${word2}`,
-          why: `Combines two meaningful words`,
+          why: `Combines your keywords into a unique brand name`,
           method: "Double"
         }
       },
-      // Method 12: [Adjective] [Industry]
+      // Method 12: [Quality] [Keyword/Industry]
       () => {
-        const adjectives = ["Brilliant", "Radiant", "Infinite", "Elevated", "Refined", "Curated", "Authentic"]
-        const industryWord = capitalize(industry.split(" ")[0])
+        const adjectives = isFitness ? ["Peak", "Elite", "Prime", "Optimal", "Ultimate"] :
+                          isCoaching ? ["Clarity", "Breakthrough", "Transformative", "Visionary"] :
+                          isMarketing ? ["Bold", "Viral", "Dynamic", "Impactful"] :
+                          ["Brilliant", "Elevated", "Refined", "Curated", "Authentic"]
         return {
-          name: `${randomItem(adjectives)} ${industryWord}`,
-          why: `Descriptive + clear positioning`,
+          name: `${randomItem(adjectives)} ${capitalize(mainKeyword)}`,
+          why: `Descriptive positioning around your focus`,
           method: "Descriptive"
         }
       },
-      // Method 13: Alliterative
+      // Method 13: Alliterative with keyword
       () => {
         const letter = mainKeyword.charAt(0).toUpperCase()
         const alliteratives: Record<string, string[]> = {
-          "A": ["Ace", "Arrow", "Atlas"], "B": ["Bold", "Bright", "Beyond"], "C": ["Core", "Clear", "Craft"],
+          "A": ["Ace", "Alpha", "Apex"], "B": ["Bold", "Bright", "Beyond"], "C": ["Core", "Clear", "Craft"],
           "D": ["Dynamic", "Direct", "Drive"], "E": ["Elite", "Edge", "Evolve"], "F": ["First", "Fresh", "Forward"],
           "G": ["Growth", "Glow", "Gain"], "H": ["Hub", "Harbor", "Horizon"], "I": ["Impact", "Ignite", "Infinite"],
           "J": ["Journey", "Jolt", "Jump"], "K": ["Key", "Kinetic", "Keen"], "L": ["Launch", "Level", "Lift"],
@@ -254,28 +317,33 @@ export default function BusinessNamePage() {
         const words = alliteratives[letter] || alliteratives["S"]
         return {
           name: `${randomItem(words)} ${capitalize(mainKeyword)}`,
-          why: `Alliteration = memorable and catchy`,
+          why: `Alliteration makes your keyword more memorable`,
           method: "Alliterative"
         }
       },
-      // Method 14: Location-inspired (without actual location)
+      // Method 14: Metaphor + Industry context
       () => {
-        const locations = ["North", "South", "East", "West", "Central", "Urban", "Coastal", "Valley", "Highland"]
-        const industryWord = capitalize(industry.split(" ")[0])
+        const metaphors = isFitness ? ["Forge", "Summit", "Peak", "Arena", "Foundation"] :
+                         isCoaching ? ["Compass", "Lighthouse", "Bridge", "Gateway", "Path"] :
+                         isMarketing ? ["Launchpad", "Catalyst", "Spark", "Signal", "Beacon"] :
+                         isDesign ? ["Canvas", "Palette", "Frame", "Lens", "Blueprint"] :
+                         ["Lighthouse", "Bridge", "Gateway", "Cornerstone", "Foundation"]
         return {
-          name: `${randomItem(locations)} ${industryWord}`,
-          why: `Geographic feel without being limiting`,
-          method: "Geographic"
+          name: `${randomItem(metaphors)} ${capitalize(mainKeyword)}`,
+          why: `Metaphor creates meaning around your focus area`,
+          method: "Metaphorical"
         }
       },
-      // Method 15: Metaphorical
+      // Method 15: Keyword-first with modifier
       () => {
-        const metaphors = ["Lighthouse", "Bridge", "Gateway", "Cornerstone", "Foundation", "Keystone", "Trailhead", "Launchpad"]
-        const industryWord = capitalize(industry.split(" ")[0])
+        const modifiers = isFitness ? ["Pro", "Elite", "Prime", "Peak"] :
+                         isCoaching ? ["Path", "Way", "Method", "Academy"] :
+                         isMarketing ? ["Lab", "Studio", "Agency", "Digital"] :
+                         ["Pro", "Plus", "Prime", "Labs"]
         return {
-          name: `${randomItem(metaphors)} ${industryWord}`,
-          why: `Metaphor creates meaning and memorability`,
-          method: "Metaphorical"
+          name: `${capitalize(mainKeyword)} ${randomItem(modifiers)}`,
+          why: `Leads with your keyword, adds professional modifier`,
+          method: "Keyword-First"
         }
       },
     ]
