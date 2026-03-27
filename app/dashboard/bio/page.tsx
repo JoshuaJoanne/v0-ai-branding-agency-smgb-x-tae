@@ -133,9 +133,63 @@ export default function BioPage() {
     if (!name || !role) return
     setLoading(true)
 
-    await new Promise((resolve) => setTimeout(resolve, 1500))
+    // Try AI generation first
+    try {
+      const response = await fetch("/api/ai/generate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          type: "bio",
+          data: { name, niche: role, platform: platform || "Instagram", offerings: achievement || role, personality: "professional" }
+        })
+      })
+      
+      if (response.ok) {
+        const { result: aiResult } = await response.json()
+        if (Array.isArray(aiResult) && aiResult.length > 0) {
+          const biosOutput = aiResult.map((b: { bio: string; style: string }, i: number) => 
+            `OPTION ${i + 1} (${b.style}):\n\n${b.bio}`
+          ).join("\n\n---\n\n")
 
-    // Generate strategic bios based on all inputs together
+          const output = `BIO OPTIONS FOR: ${name.toUpperCase()}
+
+${platform ? `Platform: ${platform}` : ""}
+Role: ${role}
+${achievement ? `Achievement: ${achievement}` : ""}
+
+
+---
+
+
+${biosOutput}
+
+
+---
+
+
+HOW TO CHOOSE:
+
+Pick the one that sounds most like you.
+The best bio is one you'd actually say out loud.
+
+Your bio should answer:
+• Who are you?
+• What do you do?
+• Why follow you?
+
+If those three are clear, you're set.`
+
+          setResult(output)
+          setLoading(false)
+          return
+        }
+      }
+    } catch (error) {
+      console.error("AI generation failed, falling back to templates:", error)
+    }
+
+    // Fallback to template-based generation
+    await new Promise((resolve) => setTimeout(resolve, 500))
     const bios = generateStrategicBio(name, role, achievement, platform)
 
     // Format output - clean and simple

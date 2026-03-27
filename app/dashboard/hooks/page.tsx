@@ -171,9 +171,59 @@ export default function HooksPage() {
     if (!topic) return
     setLoading(true)
 
-    await new Promise((resolve) => setTimeout(resolve, 1500))
-
     const selectedGoal = goal || "engagement"
+
+    // Try AI generation first
+    try {
+      const response = await fetch("/api/ai/generate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          type: "hooks",
+          data: { niche: topic, topic, platform: "TikTok/Instagram", tone: selectedGoal }
+        })
+      })
+      
+      if (response.ok) {
+        const { result: aiResult } = await response.json()
+        if (Array.isArray(aiResult)) {
+          const hooksOutput = aiResult.map((h: { hook: string; style: string }, i: number) => 
+            `${i + 1}. ${h.hook}`
+          ).join("\n\n")
+
+          const output = `10 HOOKS FOR: "${topic.toUpperCase()}"
+
+Goal: ${selectedGoal.charAt(0).toUpperCase() + selectedGoal.slice(1)}
+
+
+---
+
+
+${hooksOutput}
+
+
+---
+
+
+QUICK TIP:
+
+Pick the one that feels most natural to you.
+
+The best hook is one you'd actually say - confidence shows.
+
+Test 2-3 different styles and see what your audience responds to.`
+
+          setResult(output)
+          setLoading(false)
+          return
+        }
+      }
+    } catch (error) {
+      console.error("AI generation failed, falling back to templates:", error)
+    }
+
+    // Fallback to template-based generation
+    await new Promise((resolve) => setTimeout(resolve, 500))
     const hooks = generateHooks(topic, selectedGoal)
 
     // Format output - clean, scannable
