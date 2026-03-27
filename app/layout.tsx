@@ -1,11 +1,7 @@
 import type { Metadata } from 'next'
-import { Geist, Geist_Mono, Anton } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 
-const _geist = Geist({ subsets: ["latin"] });
-const _geistMono = Geist_Mono({ subsets: ["latin"] });
-const _anton = Anton({ weight: "400", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: 'AI Branding Agency - Logo Design Prompt Generator',
@@ -37,7 +33,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="font-sans antialiased">
+      <body>
         {children}
         <Analytics />
       </body>
