@@ -18,7 +18,9 @@ import {
   AtSign,
   HeadphonesIcon,
   Package,
+  LogOut,
 } from "lucide-react"
+import { createClient } from "@/lib/supabase/client"
 import {
   SidebarProvider,
   Sidebar,
@@ -111,6 +113,13 @@ export default function DashboardLayout({
   const pathname = usePathname()
   const router = useRouter()
   const currentTool = tools.find((t) => t.href === pathname) || tools[0]
+  const supabase = createClient()
+
+  const handleSignOut = async () => {
+    await supabase.auth.signOut()
+    router.push("/auth/login")
+    router.refresh()
+  }
 
   return (
     <SidebarProvider>
@@ -162,12 +171,18 @@ export default function DashboardLayout({
               </h1>
             </div>
           </div>
-          <Link href="/">
-            <Button variant="outline" size="sm">
-              <Home className="h-4 w-4 mr-2" />
-              Home
+          <div className="flex items-center gap-2">
+            <Link href="/">
+              <Button variant="outline" size="sm">
+                <Home className="h-4 w-4 mr-2" />
+                Home
+              </Button>
+            </Link>
+            <Button variant="outline" size="sm" onClick={handleSignOut}>
+              <LogOut className="h-4 w-4 mr-2" />
+              Sign Out
             </Button>
-          </Link>
+          </div>
         </header>
         <main className="flex-1 p-4 md:p-6">{children}</main>
       </SidebarInset>
