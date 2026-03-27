@@ -7,18 +7,24 @@ const openai = new OpenAI({
 export async function POST(req) {
   const { businessType, goal, style } = await req.json();
 
+const topic = req.body.input;
   const prompt = `
-You are an expert AI branding strategist.
+You are an expert AI content creator.
 
-Create a tailored branding strategy based on:
+Create highly specific content based on:
 
-Business Type: ${businessType}
-Goal: ${goal}
+Tool: ${businessType}
+Topic: ${topic}
 Style: ${style}
 
-Make the response clear, high-quality, and professional.
-`;
+IMPORTANT:
+- The content MUST be about the topic
+- Do NOT be generic
+- Mention the topic clearly
+- Adapt to the tool (hooks, captions, bio, etc.)
 
+Return only the final result.
+`;
   const response = await openai.chat.completions.create({
     model: "gpt-4.1",
     messages: [{ role: "user", content: prompt }],
