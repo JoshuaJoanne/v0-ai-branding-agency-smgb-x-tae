@@ -46,19 +46,20 @@ function generateCaption(topic: string, tone: string, cta: string): string {
 }
 
 // Inspirational - uplifting, forward-looking, empowering
+// CRITICAL: Don't copy the input - express the FEELING, not the topic
 function generateInspirationalCaption(topic: string, cta: string | null): string {
   const captions = [
-    `${topic} changed how I see everything.
+    `This changed how I see everything.
 
 Not because it was easy. Because it wasn't.
 
 The struggle taught me more than any success ever could. The doubt made the wins sweeter. The fear made me braver.
 
-If you're in the middle of your own ${topic.toLowerCase()} journey right now - keep going.
+If you're in the middle of your own journey right now - keep going.
 
 What feels impossible today becomes your story tomorrow.${cta ? `\n\n${cta}` : ""}`,
 
-    `A year ago, ${topic} felt like a dream.
+    `A year ago, this felt like a dream.
 
 Today it's my reality.
 
@@ -68,7 +69,7 @@ Every expert was once a beginner. Every success was once just an idea.
 
 Your moment is coming. Just keep showing up.${cta ? `\n\n${cta}` : ""}`,
 
-    `The ${topic} journey isn't linear.
+    `The journey isn't linear.
 
 Some days you'll feel unstoppable. Others you'll want to quit.
 
@@ -78,7 +79,7 @@ What matters isn't perfection. It's persistence.
 
 You're closer than you think.${cta ? `\n\n${cta}` : ""}`,
 
-    `${topic} taught me this:
+    `This taught me something important:
 
 Progress isn't always visible.
 
@@ -88,7 +89,7 @@ Trust your process. Trust yourself.
 
 The results will follow.${cta ? `\n\n${cta}` : ""}`,
 
-    `Remember when ${topic} felt impossible?
+    `Remember when this felt impossible?
 
 Now look at you.
 
@@ -98,7 +99,7 @@ That's not nothing. That's everything.
 
 The version of you who started this would be proud.${cta ? `\n\n${cta}` : ""}`,
 
-    `You don't need permission to pursue ${topic}.
+    `You don't need permission to pursue this.
 
 You don't need to be ready. You don't need approval. You don't need to have it all figured out.
 
@@ -113,9 +114,10 @@ That's how it works.${cta ? `\n\n${cta}` : ""}`
 }
 
 // Educational - ONLY tone with tips/steps structure
+// CRITICAL: Teach the concept without copying the user's exact words
 function generateEducationalCaption(topic: string, cta: string | null): string {
   const captions = [
-    `${topic} isn't as complicated as people make it.
+    `This isn't as complicated as people make it.
 
 Here's what actually works:
 
@@ -127,7 +129,7 @@ Here's what actually works:
 
 That's it. Simple beats complex every time.${cta ? `\n\n${cta}` : "\n\nSave this for later."}`,
 
-    `The biggest ${topic} mistake I see:
+    `The biggest mistake I see:
 
 Trying to do everything at once.
 
@@ -140,7 +142,7 @@ Step 4: Adjust and repeat
 
 Mastery comes from depth, not breadth.${cta ? `\n\n${cta}` : "\n\nBookmark this."}`,
 
-    `${topic} tips that actually work:
+    `Tips that actually work:
 
 → Start before you're ready
 → Consistency beats intensity
@@ -148,9 +150,9 @@ Mastery comes from depth, not breadth.${cta ? `\n\n${cta}` : "\n\nBookmark this.
 → Get feedback early and often
 → Iterate based on data, not feelings
 
-The people winning at ${topic.toLowerCase()} aren't smarter. They're just more consistent.${cta ? `\n\n${cta}` : "\n\nWhich one are you focusing on?"}`,
+The people winning aren't smarter. They're just more consistent.${cta ? `\n\n${cta}` : "\n\nWhich one are you focusing on?"}`,
 
-    `Quick ${topic} breakdown:
+    `Quick breakdown:
 
 What works:
 - Starting imperfect
@@ -164,7 +166,7 @@ What doesn't:
 
 Simple but not easy.${cta ? `\n\n${cta}` : "\n\nSave this."}`,
 
-    `If I had to explain ${topic} to a beginner:
+    `If I had to explain this to a beginner:
 
 First, forget everything you think you know.
 
@@ -178,7 +180,7 @@ Now, here's what actually matters:
 
 That's the framework. Now go apply it.${cta ? `\n\n${cta}` : "\n\nSave this for when you need it."}`,
 
-    `${topic} framework that works:
+    `The framework that works:
 
 PLAN (5 minutes)
 - Define ONE clear outcome
@@ -199,9 +201,10 @@ Repeat daily. Results compound.${cta ? `\n\n${cta}` : "\n\nTry this today."}`
 }
 
 // Conversational - casual, like talking to a friend
+// CRITICAL: Sound natural, not templated
 function generateConversationalCaption(topic: string, cta: string | null): string {
   const captions = [
-    `Can we talk about ${topic} for a second?
+    `Can we talk about this for a second?
 
 Because I feel like everyone makes it seem so easy online.
 
@@ -211,7 +214,7 @@ And you know what? That's okay.
 
 We're all just doing our best.${cta ? `\n\n${cta}` : ""}`,
 
-    `Real talk: ${topic} is hard.
+    `Real talk: this is hard.
 
 Not the kind of hard that makes you feel defeated. The kind that makes success feel earned.
 
@@ -219,7 +222,7 @@ Some days are great. Some days are a mess.
 
 But I keep showing up anyway.${cta ? `\n\n${cta}` : ""}`,
 
-    `Been thinking about ${topic} lately.
+    `Been thinking about this lately.
 
 Not in an overthinking way. Just... noticing things.
 
@@ -227,7 +230,7 @@ How the small stuff matters. How consistency beats perfection. How everyone's pa
 
 Anyway, just wanted to share.${cta ? `\n\n${cta}` : ""}`,
 
-    `Here's the thing about ${topic}:
+    `Here's the thing:
 
 Nobody really knows what they're doing.
 
@@ -242,9 +245,10 @@ That's just part of the process.${cta ? `\n\n${cta}` : ""}`
 }
 
 // Bold & Direct - confident, no hedging, strong opinions
+// CRITICAL: Strong opinions, not topic insertion
 function generateBoldCaption(topic: string, cta: string | null): string {
   const captions = [
-    `Hard truth about ${topic}:
+    `Hard truth:
 
 Most people won't succeed.
 
@@ -254,7 +258,7 @@ They'll make excuses. Wait for perfect timing. Give up too early.
 
 Don't be most people.${cta ? `\n\n${cta}` : ""}`,
 
-    `Stop overcomplicating ${topic}.
+    `Stop overcomplicating this.
 
 It's not that hard.
 
@@ -264,7 +268,7 @@ That's it. That's the whole secret.
 
 Everything else is just noise.${cta ? `\n\n${cta}` : ""}`,
 
-    `Unpopular opinion about ${topic}:
+    `Unpopular opinion:
 
 You don't need another course.
 You don't need more information.
@@ -274,7 +278,7 @@ You need to start. Today.
 
 Not tomorrow. Today.${cta ? `\n\n${cta}` : ""}`,
 
-    `The ${topic} advice nobody wants to hear:
+    `The advice nobody wants to hear:
 
 Your strategy isn't the problem.
 
@@ -289,9 +293,10 @@ Time to be honest with yourself.${cta ? `\n\n${cta}` : ""}`
 }
 
 // Vulnerable & Honest - authentic, personal, relatable
+// CRITICAL: Be real and raw, not templated
 function generateVulnerableCaption(topic: string, cta: string | null): string {
   const captions = [
-    `Honest moment about ${topic}:
+    `Honest moment:
 
 I almost quit so many times.
 
@@ -301,7 +306,7 @@ But I kept going. Not because I was confident. Because I was stubborn.
 
 If you're in that place right now - I get it. Keep going anyway.${cta ? `\n\n${cta}` : ""}`,
 
-    `I used to pretend ${topic} came easily to me.
+    `I used to pretend this came easily to me.
 
 It didn't.
 
@@ -311,7 +316,7 @@ And honestly? Sometimes I still do.
 
 But I've learned that's normal. The doubt doesn't mean you're failing. It means you're trying.${cta ? `\n\n${cta}` : ""}`,
 
-    `Something I don't share often about ${topic}:
+    `Something I don't share often:
 
 Behind every win was a hundred small failures.
 
@@ -321,7 +326,7 @@ Behind every success was someone who almost gave up.
 
 It's okay to not have it all figured out. None of us do.${cta ? `\n\n${cta}` : ""}`,
 
-    `Real talk: ${topic} has been humbling.
+    `Real talk: this has been humbling.
 
 Every time I think I've got it figured out, something new challenges me.
 
