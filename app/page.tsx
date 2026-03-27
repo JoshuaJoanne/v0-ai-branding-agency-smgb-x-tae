@@ -104,6 +104,23 @@ const tools = [
 ]
 
 export default function Home() {
+const [businessType, setBusinessType] = useState("");
+const [goal, setGoal] = useState("");
+const [style, setStyle] = useState("");
+const [result, setResult] = useState("");
+
+const generate = async () => {
+  const res = await fetch("/api/chat", {
+    method: "POST",
+    body: JSON.stringify({
+      businessType,
+      goal,
+      style,
+    }),
+
+  const data = await res.json();
+  setResult(data.reply);
+};
   return (
     <main className="min-h-screen bg-background">
       {/* Header */}
