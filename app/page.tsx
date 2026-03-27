@@ -108,6 +108,7 @@ const [businessType, setBusinessType] = useState("");
 const [goal, setGoal] = useState("");
 const [style, setStyle] = useState("");
 const [result, setResult] = useState("");
+const [input, setInput] = useState("");
 
 const generate = async () => {
   const res = await fetch("/api/chat", {
@@ -194,6 +195,13 @@ const generate = async () => {
 
       {/* Tools Grid */}
       <section className="container mx-auto px-4 pb-24">
+<input
+  type="text"
+  placeholder="Enter your topic (e.g. fitness, banana, real estate)"
+  value={input}
+  onChange={(e) => setInput(e.target.value)}
+  className="w-full p-3 border rounded-lg mb-4"
+/>
         <h2 className="text-2xl md:text-3xl font-bold text-foreground text-center mb-12">
           Your AI Content Toolkit
         </h2>
@@ -201,7 +209,7 @@ const generate = async () => {
           {tools.map((tool) => (
 <div key={tool.name} onClick={() => {
   setBusinessType(tool.name);
-  setGoal("Grow online");
+ setGoal(input);
   setStyle("Modern");
   generate();
 }} className="group block cursor-pointer">
