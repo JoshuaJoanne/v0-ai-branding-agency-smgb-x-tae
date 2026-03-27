@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { usePathname } from "next/navigation"
+import { usePathname, useRouter } from "next/navigation"
 import {
   Sparkles,
   Lightbulb,
@@ -109,6 +109,7 @@ export default function DashboardLayout({
   children: React.ReactNode
 }) {
   const pathname = usePathname()
+  const router = useRouter()
   const currentTool = tools.find((t) => t.href === pathname) || tools[0]
 
   return (
@@ -134,14 +135,13 @@ export default function DashboardLayout({
                   return (
                     <SidebarMenuItem key={tool.name}>
                       <SidebarMenuButton
-                        asChild
                         isActive={isActive}
                         tooltip={tool.name}
+                        onClick={() => router.push(tool.href)}
+                        className="cursor-pointer"
                       >
-                        <Link href={tool.href}>
-                          <tool.icon className="h-4 w-4" />
-                          <span>{tool.name}</span>
-                        </Link>
+                        <tool.icon className="h-4 w-4" />
+                        <span>{tool.name}</span>
                       </SidebarMenuButton>
                     </SidebarMenuItem>
                   )
