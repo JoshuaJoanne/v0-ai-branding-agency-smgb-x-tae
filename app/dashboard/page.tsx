@@ -27,9 +27,10 @@ const shuffleArray = <T,>(array: T[]): T[] => {
 }
 
 // GENERATOR PURPOSE: Give relevant, specific content ideas the user can actually post
-// Ideas must match niche + goal, not be vague, and feel actionable
+// CRITICAL: Generate NEW angles and ideas - don't just insert the user's words into templates
+// Ideas must feel actionable and inspire real content
 
-// Generate ideas based on ALL inputs together
+// Generate ideas based on understanding the user's niche, not copying it
 function generateIdeas(niche: string, goal: string): string[] {
   const nicheLower = niche.toLowerCase()
   
@@ -42,136 +43,132 @@ function generateIdeas(niche: string, goal: string): string[] {
   
   let ideas: string[] = []
   
-  // Generate niche-specific ideas
+  // Generate category-specific ideas that DON'T copy the input
   if (isCoaching) {
     ideas = [
-      `Client transformation: Before/after story from working with you on ${niche}`,
-      `Common ${niche} mistake + how you help clients avoid it`,
-      `Day in your life as a ${niche} professional`,
-      `The #1 question you get asked about ${niche} (and the real answer)`,
-      `Why you started helping people with ${niche}`,
-      `${niche} myth that's keeping people stuck`,
-      `What clients don't expect when working with a ${niche} expert`,
-      `Quick ${niche} win anyone can implement today`,
-      `The mindset shift that changes everything in ${niche}`,
-      `Lessons learned from 100+ ${niche} conversations`,
-      `${niche} red flags to watch out for`,
-      `What makes your ${niche} approach different`,
-      `Behind the scenes of creating your ${niche} framework`,
-      `${niche} advice you wish you got earlier`,
-      `The truth about results in ${niche} (honest take)`,
+      "Client transformation story: before and after working together",
+      "The mistake I see beginners make constantly",
+      "A day in my life (the real version)",
+      "The question I get asked most - and my honest answer",
+      "Why I started doing this in the first place",
+      "The myth that keeps people stuck",
+      "What clients don't expect from working with me",
+      "A quick win you can implement today",
+      "The mindset shift that changes everything",
+      "Lessons from my first 100 conversations",
+      "Red flags to watch out for",
+      "What makes my approach different",
+      "Behind the scenes of how I work",
+      "Advice I wish I got earlier",
+      "The truth about results (honest take)",
     ]
   } else if (isHealth) {
     ideas = [
-      `My actual ${niche} routine (not the idealized version)`,
-      `${niche} mistake I made for years before figuring it out`,
-      `Simple ${niche} hack that made a real difference`,
-      `${niche} expectations vs my actual reality`,
-      `What I eat in a day (realistic ${niche} edition)`,
-      `${niche} myth that needs to die`,
-      `My ${niche} non-negotiables (and why)`,
-      `${niche} progress: What 30/60/90 days actually looks like`,
-      `The ${niche} advice that actually clicked for me`,
-      `${niche} on a budget: What actually works`,
-      `Honest ${niche} struggles I still deal with`,
-      `${niche} motivation vs discipline (real talk)`,
-      `Equipment/tools I actually use for ${niche}`,
-      `${niche} for beginners: Where I'd start over`,
-      `The ${niche} routine I kept vs what I dropped`,
+      "My actual routine (not the idealized version)",
+      "A mistake I made for years before figuring it out",
+      "Simple hack that made a real difference",
+      "Expectations vs my actual reality",
+      "What I eat in a day (realistic edition)",
+      "A myth that needs to die",
+      "My non-negotiables and why",
+      "What 30/60/90 days of progress actually looks like",
+      "The advice that finally clicked for me",
+      "How to do this on a budget",
+      "Struggles I still deal with (honest)",
+      "Motivation vs discipline: real talk",
+      "Equipment/tools I actually use",
+      "Where I'd start if I was a beginner again",
+      "The routine I kept vs what I dropped",
     ]
   } else if (isBusiness) {
     ideas = [
-      `${niche} lesson that cost me time/money to learn`,
-      `How I actually got my first ${niche} results`,
-      `${niche} tools I use daily (honest review)`,
-      `The ${niche} strategy everyone overcomplicates`,
-      `${niche} numbers I don't usually share`,
-      `What I'd do differently starting ${niche} today`,
-      `${niche} trend that's actually working right now`,
-      `Behind the scenes of my ${niche} process`,
-      `${niche} mistake I see people make constantly`,
-      `The ${niche} advice I ignored (and shouldn't have)`,
-      `My ${niche} failures and what I learned`,
-      `${niche} investment that paid off (and one that didn't)`,
-      `Unpopular ${niche} opinion I stand by`,
-      `${niche} metrics I actually track`,
-      `The boring ${niche} truth nobody wants to hear`,
+      "A lesson that cost me time and money to learn",
+      "How I actually got my first results",
+      "Tools I use daily (honest review)",
+      "The strategy everyone overcomplicates",
+      "Numbers I don't usually share",
+      "What I'd do differently if starting today",
+      "A trend that's actually working right now",
+      "Behind the scenes of my process",
+      "The mistake I see people make constantly",
+      "Advice I ignored (and shouldn't have)",
+      "My failures and what I learned",
+      "An investment that paid off (and one that didn't)",
+      "Unpopular opinion I stand by",
+      "Metrics I actually track",
+      "The boring truth nobody wants to hear",
     ]
   } else if (isCreative) {
     ideas = [
-      `My ${niche} creative process (real, not curated)`,
-      `${niche} project: From idea to finished piece`,
-      `Tools/equipment I use for ${niche} (honest take)`,
-      `${niche} inspiration: Where I actually find it`,
-      `${niche} work I'm proud of (and why)`,
-      `The ${niche} skill that took longest to develop`,
-      `${niche} feedback that changed my approach`,
-      `Day in my life as a ${niche} creative`,
-      `${niche} comparison: My early work vs now`,
-      `The ${niche} rule I always break`,
-      `${niche} creative block: How I deal with it`,
-      `Pricing my ${niche} work (the honest version)`,
-      `${niche} client work vs personal projects`,
-      `The ${niche} advice that actually helped me improve`,
-      `${niche} mistakes in my early portfolio`,
+      "My creative process (real, not curated)",
+      "A project: from idea to finished piece",
+      "Tools/equipment I use (honest take)",
+      "Where I actually find inspiration",
+      "Work I'm proud of and why",
+      "The skill that took longest to develop",
+      "Feedback that changed my approach",
+      "A day in my creative life",
+      "My early work vs now comparison",
+      "A rule I always break",
+      "How I deal with creative block",
+      "How I price my work (honest version)",
+      "Client work vs personal projects",
+      "Advice that actually helped me improve",
+      "Mistakes from my early days",
     ]
   } else {
     // General ideas that work for any niche
     ideas = [
-      `The ${niche} journey I don't usually share`,
-      `Why I got into ${niche} in the first place`,
-      `${niche} lesson that changed my perspective`,
-      `Day in my life doing ${niche}`,
-      `${niche} myth that needs to be addressed`,
-      `My honest ${niche} mistakes (and what I learned)`,
-      `${niche} advice I'd give to someone starting out`,
-      `The ${niche} truth nobody talks about`,
-      `What ${niche} has taught me about life`,
-      `${niche} tools/resources I actually recommend`,
-      `Behind the scenes of my ${niche} work`,
-      `${niche} expectations vs my reality`,
-      `The hardest part of ${niche} for me`,
-      `${niche} progress: Where I started vs now`,
-      `Unpopular ${niche} opinion I have`,
+      "The journey I don't usually share",
+      "Why I got into this in the first place",
+      "A lesson that changed my perspective",
+      "A day in my life",
+      "A myth that needs to be addressed",
+      "My honest mistakes (and what I learned)",
+      "Advice I'd give someone starting out",
+      "The truth nobody talks about",
+      "What this has taught me about life",
+      "Tools and resources I actually recommend",
+      "Behind the scenes of my work",
+      "Expectations vs my reality",
+      "The hardest part for me",
+      "Progress update: where I started vs now",
+      "An unpopular opinion I have",
     ]
   }
   
-  // Adjust ideas based on goal
+  // Adjust ideas based on goal - add goal-specific angles
   if (goal === "grow followers") {
-    // Add more shareable, broad-appeal ideas
     ideas = [
       ...shuffleArray(ideas).slice(0, 6),
-      `${niche} starter pack (relatable)`,
-      `Things ${niche} people understand`,
-      `POV: You're obsessed with ${niche}`,
-      `${niche} expectations vs reality (funny take)`,
+      "Starter pack (relatable content)",
+      "Things only we understand",
+      "POV: You're deep in this world",
+      "Expectations vs reality (funny take)",
     ]
   } else if (goal === "drive sales") {
-    // Add more trust-building, transformation ideas
     ideas = [
       ...shuffleArray(ideas).slice(0, 6),
-      `Results from applying my ${niche} approach`,
-      `What working with me on ${niche} looks like`,
-      `${niche} success story (client/personal)`,
-      `Why my ${niche} method works differently`,
+      "Results from applying my approach",
+      "What working with me looks like",
+      "A success story (client or personal)",
+      "Why my method works differently",
     ]
   } else if (goal === "build authority") {
-    // Add more expertise-demonstrating ideas
     ideas = [
       ...shuffleArray(ideas).slice(0, 6),
-      `${niche} trend breakdown (my analysis)`,
-      `Controversial ${niche} take I stand by`,
-      `${niche} prediction for the future`,
-      `Deep dive: ${niche} topic most get wrong`,
+      "Trend breakdown: my analysis",
+      "A controversial take I stand by",
+      "My prediction for the future",
+      "Deep dive on a topic most get wrong",
     ]
   } else if (goal === "increase engagement") {
-    // Add more interactive, question-based ideas
     ideas = [
       ...shuffleArray(ideas).slice(0, 6),
-      `${niche} hot takes - agree or disagree?`,
-      `This or that: ${niche} edition`,
-      `${niche} questions you've been afraid to ask`,
-      `Roast my ${niche} approach (interactive)`,
+      "Hot takes - agree or disagree?",
+      "This or that edition",
+      "Questions you've been afraid to ask",
+      "Roast my approach (interactive)",
     ]
   }
   

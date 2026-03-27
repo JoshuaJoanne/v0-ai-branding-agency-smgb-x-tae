@@ -23,8 +23,9 @@ const randomItem = <T,>(array: T[]): T => {
 // GENERATOR PURPOSE: Turn ideas into relatable, engaging story-based content
 // Focus on experience, not teaching. Must feel real and human. Natural flow.
 // NO forced structure, NO generic lessons
+// THINKING PROCESS: What would make someone FEEL something when reading this?
 
-// Generate story based on transformation, struggle, and tone
+// Generate story based on transformation, struggle, and tone - be a storyteller
 function generateStory(transformation: string, struggle: string, tone: string): string {
   const hasStruggle = struggle && struggle.trim().length > 0
   const struggleText = hasStruggle ? struggle : "figuring it all out"

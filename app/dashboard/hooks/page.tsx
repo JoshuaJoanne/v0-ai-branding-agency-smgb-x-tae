@@ -26,66 +26,101 @@ const shuffleArray = <T,>(array: T[]): T[] => {
 }
 
 // GENERATOR PURPOSE: Create scroll-stopping first lines
-// Must be short, punchy, match goal, and avoid repeating formats
+// CRITICAL: Never directly reuse the user's input - extract the IDEA and create NEW angles
+// Must be short, punchy, and sound like real social content
 
-// Generate hooks based on topic and goal - all different styles
+// Generate hooks based on topic and goal - REINTERPRET the idea, don't copy it
 function generateHooks(topic: string, goal: string): string[] {
   const hooks: string[] = []
   
-  // Different hook categories - each fundamentally different approach
+  // STEP 1: Extract core concepts from the topic to inspire angles (not copy)
+  // We use the topic to understand WHAT to write about, not HOW to write it
   
-  // 1. Curiosity hooks - create open loops
+  // Stand-alone hooks that work for ANY topic - written like real creators
+  // These hooks are complete thoughts that don't need the topic inserted
+  
+  // 1. Curiosity hooks - open loops that make people stop
   const curiosityHooks = [
-    `Nobody is talking about this ${topic} secret...`,
-    `What if everything you know about ${topic} is wrong?`,
-    `The ${topic} truth they don't want you to know`,
-    `I discovered something about ${topic} that changes everything`,
-    `There's a hidden side to ${topic} no one shows`,
+    "Nobody is talking about this and it's wild",
+    "I shouldn't be sharing this publicly",
+    "This changes everything I thought I knew",
+    "The thing I wish someone told me earlier",
+    "I finally figured out what was missing",
+    "This took me 2 years to understand",
+    "There's something nobody shows you",
+    "I can't unsee this pattern now",
+    "What they don't teach you",
+    "The part everyone skips over",
   ]
   
-  // 2. Challenge/Question hooks - provoke thought
+  // 2. Challenge/Question hooks - make people think
   const questionHooks = [
-    `Why is no one talking about this ${topic} problem?`,
-    `Am I the only one who struggles with ${topic}?`,
-    `Why do most people fail at ${topic}?`,
-    `What's actually stopping you with ${topic}?`,
-    `Can we be honest about ${topic} for a second?`,
+    "Why is no one talking about this?",
+    "Am I the only one who sees this?",
+    "Why does everyone overcomplicate this?",
+    "What's actually stopping you?",
+    "Can we be honest for a second?",
+    "Is this even worth it anymore?",
+    "Why does this feel so hard?",
+    "Be honest - is this actually working?",
+    "What if you're overthinking it?",
+    "Are you doing this wrong too?",
   ]
   
-  // 3. Story hooks - create emotional connection
+  // 3. Story hooks - emotional connection
   const storyHooks = [
-    `I was completely wrong about ${topic}`,
-    `6 months ago I knew nothing about ${topic}`,
-    `The moment ${topic} finally clicked for me`,
-    `I almost gave up on ${topic}. Then this happened.`,
-    `My biggest ${topic} failure taught me everything`,
+    "I was doing this completely wrong",
+    "6 months ago I was clueless",
+    "The moment everything clicked",
+    "I almost gave up. Then this happened.",
+    "My biggest failure taught me everything",
+    "I spent a year going in circles",
+    "This mistake cost me everything",
+    "The breakthrough came out of nowhere",
+    "I didn't believe it would work",
+    "It started with a disaster",
   ]
   
   // 4. Bold/Controversial hooks - polarize and engage
   const boldHooks = [
-    `Hot take: Most ${topic} advice is garbage`,
-    `Unpopular opinion about ${topic}`,
-    `Stop doing this with ${topic}. Seriously.`,
-    `The ${topic} lie everyone believes`,
-    `${topic} gurus hate this truth`,
+    "Hot take: most advice is garbage",
+    "Unpopular opinion incoming",
+    "Stop doing this. Seriously.",
+    "The lie everyone believes",
+    "Gurus hate this truth",
+    "Everything you've been told is wrong",
+    "This isn't what you think it is",
+    "The uncomfortable truth nobody shares",
+    "You're not bad at this. You're just doing it wrong.",
+    "Influencers don't want you to know this",
   ]
   
   // 5. Value/Result hooks - promise specific outcomes
   const valueHooks = [
-    `${topic} in 60 seconds`,
-    `The only ${topic} advice you need`,
-    `${topic} simplified. Finally.`,
-    `This ${topic} hack saves hours`,
-    `Free ${topic} tip that actually works`,
+    "This takes 60 seconds",
+    "The only advice you actually need",
+    "Finally simplified",
+    "This saves hours",
+    "Free tip that actually works",
+    "For people who have no time",
+    "The fastest way I've found",
+    "Cheat code nobody talks about",
+    "Simple fix that works every time",
+    "Made ridiculously easy",
   ]
   
-  // 6. Relatable hooks - create connection through shared experience
+  // 6. Relatable hooks - shared experience connection
   const relatableHooks = [
-    `POV: You finally understand ${topic}`,
-    `${topic} expectations vs reality`,
-    `Me explaining ${topic} to people who don't get it`,
-    `That ${topic} feeling nobody warns you about`,
-    `When ${topic} hits different`,
+    "POV: it finally makes sense",
+    "Expectations vs reality",
+    "Me explaining this to people who don't get it",
+    "That feeling nobody warns you about",
+    "When it hits different",
+    "Things only we understand",
+    "The struggle is too real",
+    "You know you're obsessed when...",
+    "It really said 'not today'",
+    "My current era is unhinged",
   ]
   
   // Select hooks based on goal
