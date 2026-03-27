@@ -26,13 +26,21 @@ const shuffleArray = <T,>(array: T[]): T[] => {
 }
 
 // GENERATOR PURPOSE: Create scroll-stopping first lines
-// Must be short, punchy, match goal, and avoid repeating formats
+// Must be short, punchy, match goal, and feel like a real person wrote it
+// THINKING PROCESS: What would actually make someone stop scrolling for THIS topic?
 
-// Generate hooks based on topic and goal - all different styles
+// Generate hooks based on topic and goal - all different styles, no repetition
 function generateHooks(topic: string, goal: string): string[] {
   const hooks: string[] = []
+  const topicLower = topic.toLowerCase()
+  
+  // Analyze topic to make hooks more specific
+  const isSkill = /learn|master|improve|get better|skill/.test(topicLower)
+  const isPain = /struggle|problem|issue|fail|stuck|hard/.test(topicLower)
+  const isGoal = /grow|build|make|create|start|launch/.test(topicLower)
   
   // Different hook categories - each fundamentally different approach
+  // More variations = less repetition
   
   // 1. Curiosity hooks - create open loops
   const curiosityHooks = [
@@ -41,6 +49,11 @@ function generateHooks(topic: string, goal: string): string[] {
     `The ${topic} truth they don't want you to know`,
     `I discovered something about ${topic} that changes everything`,
     `There's a hidden side to ${topic} no one shows`,
+    `The ${topic} thing I shouldn't be sharing publicly`,
+    `This ${topic} insight took me 2 years to figure out`,
+    `I finally cracked the code on ${topic}`,
+    `The ${topic} pattern I can't unsee now`,
+    `What nobody tells beginners about ${topic}`,
   ]
   
   // 2. Challenge/Question hooks - provoke thought
@@ -50,6 +63,11 @@ function generateHooks(topic: string, goal: string): string[] {
     `Why do most people fail at ${topic}?`,
     `What's actually stopping you with ${topic}?`,
     `Can we be honest about ${topic} for a second?`,
+    `Is ${topic} actually worth it?`,
+    `What's the real reason ${topic} isn't working for you?`,
+    `Why does ${topic} feel so hard right now?`,
+    `Be honest - are you doing ${topic} wrong?`,
+    `What if you've been overthinking ${topic}?`,
   ]
   
   // 3. Story hooks - create emotional connection
@@ -59,6 +77,11 @@ function generateHooks(topic: string, goal: string): string[] {
     `The moment ${topic} finally clicked for me`,
     `I almost gave up on ${topic}. Then this happened.`,
     `My biggest ${topic} failure taught me everything`,
+    `I spent a year doing ${topic} wrong`,
+    `This one ${topic} mistake cost me everything`,
+    `The ${topic} breakthrough came when I least expected it`,
+    `I didn't believe ${topic} would work. Then...`,
+    `My ${topic} journey started with a disaster`,
   ]
   
   // 4. Bold/Controversial hooks - polarize and engage
@@ -68,6 +91,11 @@ function generateHooks(topic: string, goal: string): string[] {
     `Stop doing this with ${topic}. Seriously.`,
     `The ${topic} lie everyone believes`,
     `${topic} gurus hate this truth`,
+    `Everything you've been told about ${topic} is wrong`,
+    `${topic} isn't what you think it is`,
+    `The uncomfortable truth about ${topic}`,
+    `You're not bad at ${topic}. You're just doing it wrong.`,
+    `${topic} influencers don't want you to know this`,
   ]
   
   // 5. Value/Result hooks - promise specific outcomes
@@ -77,6 +105,11 @@ function generateHooks(topic: string, goal: string): string[] {
     `${topic} simplified. Finally.`,
     `This ${topic} hack saves hours`,
     `Free ${topic} tip that actually works`,
+    `${topic} for people who have no time`,
+    `The fastest way to improve at ${topic}`,
+    `${topic} cheat code nobody talks about`,
+    `Simple ${topic} fix that works every time`,
+    `${topic} made ridiculously easy`,
   ]
   
   // 6. Relatable hooks - create connection through shared experience
@@ -86,6 +119,11 @@ function generateHooks(topic: string, goal: string): string[] {
     `Me explaining ${topic} to people who don't get it`,
     `That ${topic} feeling nobody warns you about`,
     `When ${topic} hits different`,
+    `Things ${topic} people understand`,
+    `The ${topic} struggle is too real`,
+    `You know you're obsessed with ${topic} when...`,
+    `${topic} really said "not today"`,
+    `My ${topic} era is unhinged`,
   ]
   
   // Select hooks based on goal

@@ -28,10 +28,14 @@ const shuffleArray = <T,>(array: T[]): T[] => {
 
 // GENERATOR PURPOSE: Give relevant, specific content ideas the user can actually post
 // Ideas must match niche + goal, not be vague, and feel actionable
+// THINKING PROCESS: What would THIS specific person in THIS niche need to post TODAY?
 
-// Generate ideas based on ALL inputs together
+// Generate ideas based on ALL inputs together - think strategically
 function generateIdeas(niche: string, goal: string): string[] {
   const nicheLower = niche.toLowerCase()
+  
+  // Extract specific keywords from niche for personalization
+  const nicheWords = niche.split(/[\s,]+/).filter(w => w.length > 3)
   
   // Determine niche type for relevant ideas
   const isCoaching = /coach|consult|mentor|help|teach|train/.test(nicheLower)

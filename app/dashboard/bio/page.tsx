@@ -31,11 +31,13 @@ const randomItem = <T,>(array: T[]): T => {
 
 // GENERATOR PURPOSE: Create clear, high-converting social media bios
 // Must clearly say what the user does + who it's for + feel simple to read
+// THINKING PROCESS: What would make someone tap FOLLOW immediately?
 
-// Intelligent bio generation based on ALL inputs
+// Intelligent bio generation based on ALL inputs - think strategically
 function generateStrategicBio(name: string, role: string, achievement: string, platform: string): string[] {
   const roleLower = role.toLowerCase()
   const hasAchievement = achievement && achievement.trim().length > 0
+  const nameShort = name.split(" ")[0] // Use first name for casual bios
   
   // Determine positioning type
   const isCoach = /coach|mentor|consultant|help|teach|guide/.test(roleLower)
@@ -57,7 +59,9 @@ function generateStrategicBio(name: string, role: string, achievement: string, p
       `${name}\n${role}\nHelping you get results that actually stick`,
       `${role}\n${hasAchievement ? achievement : "Turning confusion into clarity"}\nDM for info`,
       `${name} | ${role}\n${hasAchievement ? achievement : "Simple strategies. Real results."}`,
-      `${role} for people who want ${randomItem(["real results", "actual change", "to level up"])}\n${hasAchievement ? achievement : "Let's work together"}`
+      `${role} for people who want ${randomItem(["real results", "actual change", "to level up"])}\n${hasAchievement ? achievement : "Let's work together"}`,
+      `${nameShort} | ${role}\nI make ${coreValue.toLowerCase()} simple\n${hasAchievement ? achievement : "Follow for more"}`,
+      `Making ${coreValue.toLowerCase()} make sense\n${role}\n${hasAchievement ? achievement : "DM me 'START'"}`
     )
   } else if (isCreator) {
     // Creator bios - personality forward

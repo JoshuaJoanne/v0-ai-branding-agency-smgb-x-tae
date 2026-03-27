@@ -134,8 +134,34 @@ function generateRelatableThread(topic: string): string[] {
       `Sound familiar?`,
       `The rollercoaster never really stops. You just get better at riding it.`,
     ],
+    [
+      `Nobody warned me about the ${topic} learning curve.`,
+      `It's not the hard work that gets you.`,
+      `It's the feeling that everyone else has it figured out except you.`,
+      `The doubt. The comparison. The "am I even cut out for this?"`,
+      `But here's what I've learned:`,
+      `That feeling doesn't mean you're failing.`,
+      `It means you're growing. Keep going.`,
+    ],
+    [
+      `Honest ${topic} confession:`,
+      `I have no idea what I'm doing half the time.`,
+      `I just show up. Try stuff. Adjust.`,
+      `Some days it works. Some days it doesn't.`,
+      `But showing up imperfectly beats waiting for perfection.`,
+      `We're all figuring this out together.`,
+    ],
+    [
+      `Things I wish someone told me about ${topic}:`,
+      `1. It takes longer than you think`,
+      `2. Everyone is winging it`,
+      `3. Comparison will destroy you`,
+      `4. Small progress is still progress`,
+      `5. The people ahead of you just started earlier`,
+      `Save this for your hard days.`,
+    ],
   ]
-  return randomItem(threads)
+  return threads[Math.floor(Math.random() * threads.length)]
 }
 
 function generateBoldThread(topic: string): string[] {
@@ -165,8 +191,32 @@ function generateBoldThread(topic: string): string[] {
       `The people ahead of you just started before you.`,
       `Your move.`,
     ],
+    [
+      `The ${topic} industry doesn't want you to know this:`,
+      `You don't need expensive tools.`,
+      `You don't need fancy strategies.`,
+      `You need to do the boring stuff. Consistently.`,
+      `That's it. That's the whole secret.`,
+      `Everyone's selling complexity. I'm giving you the truth.`,
+    ],
+    [
+      `Most people will never succeed at ${topic}.`,
+      `Not because they can't.`,
+      `Because they won't.`,
+      `They'll make excuses. Chase shortcuts. Give up early.`,
+      `Don't be most people.`,
+      `Be the one who actually does the work.`,
+    ],
+    [
+      `Hot take: ${topic} isn't hard.`,
+      `It's simple. Not easy, but simple.`,
+      `The problem? People want complex.`,
+      `They want "secrets" and "hacks."`,
+      `But the real answer is boring: consistency wins.`,
+      `Do the basics. Do them well. Do them often.`,
+    ],
   ]
-  return randomItem(threads)
+  return threads[Math.floor(Math.random() * threads.length)]
 }
 
 function generateEducationalThread(topic: string): string[] {

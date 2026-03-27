@@ -86,10 +86,30 @@ Sometimes growth happens in the quiet moments. In the small decisions. In choosi
 
 Trust your process. Trust yourself.
 
-The results will follow.${cta ? `\n\n${cta}` : ""}`
+The results will follow.${cta ? `\n\n${cta}` : ""}`,
+
+    `Remember when ${topic} felt impossible?
+
+Now look at you.
+
+Still figuring it out? Sure. Still making mistakes? Absolutely. But you're HERE. You didn't quit.
+
+That's not nothing. That's everything.
+
+The version of you who started this would be proud.${cta ? `\n\n${cta}` : ""}`,
+
+    `You don't need permission to pursue ${topic}.
+
+You don't need to be ready. You don't need approval. You don't need to have it all figured out.
+
+You just need to start.
+
+And keep starting. Every single day.
+
+That's how it works.${cta ? `\n\n${cta}` : ""}`
   ]
   
-  return randomItem(captions)
+  return captions[Math.floor(Math.random() * captions.length)]
 }
 
 // Educational - ONLY tone with tips/steps structure
@@ -142,10 +162,40 @@ What doesn't:
 - Inconsistent effort
 - Giving up too early
 
-Simple but not easy.${cta ? `\n\n${cta}` : "\n\nSave this."}`
+Simple but not easy.${cta ? `\n\n${cta}` : "\n\nSave this."}`,
+
+    `If I had to explain ${topic} to a beginner:
+
+First, forget everything you think you know.
+
+Now, here's what actually matters:
+
+1. Foundation first (boring but necessary)
+2. One skill at a time (resist the shiny objects)
+3. Practice > theory (always)
+4. Feedback loops (what gets measured improves)
+5. Patience (there are no shortcuts)
+
+That's the framework. Now go apply it.${cta ? `\n\n${cta}` : "\n\nSave this for when you need it."}`,
+
+    `${topic} framework that works:
+
+PLAN (5 minutes)
+- Define ONE clear outcome
+- Identify your first action
+
+DO (focused time)
+- Execute without judgment
+- Don't overthink
+
+REVIEW (5 minutes)
+- What worked?
+- What's next?
+
+Repeat daily. Results compound.${cta ? `\n\n${cta}` : "\n\nTry this today."}`
   ]
   
-  return randomItem(captions)
+  return captions[Math.floor(Math.random() * captions.length)]
 }
 
 // Conversational - casual, like talking to a friend

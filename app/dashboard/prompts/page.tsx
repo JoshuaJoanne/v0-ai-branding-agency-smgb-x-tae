@@ -279,7 +279,7 @@ Optimized for: ${selectedUseCase}`
         `- Teaser opening (${getRandomItem(["blurred", "silhouette", "partial", "mysterious"])} view)\n- ${usedCamera[i]} reveal\n- Full hero moment with ${usedTransitions[i]}\n- Text overlay: key message\n- ${usedCtas[i]}`,
         `- ${getRandomItem(["Morning", "Setup", "Preparation", "Behind-the-scenes"])} sequence\n- Main ${subject} showcase with ${usedCamera[i]}\n- ${usedBroll[i]} B-roll inserts\n- ${getRandomItem(["Golden hour", "Magic hour", "Perfect light", "Ambient"])} closing\n- ${usedCtas[i]}`,
         `- Clean ${getRandomItem(["white", "minimal", "simple", "pure"])} background intro\n- Product/subject placement with ${usedCamera[i]}\n- ${usedTransitions[i]} between angles\n- Final ${getRandomItem(["symmetrical", "balanced", "perfect", "satisfying"])} composition\n- ${usedCtas[i]}`,
-        `- Quick cuts (${getRandomItem(["0.3s", "0.5s", "0.7s", "beat-synced"])} each)\n- ${usedCamera[i]} main action\n- Speed ramp to highlight moment\n- ${getRandomItem(["Freeze frame", "Slow-mo", "Time freeze", "Pause"]} ending\n- ${usedCtas[i]}`,
+        `- Quick cuts (${getRandomItem(["0.3s", "0.5s", "0.7s", "beat-synced"])} each)\n- ${usedCamera[i]} main action\n- Speed ramp to highlight moment\n- ${getRandomItem(["Freeze frame", "Slow-mo", "Time freeze", "Pause"])} ending\n- ${usedCtas[i]}`,
         `- Unconventional ${getRandomItem(["abstract", "artistic", "creative", "experimental"])} opening\n- ${usedCamera[i]} exploration\n- ${usedTransitions[i]} creative flow\n- Thought-provoking ${getRandomItem(["close", "ending", "finale", "conclusion"])}\n- ${usedCtas[i]}`
       ]
 
