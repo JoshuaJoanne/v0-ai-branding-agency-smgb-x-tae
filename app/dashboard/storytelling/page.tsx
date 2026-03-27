@@ -309,9 +309,81 @@ export default function StorytellingPage() {
     if (!transformation) return
     setLoading(true)
 
-    await new Promise((resolve) => setTimeout(resolve, 1500))
-
     const selectedTone = tone || "Conversational"
+
+    // Try AI generation first
+    try {
+      const response = await fetch("/api/ai/generate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          type: "storytelling",
+          data: { 
+            topic: transformation, 
+            niche: transformation,
+            purpose: `Tell my story about ${transformation}`,
+            struggle: struggle || "the journey",
+            tone: selectedTone
+          }
+        })
+      })
+      
+      if (response.ok) {
+        const { result: aiResult } = await response.json()
+        if (aiResult && aiResult.originStory) {
+          const output = `YOUR STORY: ${transformation.toUpperCase()}
+
+
+---
+
+
+ORIGIN STORY ANGLE:
+
+${aiResult.originStory}
+
+
+---
+
+
+EMOTIONAL BEATS TO HIT:
+
+${aiResult.emotionalBeats?.map((beat: string, i: number) => `${i + 1}. ${beat}`).join("\n") || ""}
+
+
+---
+
+
+HERO'S JOURNEY FRAMEWORK:
+
+${aiResult.heroJourney || ""}
+
+
+---
+
+
+STORY IDEAS TO SHARE:
+
+${aiResult.storyIdeas?.map((idea: string, i: number) => `${i + 1}. ${idea}`).join("\n\n") || ""}
+
+
+---
+
+
+TONE: ${selectedTone}
+
+This framework gives you multiple angles to tell your story authentically.`
+
+          setResult(output)
+          setLoading(false)
+          return
+        }
+      }
+    } catch (error) {
+      console.error("AI generation failed, falling back to templates:", error)
+    }
+
+    // Fallback to template-based generation
+    await new Promise((resolve) => setTimeout(resolve, 500))
     const story = generateStory(transformation, struggle, selectedTone)
 
     const result = `YOUR STORY: ${transformation.toUpperCase()}
