@@ -163,21 +163,7 @@ function generateWhatsNot(niche: string, platform: string): string[] {
       "Videos could hook faster - TikTok needs instant attention",
       "Not engaging with comments enough",
     ],
-    LinkedIn: [
-      "Posts feel too promotional for the platform",
-      "Not commenting on others' content enough",
-      "Not leveraging long-form or document posts",
-    ],
-    "Twitter/X": [
-      "Not threading content effectively",
-      "Tweet frequency could be higher for the algorithm",
-      "Not engaging in relevant conversations",
-    ],
-    YouTube: [
-      "Thumbnails could be more click-worthy",
-      "Titles don't create enough curiosity",
-      "Not using Shorts to drive channel growth",
-    ],
+    
   }
   
   return [
@@ -316,9 +302,6 @@ export default function AuditPage() {
                   <SelectContent className="bg-card border-border">
                     <SelectItem value="Instagram">Instagram</SelectItem>
                     <SelectItem value="TikTok">TikTok</SelectItem>
-                    <SelectItem value="LinkedIn">LinkedIn</SelectItem>
-                    <SelectItem value="Twitter/X">Twitter/X</SelectItem>
-                    <SelectItem value="YouTube">YouTube</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
