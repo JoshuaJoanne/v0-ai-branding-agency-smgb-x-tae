@@ -1,0 +1,21 @@
+import OpenAI from "openai";
+
+const openai = new OpenAI({
+  apiKey: process.env.OPENAI_API_KEY,
+});
+
+export async function POST(req) {
+  const { message } = await req.json();
+
+  const response = await openai.chat.completions.create({
+    model: "gpt-4.1",
+    messages: [
+      { role: "system", content: "You are a helpful assistant." },
+      { role: "user", content: message },
+    ],
+  });
+
+  return Response.json({
+    reply: response.choices[0].message.content,
+  });
+}
