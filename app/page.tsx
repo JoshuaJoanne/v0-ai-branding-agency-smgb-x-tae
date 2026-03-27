@@ -112,12 +112,14 @@ const [input, setInput] = useState("");
 
 const generate = async () => {
   const res = await fetch("/api/chat", {
-    method: "POST",
-    body: JSON.stringify({
-      businessType,
-      goal,
-      style,
-    }),
+  method: "POST",
+  body: JSON.stringify({
+    businessType,
+    goal,
+    style,
+    input,
+  }),
+});
 
   const data = await res.json();
   setResult(data.reply);
