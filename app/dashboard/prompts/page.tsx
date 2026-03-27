@@ -1,6 +1,5 @@
 "use client"
 
-// Image & Video Prompts Generator - v2
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -276,12 +275,22 @@ Optimized for: ${selectedUseCase}`
     ])
 
     for (let i = 0; i < 5; i++) {
+      const openingStyles = ["blurred", "silhouette", "partial", "mysterious"]
+      const timeStyles = ["Morning", "Setup", "Preparation", "Behind-the-scenes"]
+      const bgStyles = ["white", "minimal", "simple", "pure"]
+      const cutSpeeds = ["0.3s", "0.5s", "0.7s", "beat-synced"]
+      const endingStyles = ["Freeze frame", "Slow-mo", "Time freeze", "Pause"]
+      const artStyles = ["abstract", "artistic", "creative", "experimental"]
+      const lightStyles = ["Golden hour", "Magic hour", "Perfect light", "Ambient"]
+      const compStyles = ["symmetrical", "balanced", "perfect", "satisfying"]
+      const closeStyles = ["close", "ending", "finale", "conclusion"]
+      
       const structures = [
-        `- Teaser opening (${getRandomItem(["blurred", "silhouette", "partial", "mysterious"])} view)\n- ${usedCamera[i]} reveal\n- Full hero moment with ${usedTransitions[i]}\n- Text overlay: key message\n- ${usedCtas[i]}`,
-        `- ${getRandomItem(["Morning", "Setup", "Preparation", "Behind-the-scenes"])} sequence\n- Main ${subject} showcase with ${usedCamera[i]}\n- ${usedBroll[i]} B-roll inserts\n- ${getRandomItem(["Golden hour", "Magic hour", "Perfect light", "Ambient"])} closing\n- ${usedCtas[i]}`,
-        `- Clean ${getRandomItem(["white", "minimal", "simple", "pure"])} background intro\n- Product/subject placement with ${usedCamera[i]}\n- ${usedTransitions[i]} between angles\n- Final ${getRandomItem(["symmetrical", "balanced", "perfect", "satisfying"])} composition\n- ${usedCtas[i]}`,
-        `- Quick cuts (${getRandomItem(["0.3s", "0.5s", "0.7s", "beat-synced"])} each)\n- ${usedCamera[i]} main action\n- Speed ramp to highlight moment\n- ${getRandomItem(["Freeze frame", "Slow-mo", "Time freeze", "Pause"])} ending\n- ${usedCtas[i]}`,
-        `- Unconventional ${getRandomItem(["abstract", "artistic", "creative", "experimental"])} opening\n- ${usedCamera[i]} exploration\n- ${usedTransitions[i]} creative flow\n- Thought-provoking ${getRandomItem(["close", "ending", "finale", "conclusion"])}\n- ${usedCtas[i]}`
+        `- Teaser opening (${getRandomItem(openingStyles)} view)\n- ${usedCamera[i]} reveal\n- Full hero moment with ${usedTransitions[i]}\n- Text overlay: key message\n- ${usedCtas[i]}`,
+        `- ${getRandomItem(timeStyles)} sequence\n- Main ${subject} showcase with ${usedCamera[i]}\n- ${usedBroll[i]} B-roll inserts\n- ${getRandomItem(lightStyles)} closing\n- ${usedCtas[i]}`,
+        `- Clean ${getRandomItem(bgStyles)} background intro\n- Product/subject placement with ${usedCamera[i]}\n- ${usedTransitions[i]} between angles\n- Final ${getRandomItem(compStyles)} composition\n- ${usedCtas[i]}`,
+        `- Quick cuts (${getRandomItem(cutSpeeds)} each)\n- ${usedCamera[i]} main action\n- Speed ramp to highlight moment\n- ${getRandomItem(endingStyles)} ending\n- ${usedCtas[i]}`,
+        `- Unconventional ${getRandomItem(artStyles)} opening\n- ${usedCamera[i]} exploration\n- ${usedTransitions[i]} creative flow\n- Thought-provoking ${getRandomItem(closeStyles)}\n- ${usedCtas[i]}`
       ]
 
       videoSections.push(`VIDEO ${i + 1}: ${conceptTypes[i]}
