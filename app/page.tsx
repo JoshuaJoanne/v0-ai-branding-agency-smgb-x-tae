@@ -199,7 +199,12 @@ const generate = async () => {
         </h2>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {tools.map((tool) => (
-            <Link key={tool.name} href={tool.href} className="group block cursor-pointer">
+<div key={tool.name} onClick={() => {
+  setBusinessType(tool.name);
+  setGoal("Grow online");
+  setStyle("Modern");
+  generate();
+}} className="group block cursor-pointer">
               <div className="bg-card border border-border rounded-xl p-6 h-full transition-all hover:border-primary/50 hover:shadow-lg hover:shadow-primary/5 cursor-pointer">
                 <div className="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
                   <tool.icon className="h-6 w-6 text-primary" />
@@ -209,9 +214,17 @@ const generate = async () => {
                 </h3>
                 <p className="text-muted-foreground text-sm">{tool.description}</p>
               </div>
-            </Link>
+            </div>
           ))}
         </div>
+{result && (
+  <div className="mt-8 p-6 bg-card border rounded-xl">
+    <h3 className="text-xl font-bold mb-2">Your AI Result</h3>
+    <p className="text-muted-foreground whitespace-pre-line">
+      {result}
+    </p>
+  </div>
+)}
       </section>
 
       {/* CTA Section */}
