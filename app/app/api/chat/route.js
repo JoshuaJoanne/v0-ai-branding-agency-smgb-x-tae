@@ -5,16 +5,15 @@ const openai = new OpenAI({
 });
 
 export async function POST(req) {
-  const { businessType, goal, style } = await req.json();
+  const { businessType, goal, style, input } = await req.json();
 
-const topic = req.body.input;
   const prompt = `
 You are an expert AI content creator.
 
 Create highly specific content based on:
 
 Tool: ${businessType}
-Topic: ${topic}
+Topic: ${input}
 Style: ${style}
 
 IMPORTANT:
@@ -25,6 +24,7 @@ IMPORTANT:
 
 Return only the final result.
 `;
+
   const response = await openai.chat.completions.create({
     model: "gpt-4.1",
     messages: [{ role: "user", content: prompt }],
