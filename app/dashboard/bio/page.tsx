@@ -115,14 +115,6 @@ function generateStrategicBio(name: string, role: string, achievement: string, p
       }
       return bio
     })
-  } else if (platform === "LinkedIn") {
-    // LinkedIn - more professional
-    return bios.map(bio => bio.replace(/DM|Hit follow|No BS/g, match => {
-      if (match === "DM") return "Message me"
-      if (match === "Hit follow") return "Let's connect"
-      if (match === "No BS") return "Straight talk"
-      return match
-    }))
   }
   
   return shuffleArray(bios).slice(0, 5)
@@ -248,9 +240,6 @@ If those three are clear, you're set.`
                   <SelectContent className="bg-card border-border">
                     <SelectItem value="Instagram">Instagram</SelectItem>
                     <SelectItem value="TikTok">TikTok</SelectItem>
-                    <SelectItem value="LinkedIn">LinkedIn</SelectItem>
-                    <SelectItem value="Twitter/X">Twitter/X</SelectItem>
-                    <SelectItem value="YouTube">YouTube</SelectItem>
                   </SelectContent>
                 </Select>
               </div>

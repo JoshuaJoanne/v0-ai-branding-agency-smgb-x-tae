@@ -144,14 +144,7 @@ Instagram Reels Best Practices:
 • Use 3-5 hashtags
 • Share to Stories after posting` : ""}
 
-${platform === "YouTube" ? `
-YouTube Shorts Best Practices:
-• Vertical 9:16 ratio
-• Under 60 seconds
-• Add #Shorts to title
-• Clear thumbnail frame
-• End with subscribe CTA
-• Repurpose from long-form` : ""}
+
 
 ---
 
@@ -228,8 +221,6 @@ Optimized for: ${platform || "All platforms"}`
                   <SelectContent className="bg-card border-border">
                     <SelectItem value="Instagram">Instagram Reels</SelectItem>
                     <SelectItem value="TikTok">TikTok</SelectItem>
-                    <SelectItem value="YouTube">YouTube Shorts</SelectItem>
-                    <SelectItem value="All platforms">All platforms</SelectItem>
                   </SelectContent>
                 </Select>
               </div>

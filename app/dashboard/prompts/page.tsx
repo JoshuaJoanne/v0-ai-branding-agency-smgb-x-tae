@@ -256,8 +256,7 @@ Optimized for: ${selectedUseCase}`
     const platforms = shuffleArray([
       { name: "Instagram Reels", duration: "15-30s", tip: "Hook in first 2 seconds, use trending audio" },
       { name: "TikTok", duration: "15-60s", tip: "Fast-paced, authentic feel, text overlays essential" },
-      { name: "YouTube Shorts", duration: "30-60s", tip: "Strong thumbnail moment, clear value proposition" },
-      { name: "Stories", duration: "15s", tip: "Swipe-up ready, create urgency, personal connection" },
+      { name: "Instagram Stories", duration: "15s", tip: "Swipe-up ready, create urgency, personal connection" },
       { name: "Feed Video", duration: "30-90s", tip: "Captions required, square or vertical format" }
     ])
 
@@ -275,6 +274,7 @@ Optimized for: ${selectedUseCase}`
       "Hero Reveal", "Lifestyle Story", "Clean Aesthetic", "Dynamic Energy", "Creative Vision"
     ])
 
+    // Generate 5 unique video concepts with varied structures
     for (let i = 0; i < 5; i++) {
       const openingStyles = ["blurred", "silhouette", "partial", "mysterious"]
       const timeStyles = ["Morning", "Setup", "Preparation", "Behind-the-scenes"]
@@ -352,7 +352,6 @@ TRANSITION IDEAS (Image to Video):
 PLATFORM OPTIMIZATION:
 Instagram Reels: ${getRandomItem(["Trending audio crucial", "Hook in 1 second", "Use native features"])}
 TikTok: ${getRandomItem(["Authentic over polished", "Text overlays essential", "Duet-friendly format"])}
-YouTube Shorts: ${getRandomItem(["Clear thumbnail moment", "Subscribe CTA", "Value-packed content"])}
 
 ---
 
