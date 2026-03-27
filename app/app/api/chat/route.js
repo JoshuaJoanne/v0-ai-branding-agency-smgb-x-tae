@@ -5,14 +5,23 @@ const openai = new OpenAI({
 });
 
 export async function POST(req) {
-  const { message } = await req.json();
+  const { businessType, goal, style } = await req.json();
+
+  const prompt = `
+You are an expert AI branding strategist.
+
+Create a tailored branding strategy based on:
+
+Business Type: ${businessType}
+Goal: ${goal}
+Style: ${style}
+
+Make the response clear, high-quality, and professional.
+`;
 
   const response = await openai.chat.completions.create({
     model: "gpt-4.1",
-    messages: [
-      { role: "system", content: "You are a helpful assistant." },
-      { role: "user", content: message },
-    ],
+    messages: [{ role: "user", content: prompt }],
   });
 
   return Response.json({
