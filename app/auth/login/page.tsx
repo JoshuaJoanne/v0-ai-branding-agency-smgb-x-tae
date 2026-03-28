@@ -132,6 +132,9 @@ export default function LoginPage() {
           </form>
 
           <div className="mt-6 text-center space-y-2">
+            <Link href="/auth/forgot-password" className="text-gray-500 hover:underline text-sm block">
+              Forgot your password?
+            </Link>
             <Link href="/auth/sign-up" className="text-[#FF58C9] hover:underline text-sm block">
               Don&apos;t have an account? Sign Up
             </Link>
