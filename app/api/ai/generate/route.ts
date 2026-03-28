@@ -16,96 +16,96 @@ export async function POST(req: Request) {
 
     switch (type) {
       case "business-names":
-        systemPrompt = `You are a creative branding expert who generates unique, memorable business names. 
-You understand branding, marketing, and what makes names stick. 
-Generate names that are easy to pronounce, memorable, and relevant to the industry.`
-        prompt = `Generate 10 unique business name ideas for a ${data.industry} business.
-Keywords to incorporate: ${data.keywords || "none specified"}
-Brand style: ${data.style || "modern and professional"}
-Target audience: ${data.audience || "general"}
+        systemPrompt = `You create unique, memorable business names. No generic or overused names.`
+        
+        const nameFinalPrompt = `
+Do NOT repeat the industry name directly.
+Make each name completely unique.
+No generic suffixes like "Hub", "Pro", "Solutions".
+Be creative and memorable.
+Names should be easy to say and spell.`
 
-For each name, provide:
-1. The business name
-2. A brief explanation of why it works (1-2 sentences)
-3. The naming method used (e.g., Compound, Portmanteau, Metaphorical, etc.)
+        prompt = `Create 10 business names for: ${data.industry}
+Keywords: ${data.keywords || "none"}
+Style: ${data.style || "modern"}
+Audience: ${data.audience || "general"}
 
-Format your response as a JSON array with objects containing: name, why, method`
+${nameFinalPrompt}
+
+Return ONLY a JSON array: [{"name": "BusinessName", "why": "brief reason it works", "method": "naming technique used"}]`
 
         break
 
       case "hooks":
-        systemPrompt = `You are a viral content strategist who has studied thousands of high-performing social media videos.
-You create hooks that are DIRECTLY relevant to the specific topic given - not generic templates.
-Every hook MUST specifically mention or directly relate to the exact topic/subject provided.
-You understand psychology, curiosity gaps, and what makes people stop scrolling.`
-        prompt = `Generate 10 unique, viral-worthy hooks about this SPECIFIC topic: "${data.topic}"
+        systemPrompt = `You are a viral content creator who writes scroll-stopping hooks. You write like a real person, not a marketer.`
+        
+        const hookFinalPrompt = `
+Do NOT repeat the input.
+Make each hook completely different from the others.
+Keep them short and punchy (under 12 words).
+Do NOT use generic phrases like "Here's the truth" or "Nobody talks about this".
+Write like you're actually talking to someone.
+No clickbait - just genuine, interesting hooks.`
 
-CRITICAL RULES:
-1. Every single hook MUST be specifically about "${data.topic}" - NOT generic hooks
-2. Each hook should directly mention or clearly relate to "${data.topic}"
-3. Do NOT use generic templates - make each hook unique to this exact topic
-4. The viewer should immediately know this video is about "${data.topic}"
+        prompt = `Write 10 hooks for a video about: ${data.topic}
 
-Platform: ${data.platform || "TikTok/Instagram"}
-Goal: ${data.tone || "engagement"}
+Each hook must:
+- Be specifically about ${data.topic} (mention it or clearly reference it)
+- Sound like something a real person would say
+- Make someone curious enough to keep watching
+- Be completely different from the other hooks
 
-Hook styles to include:
-- Direct statement about ${data.topic}
-- Question specifically about ${data.topic}
-- Controversial take on ${data.topic}
-- Personal story opener about ${data.topic}
-- "Most people don't know this about ${data.topic}..."
-- Numbered list about ${data.topic}
+${hookFinalPrompt}
 
-Each hook should:
-- Be 5-15 words
-- Create immediate curiosity about ${data.topic} specifically
-- Sound natural when spoken aloud
-- Make the viewer NEED to watch the rest
-
-Format your response as a JSON array with objects containing: hook, style`
+Return ONLY a JSON array: [{"hook": "your hook here", "style": "Question/Statement/Story/etc"}]`
 
         break
 
       case "captions":
-        systemPrompt = `You are an expert social media copywriter. You write captions that are SPECIFICALLY about the topic given.
-Every caption MUST directly address and be about the exact topic provided. No generic templates.`
-        prompt = `Write 3 engaging social media captions specifically about: "${data.topic}"
+        systemPrompt = `You write social media captions that sound human and relatable. No corporate speak.`
+        
+        const captionFinalPrompt = `
+Do NOT repeat the input back.
+Make each caption sound different.
+Write like a real person, not a brand.
+No cliches or overused phrases.
+Be specific to the topic.`
 
-CRITICAL: Each caption MUST be specifically about "${data.topic}" - mention it directly or clearly relate to it.
+        prompt = `Write 3 captions about: ${data.topic}
 
 Tone: ${data.tone || "Conversational"}
 Platform: ${data.platform || "Instagram"}
 
 Each caption should:
-- Open with an attention-grabbing line about "${data.topic}"
-- Provide value or insight specifically about "${data.topic}"
-- Feel authentic and conversational
-- Be 50-150 words
+- Talk specifically about ${data.topic}
+- Sound like a real person wrote it
+- Be engaging without being salesy
+- 50-150 words
 
-Format your response as a JSON array with objects containing: caption, style`
+${captionFinalPrompt}
+
+Return ONLY a JSON array: [{"caption": "your caption here", "style": "Storytelling/Educational/etc"}]`
 
         break
 
       case "bio":
-        systemPrompt = `You are a personal branding expert. You write bios that perfectly capture someone's unique identity and value.
-Every bio MUST be tailored to the exact person/role described - no generic templates.`
-        prompt = `Create 5 unique social media bio options for this person:
+        systemPrompt = `You write social media bios that are memorable and personal. No generic templates.`
+        
+        const bioFinalPrompt = `
+Do NOT repeat their name multiple times.
+Make each bio completely different in style.
+Keep under 150 characters.
+Sound human, not robotic.
+Be specific to what they actually do.`
 
+        prompt = `Write 5 Instagram bios for:
 Name: ${data.name}
-Role/What they do: ${data.niche}
-Platform: ${data.platform || "Instagram"}
-Key achievement or offering: ${data.offerings || data.niche}
+What they do: ${data.niche}
+Key thing: ${data.offerings || data.niche}
 
-CRITICAL: Each bio must specifically reflect "${data.name}" as a "${data.niche}"
+${bioFinalPrompt}
 
-Each bio should:
-- Clearly communicate what ${data.name} does (${data.niche})
-- Be unique and memorable
-- Fit within 150 characters for Instagram
-- Sound like a real person, not a template
-
-Format your response as a JSON array with objects containing: bio, style`
+Return ONLY a JSON array: [{"bio": "your bio here", "style": "Minimal/Bold/Friendly/etc"}]`
 
         break
 
@@ -149,20 +149,23 @@ Format your response as a JSON array where each element is a single post (string
         break
 
       case "storytelling":
-        systemPrompt = `You are a storytelling expert who helps creators craft compelling narratives for their brand.
-You understand story structure, emotional hooks, and how to connect with audiences.`
-        prompt = `Create a storytelling framework for: "${data.topic}"
+        systemPrompt = `You help people tell their story in a compelling way. Be specific and actionable.`
+        
+        const storyFinalPrompt = `
+Do NOT be generic.
+Give specific, actionable advice for their exact topic.
+Make it feel personal to them.
+No vague platitudes.`
 
-Niche/Brand: ${data.niche || "personal brand"}
-Purpose: ${data.purpose || "connect with audience"}
+        prompt = `Create a storytelling framework for: ${data.topic}
 
-Provide:
-1. A compelling origin story angle
-2. Key emotional beats to hit
-3. A hero's journey framework for their content
-4. 3 specific story ideas they can share
+${storyFinalPrompt}
 
-Format your response as a JSON object with: originStory, emotionalBeats (array), heroJourney, storyIdeas (array)`
+Return a JSON object with:
+- originStory: a specific angle for their origin story
+- emotionalBeats: array of 4 key moments to include
+- heroJourney: how to frame their content journey
+- storyIdeas: array of 3 specific story ideas`
 
         break
 
@@ -184,20 +187,21 @@ Format your response as a JSON array with objects containing: prompt, style, des
         break
 
       case "image-prompts":
-        systemPrompt = `You are an AI art prompt expert. You create detailed, specific prompts that generate stunning images.`
-        prompt = `Create 5 detailed AI image generation prompts for: "${data.topic}"
+        systemPrompt = `You write detailed AI image prompts. Be specific and visual.`
+        
+        const imageFinalPrompt = `
+Do NOT be vague.
+Include specific visual details.
+Each prompt should be unique.
+Be descriptive about lighting, colors, composition.`
 
-Style: ${data.style || "professional, high-quality"}
-Purpose: ${data.purpose || "social media content"}
-Mood: ${data.mood || "engaging and eye-catching"}
+        prompt = `Write 5 AI image prompts for: ${data.topic}
+Style: ${data.style || "professional"}
+Mood: ${data.mood || "engaging"}
 
-Each prompt should be 50-100 words with specific details about:
-- Composition and framing
-- Lighting and colors
-- Style references
-- Key visual elements
+${imageFinalPrompt}
 
-Format your response as a JSON array with objects containing: prompt, style`
+Return ONLY a JSON array: [{"prompt": "detailed prompt here", "style": "Style name"}]`
 
         break
 
