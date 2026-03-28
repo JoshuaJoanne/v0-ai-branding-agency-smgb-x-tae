@@ -24,21 +24,21 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Password must be at least 6 characters" }, { status: 400 })
     }
 
-    // Insert user directly via SQL using RPC - bypasses all rate limits
-    const { data, error } = await supabaseAdmin.rpc('create_user_bypass', {
-      user_email: email,
-      user_password: password
+    // Use admin API to create user - bypasses email sending
+    const { data, error } = await supabaseAdmin.auth.admin.createUser({
+      email,
+      password,
+      email_confirm: true,
     })
 
     if (error) {
-      // Check if user already exists
-      if (error.message.includes('duplicate') || error.message.includes('unique')) {
+      if (error.message.includes('already registered') || error.message.includes('duplicate')) {
         return NextResponse.json({ error: "User already registered" }, { status: 400 })
       }
       return NextResponse.json({ error: error.message }, { status: 400 })
     }
 
-    return NextResponse.json({ success: true, userId: data })
+    return NextResponse.json({ success: true, user: data.user })
   } catch (err) {
     return NextResponse.json({ error: "Failed to create account" }, { status: 500 })
   }
