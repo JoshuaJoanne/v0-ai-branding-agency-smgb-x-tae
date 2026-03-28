@@ -24,17 +24,6 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Password must be at least 6 characters" }, { status: 400 })
     }
 
-    // Check if user already exists
-    const { data: existingUser } = await supabaseAdmin
-      .from('auth.users')
-      .select('id')
-      .eq('email', email)
-      .single()
-
-    if (existingUser) {
-      return NextResponse.json({ error: "User already registered" }, { status: 400 })
-    }
-
     // Insert user directly via SQL using RPC - bypasses all rate limits
     const { data, error } = await supabaseAdmin.rpc('create_user_bypass', {
       user_email: email,
@@ -42,18 +31,11 @@ export async function POST(req: Request) {
     })
 
     if (error) {
-      // Fallback to admin API if RPC doesn't exist
-      const { data: adminData, error: adminError } = await supabaseAdmin.auth.admin.createUser({
-        email,
-        password,
-        email_confirm: true,
-      })
-
-      if (adminError) {
-        return NextResponse.json({ error: adminError.message }, { status: 400 })
+      // Check if user already exists
+      if (error.message.includes('duplicate') || error.message.includes('unique')) {
+        return NextResponse.json({ error: "User already registered" }, { status: 400 })
       }
-
-      return NextResponse.json({ success: true, user: adminData.user })
+      return NextResponse.json({ error: error.message }, { status: 400 })
     }
 
     return NextResponse.json({ success: true, userId: data })
