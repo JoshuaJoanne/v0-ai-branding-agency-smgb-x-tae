@@ -175,6 +175,7 @@ export default function HooksPage() {
 
     // Try AI generation first
     try {
+      console.log("[v0] Calling AI for hooks...")
       const response = await fetch("/api/ai/generate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -184,16 +185,20 @@ export default function HooksPage() {
         })
       })
       
-      if (response.ok) {
-        const { result: aiResult } = await response.json()
-        if (aiResult && typeof aiResult === "string") {
-          setResult(aiResult)
-          setLoading(false)
-          return
-        }
+      console.log("[v0] Response status:", response.status)
+      const data = await response.json()
+      console.log("[v0] Response data:", data)
+      
+      if (response.ok && data.result && typeof data.result === "string") {
+        console.log("[v0] AI success! Using AI result")
+        setResult(data.result)
+        setLoading(false)
+        return
+      } else {
+        console.log("[v0] AI failed, error:", data.error)
       }
     } catch (error) {
-      console.error("AI generation failed, falling back to templates:", error)
+      console.error("[v0] AI generation failed:", error)
     }
 
     // Fallback to template-based generation
