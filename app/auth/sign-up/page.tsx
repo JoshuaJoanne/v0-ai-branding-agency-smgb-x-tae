@@ -36,28 +36,36 @@ export default function SignUpPage() {
     }
 
     try {
-      // Sign up without email options to avoid triggering email rate limits
-      const { data, error: signUpError } = await supabase.auth.signUp({
-        email,
-        password,
+      // Use admin API to create user - bypasses email rate limits
+      const response = await fetch("/api/auth/signup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password }),
       })
 
-      if (signUpError) {
-        // If email rate limit, show friendlier message
-        if (signUpError.message.toLowerCase().includes("rate limit")) {
-          setError("Too many sign-ups right now. Please try again in a few minutes.")
-        } else {
-          setError(signUpError.message)
-        }
+      const data = await response.json()
+
+      if (!response.ok) {
+        setError(data.error || "Failed to create account")
         setLoading(false)
         return
       }
 
-      // Since email confirmation is off, user should be signed in automatically
-      if (data?.user) {
-        // Redirect directly to dashboard
-        router.push("/dashboard")
+      // User created, now sign them in
+      const { error: signInError } = await supabase.auth.signInWithPassword({
+        email,
+        password,
+      })
+
+      if (signInError) {
+        setError("Account created! Please sign in.")
+        setLoading(false)
+        router.push("/auth/login")
+        return
       }
+
+      // Redirect to dashboard
+      router.push("/dashboard")
     } catch (err) {
       setError("An unexpected error occurred")
       setLoading(false)
