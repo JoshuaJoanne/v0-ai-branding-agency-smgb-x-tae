@@ -33,7 +33,8 @@ export async function POST(req: Request) {
     const { data, error } = await supabaseAdmin.auth.admin.createUser({
       email,
       password,
-      email_confirm: true, // Auto-confirm email
+      email_confirm: true,
+      user_metadata: { created_by: "admin" },
     })
 
     console.log("[v0] Admin createUser result:", error ? error.message : "success")
