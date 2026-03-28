@@ -352,9 +352,61 @@ export default function CaptionsPage() {
     if (!topic) return
     setLoading(true)
 
-    await new Promise((resolve) => setTimeout(resolve, 1500))
-
     const selectedTone = tone || "Conversational"
+
+    // Try AI generation first
+    try {
+      const response = await fetch("/api/ai/generate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          type: "captions",
+          data: { niche: selectedTone, topic, platform: "Instagram", tone: selectedTone, includeCTA: !!cta }
+        })
+      })
+      
+      if (response.ok) {
+        const { result: aiResult } = await response.json()
+        if (Array.isArray(aiResult) && aiResult.length > 0) {
+          const caption = aiResult[0].caption + (cta ? `\n\n${cta}` : "")
+          
+          // Generate hashtags based on topic
+          const topicWords = topic.toLowerCase().split(" ")
+          const mainHashtag = `#${topicWords.join("")}`
+          const secondaryHashtags = ["#contentcreator", "#growthmindset", "#realtalk", "#authenticity", "#personalbrand"]
+
+          const output = `YOUR CAPTION
+
+
+${caption}
+
+
+---
+
+
+HASHTAGS
+
+${mainHashtag} ${secondaryHashtags.slice(0, 4).join(" ")}
+
+
+---
+
+
+TONE: ${selectedTone}
+
+${selectedTone === "Educational" ? "Note: Educational tone includes tips/structure by design." : "Note: This caption flows naturally without forced structure."}`
+
+          setResult(output)
+          setLoading(false)
+          return
+        }
+      }
+    } catch (error) {
+      console.error("AI generation failed, falling back to templates:", error)
+    }
+
+    // Fallback to template-based generation
+    await new Promise((resolve) => setTimeout(resolve, 500))
     const caption = generateCaption(topic, selectedTone, cta)
 
     // Generate hashtags based on topic

@@ -19,6 +19,7 @@ import {
   HeadphonesIcon,
   Package,
   LogOut,
+  Shield,
 } from "lucide-react"
 import { createClient } from "@/lib/supabase/client"
 import {
@@ -103,6 +104,11 @@ const tools = [
     href: "/dashboard/support",
     icon: HeadphonesIcon,
   },
+  {
+    name: "Admin",
+    href: "/dashboard/admin",
+    icon: Shield,
+  },
 ]
 
 export default function DashboardLayout({
@@ -136,7 +142,7 @@ export default function DashboardLayout({
         </SidebarHeader>
         <SidebarContent>
           <SidebarGroup>
-            <SidebarGroupLabel>AI Tools (13)</SidebarGroupLabel>
+            <SidebarGroupLabel>AI Tools (14)</SidebarGroupLabel>
             <SidebarGroupContent>
               <SidebarMenu>
                 {tools.map((tool) => {

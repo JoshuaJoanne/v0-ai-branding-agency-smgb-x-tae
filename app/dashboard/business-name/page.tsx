@@ -95,12 +95,48 @@ export default function BusinessNamePage() {
   const [result, setResult] = useState("")
   const [loading, setLoading] = useState(false)
   const [copied, setCopied] = useState(false)
+  const [useAI, setUseAI] = useState(true)
 
   const generateNames = async () => {
     if (!industry) return
     setLoading(true)
 
-    await new Promise((resolve) => setTimeout(resolve, 1500))
+    // Try AI generation first
+    if (useAI) {
+      try {
+        const response = await fetch("/api/ai/generate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            type: "business-names",
+            data: { industry, keywords, style, audience }
+          })
+        })
+        
+        if (response.ok) {
+          const { result: aiResult } = await response.json()
+          if (Array.isArray(aiResult)) {
+            const { industryInsight, namingTip } = analyzeNamingStrategy(industry, style, audience)
+            
+            const namesOutput = aiResult.map((n: { name: string; why: string; method: string }, i: number) => 
+              `${i + 1}. ${n.name}\n\n   Method: ${n.method}\n   Why it works: ${n.why}`
+            ).join("\n\n\n")
+
+            const keywordText = keywords || "Not specified"
+            const output = `BUSINESS NAME IDEAS FOR: ${industry.toUpperCase()}\nKeywords: ${keywordText}\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n${namesOutput}\n\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\nPRO TIP: ${namingTip}\n\nINDUSTRY INSIGHT: ${industryInsight}`
+
+            setResult(output)
+            setLoading(false)
+            return
+          }
+        }
+      } catch (error) {
+        console.error("AI generation failed, falling back to templates:", error)
+      }
+    }
+
+    // Fallback to template-based generation
+    await new Promise((resolve) => setTimeout(resolve, 500))
 
     // Different output formats
     const outputFormats = ["categorized", "with-reasoning", "quick-list", "domain-focused"]
