@@ -1,11 +1,7 @@
 import { generateText } from "ai"
-import { createOpenAI } from "@ai-sdk/openai"
 import { NextResponse } from "next/server"
 
-// Use user's OpenAI API key directly
-const openai = createOpenAI({
-  apiKey: process.env.OpenAi_API_Key || process.env.OPENAI_API_KEY,
-})
+// Using Google Gemini via Vercel AI Gateway (free, no API key needed)
 
 export async function POST(req: Request) {
   try {
@@ -206,7 +202,7 @@ Format your response as a JSON array with objects containing: prompt, style`
     }
 
     const result = await generateText({
-      model: openai("gpt-4o-mini"),
+      model: "google/gemini-2.0-flash",
       system: systemPrompt,
       prompt: prompt,
     })
