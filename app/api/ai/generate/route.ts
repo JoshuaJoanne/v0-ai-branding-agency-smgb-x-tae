@@ -7,12 +7,8 @@ const google = createGoogleGenerativeAI({
 })
 
 export async function POST(req: Request) {
-  console.log("[v0] AI Generate called")
-  console.log("[v0] API Key exists:", !!process.env.GOOGLE_GENERATIVE_AI_API_KEY)
-  
   try {
     const { type, data } = await req.json()
-    console.log("[v0] Type:", type, "Data:", JSON.stringify(data))
 
     // Build the full prompt matching your AI Studio format exactly
     const fullPrompt = `You are an elite AI content strategist inside a premium AI branding and content creation app.
@@ -74,12 +70,10 @@ FINAL RULES:
 - Keep formatting clean
 - Make every output feel premium and intentional`
 
-    console.log("[v0] Calling Gemini API...")
     const result = await generateText({
       model: google("gemini-2.0-flash"),
       prompt: fullPrompt,
     })
-    console.log("[v0] Gemini response received, length:", result.text?.length)
 
     // Return the raw text - no JSON parsing needed since we want clean output
     return NextResponse.json({ result: result.text })

@@ -168,7 +168,6 @@ export default function HooksPage() {
   const [copied, setCopied] = useState(false)
 
   const handleGenerate = async () => {
-    alert("Button clicked! Topic: " + topic)
     if (!topic) return
     setLoading(true)
 
@@ -176,7 +175,6 @@ export default function HooksPage() {
 
     // Try AI generation first
     try {
-      alert("Calling AI...")
       const response = await fetch("/api/ai/generate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -186,20 +184,15 @@ export default function HooksPage() {
         })
       })
       
-      console.log("[v0] Response status:", response.status)
       const data = await response.json()
-      console.log("[v0] Response data:", data)
       
       if (response.ok && data.result && typeof data.result === "string") {
-        console.log("[v0] AI success! Using AI result")
         setResult(data.result)
         setLoading(false)
         return
-      } else {
-        console.log("[v0] AI failed, error:", data.error)
       }
     } catch (error) {
-      console.error("[v0] AI generation failed:", error)
+      // Fall through to template generation
     }
 
     // Fallback to template-based generation
