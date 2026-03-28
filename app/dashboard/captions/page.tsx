@@ -361,42 +361,14 @@ export default function CaptionsPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           type: "captions",
-          data: { niche: selectedTone, topic, platform: "Instagram", tone: selectedTone, includeCTA: !!cta }
+          data: { niche: topic, topic, tone: selectedTone, extra: cta }
         })
       })
       
       if (response.ok) {
         const { result: aiResult } = await response.json()
-        if (Array.isArray(aiResult) && aiResult.length > 0) {
-          const caption = aiResult[0].caption + (cta ? `\n\n${cta}` : "")
-          
-          // Generate hashtags based on topic
-          const topicWords = topic.toLowerCase().split(" ")
-          const mainHashtag = `#${topicWords.join("")}`
-          const secondaryHashtags = ["#contentcreator", "#growthmindset", "#realtalk", "#authenticity", "#personalbrand"]
-
-          const output = `YOUR CAPTION
-
-
-${caption}
-
-
----
-
-
-HASHTAGS
-
-${mainHashtag} ${secondaryHashtags.slice(0, 4).join(" ")}
-
-
----
-
-
-TONE: ${selectedTone}
-
-${selectedTone === "Educational" ? "Note: Educational tone includes tips/structure by design." : "Note: This caption flows naturally without forced structure."}`
-
-          setResult(output)
+        if (aiResult && typeof aiResult === "string") {
+          setResult(aiResult)
           setLoading(false)
           return
         }

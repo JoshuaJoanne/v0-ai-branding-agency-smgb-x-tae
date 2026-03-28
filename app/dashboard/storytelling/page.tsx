@@ -321,59 +321,16 @@ export default function StorytellingPage() {
           data: { 
             topic: transformation, 
             niche: transformation,
-            purpose: `Tell my story about ${transformation}`,
-            struggle: struggle || "the journey",
-            tone: selectedTone
+            tone: selectedTone,
+            extra: struggle || ""
           }
         })
       })
       
       if (response.ok) {
         const { result: aiResult } = await response.json()
-        if (aiResult && aiResult.originStory) {
-          const output = `YOUR STORY: ${transformation.toUpperCase()}
-
-
----
-
-
-ORIGIN STORY ANGLE:
-
-${aiResult.originStory}
-
-
----
-
-
-EMOTIONAL BEATS TO HIT:
-
-${aiResult.emotionalBeats?.map((beat: string, i: number) => `${i + 1}. ${beat}`).join("\n") || ""}
-
-
----
-
-
-HERO'S JOURNEY FRAMEWORK:
-
-${aiResult.heroJourney || ""}
-
-
----
-
-
-STORY IDEAS TO SHARE:
-
-${aiResult.storyIdeas?.map((idea: string, i: number) => `${i + 1}. ${idea}`).join("\n\n") || ""}
-
-
----
-
-
-TONE: ${selectedTone}
-
-This framework gives you multiple angles to tell your story authentically.`
-
-          setResult(output)
+        if (aiResult && typeof aiResult === "string") {
+          setResult(aiResult)
           setLoading(false)
           return
         }

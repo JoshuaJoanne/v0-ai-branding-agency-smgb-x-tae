@@ -140,46 +140,14 @@ export default function BioPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           type: "bio",
-          data: { name, niche: role, platform: platform || "Instagram", offerings: achievement || role, personality: "professional" }
+          data: { niche: role, topic: role, extra: `${name} - ${achievement || role}` }
         })
       })
       
       if (response.ok) {
         const { result: aiResult } = await response.json()
-        if (Array.isArray(aiResult) && aiResult.length > 0) {
-          const biosOutput = aiResult.map((b: { bio: string; style: string }, i: number) => 
-            `OPTION ${i + 1} (${b.style}):\n\n${b.bio}`
-          ).join("\n\n---\n\n")
-
-          const output = `BIO OPTIONS FOR: ${name.toUpperCase()}
-
-${platform ? `Platform: ${platform}` : ""}
-Role: ${role}
-${achievement ? `Achievement: ${achievement}` : ""}
-
-
----
-
-
-${biosOutput}
-
-
----
-
-
-HOW TO CHOOSE:
-
-Pick the one that sounds most like you.
-The best bio is one you'd actually say out loud.
-
-Your bio should answer:
-• Who are you?
-• What do you do?
-• Why follow you?
-
-If those three are clear, you're set.`
-
-          setResult(output)
+        if (aiResult && typeof aiResult === "string") {
+          setResult(aiResult)
           setLoading(false)
           return
         }
