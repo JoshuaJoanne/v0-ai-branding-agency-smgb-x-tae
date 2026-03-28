@@ -168,7 +168,7 @@ export default function HooksPage() {
   const [copied, setCopied] = useState(false)
 
   const handleGenerate = async () => {
-    console.log("[v0] BUTTON CLICKED - topic:", topic)
+    alert("Button clicked! Topic: " + topic)
     if (!topic) return
     setLoading(true)
 
@@ -176,7 +176,7 @@ export default function HooksPage() {
 
     // Try AI generation first
     try {
-      console.log("[v0] Calling AI for hooks...")
+      alert("Calling AI...")
       const response = await fetch("/api/ai/generate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
