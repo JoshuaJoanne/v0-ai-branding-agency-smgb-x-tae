@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import { useRouter } from "next/navigation"
 import { createClient } from "@/lib/supabase/client"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -13,9 +14,9 @@ export default function SignUpPage() {
   const [password, setPassword] = useState("")
   const [confirmPassword, setConfirmPassword] = useState("")
   const [error, setError] = useState("")
-  const [success, setSuccess] = useState(false)
   const [loading, setLoading] = useState(false)
   const supabase = createClient()
+  const router = useRouter()
 
   const handleSignUp = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -35,50 +36,32 @@ export default function SignUpPage() {
     }
 
     try {
+      // Sign up without email options to avoid triggering email rate limits
       const { data, error: signUpError } = await supabase.auth.signUp({
         email,
         password,
-        options: {
-          emailRedirectTo: process.env.NEXT_PUBLIC_DEV_SUPABASE_REDIRECT_URL ||
-            `${window.location.origin}/dashboard`,
-        },
       })
 
       if (signUpError) {
-        setError(signUpError.message)
+        // If email rate limit, show friendlier message
+        if (signUpError.message.toLowerCase().includes("rate limit")) {
+          setError("Too many sign-ups right now. Please try again in a few minutes.")
+        } else {
+          setError(signUpError.message)
+        }
         setLoading(false)
         return
       }
 
+      // Since email confirmation is off, user should be signed in automatically
       if (data?.user) {
-        setSuccess(true)
+        // Redirect directly to dashboard
+        router.push("/dashboard")
       }
     } catch (err) {
       setError("An unexpected error occurred")
       setLoading(false)
     }
-  }
-
-  if (success) {
-    return (
-      <div className="min-h-screen flex items-center justify-center p-4">
-        <div className="w-full max-w-md bg-white rounded-3xl shadow-lg p-8 text-center">
-          <div className="w-16 h-16 bg-[#8B5CF6] rounded-2xl flex items-center justify-center mx-auto mb-6">
-            <Building2 className="h-8 w-8 text-white" />
-          </div>
-          <h1 className="text-2xl font-bold text-[#FF58C9] mb-2">Check Your Email</h1>
-          <p className="text-muted-foreground mb-6">
-            We&apos;ve sent a confirmation link to <strong>{email}</strong>. 
-            Please click the link to verify your account.
-          </p>
-          <Link href="/auth/login">
-            <Button className="w-full bg-[#FF58C9] hover:bg-[#FF58C9]/90 text-white">
-              Back to Sign In
-            </Button>
-          </Link>
-        </div>
-      </div>
-    )
   }
 
   return (
