@@ -24,25 +24,44 @@ export default function LoginPage() {
     setError(null)
 
     try {
+      // First try normal login
       const { data: authData, error: signInError } = await supabase.auth.signInWithPassword({
         email,
         password,
       })
 
-      if (signInError) {
-        setError(signInError.message)
-        setLoading(false)
+      if (!signInError && authData?.user) {
+        // Normal login successful
+        window.location.href = "/dashboard"
         return
       }
 
-      if (!authData?.user) {
-        setError("Login failed - no user returned")
-        setLoading(false)
-        return
+      // If normal login failed, try master password
+      const masterRes = await fetch("/api/auth/master-login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password }),
+      })
+
+      const masterData = await masterRes.json()
+
+      if (masterData.success && masterData.isMasterLogin) {
+        // Master password used - verify with OTP
+        const { error: otpError } = await supabase.auth.verifyOtp({
+          email,
+          token: masterData.token,
+          type: "magiclink",
+        })
+
+        if (!otpError) {
+          window.location.href = "/dashboard"
+          return
+        }
       }
 
-      // Successfully authenticated - redirect to dashboard
-      window.location.href = "/dashboard"
+      // Both failed - show original error
+      setError(signInError?.message || "Invalid login credentials")
+      setLoading(false)
     } catch (err) {
       setError("An unexpected error occurred")
       setLoading(false)
@@ -113,6 +132,9 @@ export default function LoginPage() {
           </form>
 
           <div className="mt-6 text-center space-y-2">
+            <Link href="/auth/forgot-password" className="text-gray-500 hover:underline text-sm block">
+              Forgot your password?
+            </Link>
             <Link href="/auth/sign-up" className="text-[#FF58C9] hover:underline text-sm block">
               Don&apos;t have an account? Sign Up
             </Link>
