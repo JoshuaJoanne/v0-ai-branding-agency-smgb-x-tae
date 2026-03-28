@@ -1,10 +1,10 @@
 import { generateText } from "ai"
-import { createGoogleGenerativeAI } from "@ai-sdk/google"
+import { createOpenAI } from "@ai-sdk/openai"
 import { NextResponse } from "next/server"
 
-// Use Google Gemini directly with your free Google AI Studio API key
-const google = createGoogleGenerativeAI({
-  apiKey: process.env.GOOGLE_GENERATIVE_AI_API_KEY,
+// Use OpenAI directly with your API key
+const openai = createOpenAI({
+  apiKey: process.env.OPENAI_API_KEY,
 })
 
 export async function POST(req: Request) {
@@ -206,7 +206,7 @@ Format your response as a JSON array with objects containing: prompt, style`
     }
 
     const result = await generateText({
-      model: google("gemini-2.5-flash-preview-04-17"),
+      model: openai("gpt-4o-mini"),
       system: systemPrompt,
       prompt: prompt,
     })
