@@ -206,7 +206,7 @@ Format your response as a JSON array with objects containing: prompt, style`
     }
 
     const result = await generateText({
-      model: google("models/gemini-1.5-flash"),
+      model: google("gemini-1.5-flash"),
       system: systemPrompt,
       prompt: prompt,
     })
