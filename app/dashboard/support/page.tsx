@@ -15,241 +15,9 @@ interface Message {
 
 const quickSuggestions = [
   "What should I post today?",
-  "Give me a hook",
-  "Fix my caption",
+  "Give me a hook for fitness",
+  "How do I grow my engagement?",
 ]
-
-const generateResponse = (userMessage: string): string => {
-  const message = userMessage.toLowerCase()
-  
-  // Content ideas responses
-  if (message.includes("post today") || message.includes("what to post") || message.includes("content idea")) {
-    const responses = [
-      `Here's what I'd post today:
-
-**Option 1: Behind-the-scenes**
-Show your workspace, your process, or a "day in my life" moment. People love seeing the real you.
-
-**Option 2: Quick tip**
-Share ONE thing you learned this week that helped you. Keep it simple and actionable.
-
-**Option 3: Story post**
-Tell a short story about a challenge you faced and how you overcame it.
-
-Pick whichever feels most natural today!`,
-      
-      `Try this today:
-
-Post a "hot take" about your industry. Something you believe that others might disagree with.
-
-Example format:
-"Unpopular opinion: [your take]"
-"Here's why..."
-
-This sparks engagement and shows your expertise.`,
-      
-      `Here's a simple content idea:
-
-**The "I used to... now I..." post**
-
-Share your transformation. What did you believe before? What do you know now?
-
-This builds trust and shows your journey.`
-    ]
-    return responses[Math.floor(Math.random() * responses.length)]
-  }
-  
-  // Hook responses
-  if (message.includes("hook") || message.includes("attention") || message.includes("opening")) {
-    const responses = [
-      `Here are 3 hooks you can use right now:
-
-1. **The Controversial Hook**
-"Stop doing [common thing]. Here's why it's killing your growth..."
-
-2. **The Story Hook**
-"Last week, something happened that changed everything..."
-
-3. **The Promise Hook**
-"In the next 60 seconds, I'll show you how to [benefit]..."
-
-Which one fits your content best?`,
-      
-      `Try these attention-grabbers:
-
-• "Nobody talks about this, but..."
-• "I made $X doing [thing] and here's exactly how..."
-• "The #1 mistake I see [audience] make is..."
-• "What if I told you [unexpected statement]?"
-
-The key: Create curiosity in the first 3 seconds.`,
-      
-      `Strong hooks that work:
-
-**Pattern interrupt:**
-"Delete that post. Right now."
-
-**Question hook:**
-"Why are you still [doing common thing]?"
-
-**Bold statement:**
-"Everything you know about [topic] is wrong."
-
-Pick one and make it yours!`
-    ]
-    return responses[Math.floor(Math.random() * responses.length)]
-  }
-  
-  // Caption fixing responses
-  if (message.includes("caption") || message.includes("fix my") || message.includes("improve")) {
-    const responses = [
-      `To improve your caption, follow this structure:
-
-1. **Hook** (first line)
-Stop the scroll. Make them curious.
-
-2. **Story/Value** (middle)
-Share the insight, tip, or story. Keep sentences short.
-
-3. **CTA** (end)
-Tell them what to do: comment, save, share, or click.
-
-Drop your caption here and I'll help you refine it!`,
-      
-      `Quick caption fixes:
-
-- Break up long sentences
-- Add line breaks for readability
-- Start with a question or bold statement
-- End with a clear call-to-action
-- Remove filler words ("just", "really", "very")
-
-Paste your caption and I'll give specific feedback!`,
-      
-      `Common caption mistakes I see:
-
-1. **Weak opening** - Fix with a stronger hook
-2. **Too long without breaks** - Add spacing
-3. **No clear point** - Focus on ONE message
-4. **Missing CTA** - Always tell them what to do next
-
-Share your caption and I'll help you level it up!`
-    ]
-    return responses[Math.floor(Math.random() * responses.length)]
-  }
-  
-  // Engagement responses
-  if (message.includes("engagement") || message.includes("comments") || message.includes("likes") || message.includes("grow")) {
-    const responses = [
-      `Here's how to boost engagement:
-
-**1. Ask questions**
-End posts with a simple question people want to answer.
-
-**2. Use carousels**
-They get more saves and shares than single images.
-
-**3. Reply to EVERY comment**
-Within the first hour if possible.
-
-**4. Post consistently**
-Same time, same days. Train your audience.
-
-Which one do you want to focus on first?`,
-      
-      `Quick engagement wins:
-
-- Post when your audience is online (check your insights)
-- Use the first comment strategically
-- Create "saveable" content (tips, lists, frameworks)
-- Engage with others BEFORE you post
-
-The algorithm rewards accounts that keep people on the platform.`,
-      
-      `Engagement is a two-way street.
-
-Spend 15 minutes before and after posting:
-- Comment on 10 accounts in your niche
-- Reply to stories
-- Answer DMs
-
-The more you give, the more you get back.`
-    ]
-    return responses[Math.floor(Math.random() * responses.length)]
-  }
-  
-  // Branding responses
-  if (message.includes("brand") || message.includes("identity") || message.includes("stand out")) {
-    const responses = [
-      `Building a strong brand:
-
-**1. Pick 3 content pillars**
-What topics will you always talk about?
-
-**2. Define your tone**
-Are you friendly? Bold? Educational? Funny?
-
-**3. Visual consistency**
-Same colors, fonts, and style across all posts.
-
-**4. Your unique angle**
-What makes YOUR perspective different?
-
-What's your niche? I can help you narrow this down.`,
-      
-      `To stand out, you need a clear positioning.
-
-Answer these:
-- Who do you help?
-- What problem do you solve?
-- How are you different from others?
-
-Once you nail this, everything else becomes easier.`,
-      
-      `Your brand is what people say about you when you're not in the room.
-
-Focus on:
-- Consistent messaging
-- Recognizable visuals
-- A clear promise to your audience
-
-What does your audience currently know you for?`
-    ]
-    return responses[Math.floor(Math.random() * responses.length)]
-  }
-  
-  // Default helpful responses
-  const defaultResponses = [
-    `Great question! Here's my take:
-
-I'd need a bit more context to give you the best advice. Can you tell me:
-- What's your niche/industry?
-- What specific challenge are you facing?
-- What have you already tried?
-
-The more details, the better I can help!`,
-    
-    `I'm here to help with:
-
-- Content ideas
-- Hooks and captions
-- Engagement strategies
-- Branding advice
-- Fixing/improving posts
-
-What would you like to focus on?`,
-    
-    `Let me help you with that!
-
-To give you the most useful advice, tell me:
-1. What's your main goal right now?
-2. What's getting in your way?
-
-Then I can give you specific, actionable steps.`
-  ]
-  
-  return defaultResponses[Math.floor(Math.random() * defaultResponses.length)]
-}
 
 export default function SupportPage() {
   const [messages, setMessages] = useState<Message[]>([
@@ -295,18 +63,38 @@ What would you like to work on?`
     setInput("")
     setIsLoading(true)
 
-    // Simulate AI thinking
-    await new Promise(resolve => setTimeout(resolve, 1000 + Math.random() * 1000))
+    try {
+      // Call the real AI API
+      const response = await fetch("/api/ai/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          message: text,
+          history: messages.slice(-10).map(m => ({
+            role: m.role,
+            content: m.content
+          }))
+        })
+      })
 
-    const response = generateResponse(text)
-    
-    const assistantMessage: Message = {
-      id: (Date.now() + 1).toString(),
-      role: "assistant",
-      content: response
+      const data = await response.json()
+      
+      const assistantMessage: Message = {
+        id: (Date.now() + 1).toString(),
+        role: "assistant",
+        content: data.result || "Sorry, I couldn't generate a response. Please try again."
+      }
+
+      setMessages(prev => [...prev, assistantMessage])
+    } catch (error) {
+      const assistantMessage: Message = {
+        id: (Date.now() + 1).toString(),
+        role: "assistant",
+        content: "Sorry, something went wrong. Please try again."
+      }
+      setMessages(prev => [...prev, assistantMessage])
     }
-
-    setMessages(prev => [...prev, assistantMessage])
+    
     setIsLoading(false)
   }
 
