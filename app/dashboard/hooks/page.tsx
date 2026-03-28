@@ -180,40 +180,14 @@ export default function HooksPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           type: "hooks",
-          data: { niche: topic, topic, platform: "TikTok/Instagram", tone: selectedGoal }
+          data: { niche: topic, topic, goal: selectedGoal, tone: selectedGoal }
         })
       })
       
       if (response.ok) {
         const { result: aiResult } = await response.json()
-        if (Array.isArray(aiResult)) {
-          const hooksOutput = aiResult.map((h: { hook: string; style: string }, i: number) => 
-            `${i + 1}. ${h.hook}`
-          ).join("\n\n")
-
-          const output = `10 HOOKS FOR: "${topic.toUpperCase()}"
-
-Goal: ${selectedGoal.charAt(0).toUpperCase() + selectedGoal.slice(1)}
-
-
----
-
-
-${hooksOutput}
-
-
----
-
-
-QUICK TIP:
-
-Pick the one that feels most natural to you.
-
-The best hook is one you'd actually say - confidence shows.
-
-Test 2-3 different styles and see what your audience responds to.`
-
-          setResult(output)
+        if (aiResult && typeof aiResult === "string") {
+          setResult(aiResult)
           setLoading(false)
           return
         }

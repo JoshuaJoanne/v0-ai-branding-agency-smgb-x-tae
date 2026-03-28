@@ -37,45 +37,17 @@ export default function ImagePromptsPage() {
           type: "image-prompts",
           data: { 
             topic: subject,
-            style: style || "Photorealistic",
-            purpose: useCase || "Social media",
-            mood: mood || "Professional"
+            niche: subject,
+            tone: style || "Photorealistic",
+            extra: `${mood || "Professional"} mood, ${useCase || "Social media"}`
           }
         })
       })
       
       if (response.ok) {
         const { result: aiResult } = await response.json()
-        if (Array.isArray(aiResult) && aiResult.length > 0) {
-          const promptsOutput = aiResult.map((p: { prompt: string; style: string }, i: number) => 
-            `PROMPT ${i + 1} (${p.style}):\n"${p.prompt}"`
-          ).join("\n\n---\n\n")
-
-          const output = `AI IMAGE PROMPTS FOR: ${subject}
-Style: ${style || "Photorealistic"}
-Mood: ${mood || "Professional"}
-Use Case: ${useCase || "Social media"}
-
----
-
-${promptsOutput}
-
----
-
-MIDJOURNEY TIPS:
-Add: "--ar 16:9 --v 6 --stylize 250"
-For portrait: "--ar 4:5"
-More creative: "--stylize 750"
-
-DALL-E TIPS:
-Add "high quality, detailed" to prompts
-Specify lighting and composition
-
----
-
-Generated specifically for: ${subject}`
-
-          setResult(output)
+        if (aiResult && typeof aiResult === "string") {
+          setResult(aiResult)
           setLoading(false)
           return
         }
