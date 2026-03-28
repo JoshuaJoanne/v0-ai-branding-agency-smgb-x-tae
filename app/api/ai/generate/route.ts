@@ -2,7 +2,7 @@ import { generateText } from "ai"
 import { createGoogleGenerativeAI } from "@ai-sdk/google"
 import { NextResponse } from "next/server"
 
-// Use Google Gemini directly with your free Google AI Studio API key
+// Use Google Gemini with your API key (free tier)
 const google = createGoogleGenerativeAI({
   apiKey: process.env.GOOGLE_GENERATIVE_AI_API_KEY,
 })
@@ -206,7 +206,7 @@ Format your response as a JSON array with objects containing: prompt, style`
     }
 
     const result = await generateText({
-      model: google("models/gemini-2.0-flash"),
+      model: google("gemini-1.5-flash"),
       system: systemPrompt,
       prompt: prompt,
     })
