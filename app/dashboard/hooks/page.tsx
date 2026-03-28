@@ -168,6 +168,7 @@ export default function HooksPage() {
   const [copied, setCopied] = useState(false)
 
   const handleGenerate = async () => {
+    console.log("[v0] BUTTON CLICKED - topic:", topic)
     if (!topic) return
     setLoading(true)
 
