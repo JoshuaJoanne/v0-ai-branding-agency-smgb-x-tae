@@ -1,10 +1,6 @@
 import { generateText } from "ai"
-import { createGoogleGenerativeAI } from "@ai-sdk/google"
+import { gateway } from "@ai-sdk/gateway"
 import { NextResponse } from "next/server"
-
-const google = createGoogleGenerativeAI({
-  apiKey: process.env.GOOGLE_GENERATIVE_AI_API_KEY,
-})
 
 export async function POST(req: Request) {
   try {
@@ -71,7 +67,7 @@ FINAL RULES:
 - Make every output feel premium and intentional`
 
     const result = await generateText({
-      model: google("gemini-2.0-flash"),
+      model: gateway("google/gemini-2.0-flash"),
       prompt: fullPrompt,
     })
 

@@ -15,111 +15,57 @@ interface Message {
 
 const quickSuggestions = [
   "What should I post today?",
-  "Give me a hook",
-  "Fix my caption",
+  "Give me a hook for my niche",
+  "How do I grow my engagement?",
 ]
 
-const generateResponse = (userMessage: string): string => {
-  const message = userMessage.toLowerCase()
+// Fallback responses if AI is unavailable
+const getFallbackResponse = (message: string): string => {
+  const msg = message.toLowerCase()
   
-  if (message.includes("post today") || message.includes("what to post") || message.includes("content idea")) {
-    const responses = [
-      `Here's what I'd post today:
+  if (msg.includes("post today") || msg.includes("what to post")) {
+    return `Here's what I'd post today:
 
 **Option 1: Behind-the-scenes**
-Show your workspace, your process, or a "day in my life" moment. People love seeing the real you.
+Show your workspace, your process, or a "day in my life" moment.
 
 **Option 2: Quick tip**
-Share ONE thing you learned this week that helped you. Keep it simple and actionable.
+Share ONE thing you learned this week. Keep it simple and actionable.
 
 **Option 3: Story post**
-Tell a short story about a challenge you faced and how you overcame it.
+Tell a short story about a challenge you faced.
 
-Pick whichever feels most natural today!`,
-    ]
-    return responses[Math.floor(Math.random() * responses.length)]
+Pick whichever feels most natural!`
   }
   
-  if (message.includes("hook") || message.includes("attention") || message.includes("opening")) {
-    const responses = [
-      `Here are 3 hooks you can use right now:
+  if (msg.includes("hook") || msg.includes("attention")) {
+    return `Here are 3 hooks you can use:
 
-1. **The Controversial Hook**
-"Stop doing [common thing]. Here's why it's killing your growth..."
+1. "Stop doing [common thing]. Here's why..."
+2. "Last week, something happened that changed everything..."
+3. "In the next 60 seconds, I'll show you how to [benefit]..."
 
-2. **The Story Hook**
-"Last week, something happened that changed everything..."
-
-3. **The Promise Hook**
-"In the next 60 seconds, I'll show you how to [benefit]..."
-
-Which one fits your content best?`,
-    ]
-    return responses[Math.floor(Math.random() * responses.length)]
+Which one fits your content?`
   }
   
-  if (message.includes("caption") || message.includes("fix my") || message.includes("improve")) {
-    const responses = [
-      `To improve your caption, follow this structure:
-
-1. **Hook** (first line)
-Stop the scroll. Make them curious.
-
-2. **Story/Value** (middle)
-Share the insight, tip, or story. Keep sentences short.
-
-3. **CTA** (end)
-Tell them what to do: comment, save, share, or click.
-
-Drop your caption here and I'll help you refine it!`,
-    ]
-    return responses[Math.floor(Math.random() * responses.length)]
-  }
-  
-  if (message.includes("engagement") || message.includes("comments") || message.includes("likes") || message.includes("grow")) {
+  if (msg.includes("engagement") || msg.includes("grow")) {
     return `Here's how to boost engagement:
 
-**1. Ask questions**
-End posts with a simple question people want to answer.
+**1. Ask questions** - End posts with a simple question
+**2. Use carousels** - They get more saves and shares
+**3. Reply to EVERY comment** - Within the first hour
+**4. Post consistently** - Same time, same days
 
-**2. Use carousels**
-They get more saves and shares than single images.
-
-**3. Reply to EVERY comment**
-Within the first hour if possible.
-
-**4. Post consistently**
-Same time, same days. Train your audience.
-
-Which one do you want to focus on first?`
+Which one do you want to focus on?`
   }
   
-  if (message.includes("brand") || message.includes("identity") || message.includes("stand out")) {
-    return `Building a strong brand:
+  return `I can help you with:
+- Content ideas for today
+- Writing better hooks
+- Improving your captions
+- Growing your engagement
 
-**1. Pick 3 content pillars**
-What topics will you always talk about?
-
-**2. Define your tone**
-Are you friendly? Bold? Educational? Funny?
-
-**3. Visual consistency**
-Same colors, fonts, and style across all posts.
-
-**4. Your unique angle**
-What makes YOUR perspective different?
-
-What's your niche? I can help you narrow this down.`
-  }
-  
-  return `Great question! Here's my take:
-
-I'd need a bit more context to give you the best advice. Can you tell me:
-- What's your niche/industry?
-- What specific challenge are you facing?
-- What have you already tried?
-
-The more details, the better I can help!`
+What would you like to work on?`
 }
 
 export default function SupportPage() {
@@ -166,18 +112,48 @@ What would you like to work on?`
     setInput("")
     setIsLoading(true)
 
-    // Simulate AI thinking
-    await new Promise(resolve => setTimeout(resolve, 1000 + Math.random() * 1000))
+    try {
+      const response = await fetch("/api/ai/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          message: text,
+          history: messages.slice(-10).map(m => ({
+            role: m.role,
+            content: m.content
+          }))
+        })
+      })
 
-    const response = generateResponse(text)
-    
-    const assistantMessage: Message = {
-      id: (Date.now() + 1).toString(),
-      role: "assistant",
-      content: response
+      const data = await response.json()
+      
+      // If AI worked, use the response
+      if (response.ok && data.result) {
+        const assistantMessage: Message = {
+          id: (Date.now() + 1).toString(),
+          role: "assistant",
+          content: data.result
+        }
+        setMessages(prev => [...prev, assistantMessage])
+      } else {
+        // Fallback to template response
+        const assistantMessage: Message = {
+          id: (Date.now() + 1).toString(),
+          role: "assistant",
+          content: getFallbackResponse(text)
+        }
+        setMessages(prev => [...prev, assistantMessage])
+      }
+    } catch {
+      // Fallback to template response if AI fails
+      const assistantMessage: Message = {
+        id: (Date.now() + 1).toString(),
+        role: "assistant",
+        content: getFallbackResponse(text)
+      }
+      setMessages(prev => [...prev, assistantMessage])
     }
-
-    setMessages(prev => [...prev, assistantMessage])
+    
     setIsLoading(false)
   }
 

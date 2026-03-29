@@ -1,20 +1,11 @@
 import { generateText } from "ai"
-import { createGoogleGenerativeAI } from "@ai-sdk/google"
+import { gateway } from "@ai-sdk/gateway"
 import { NextResponse } from "next/server"
 
-const google = createGoogleGenerativeAI({
-  apiKey: process.env.GOOGLE_GENERATIVE_AI_API_KEY,
-})
-
 export async function POST(req: Request) {
-  console.log("[v0] Chat API called")
-  console.log("[v0] API Key exists:", !!process.env.GOOGLE_GENERATIVE_AI_API_KEY)
-  
   try {
     const { message, history } = await req.json()
-    console.log("[v0] Message received:", message)
 
-    // Build conversation context
     const conversationHistory = history
       ?.map((m: { role: string; content: string }) => `${m.role === "user" ? "User" : "Assistant"}: ${m.content}`)
       .join("\n\n") || ""
@@ -55,16 +46,14 @@ User: ${message}
 
 Respond naturally and helpfully. Keep your response focused and actionable.`
 
-    console.log("[v0] Calling Gemini...")
     const result = await generateText({
-      model: google("gemini-2.0-flash"),
+      model: gateway("google/gemini-2.0-flash"),
       prompt,
     })
-    console.log("[v0] Gemini response length:", result.text?.length)
 
     return NextResponse.json({ result: result.text })
   } catch (error) {
-    console.error("[v0] AI Chat error:", error)
+    console.error("AI Chat error:", error)
     return NextResponse.json(
       { error: error instanceof Error ? error.message : "Failed to generate response" },
       { status: 500 }
