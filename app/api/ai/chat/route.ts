@@ -1,4 +1,5 @@
 import { generateText } from "ai"
+import { gateway } from "@ai-sdk/gateway"
 import { NextResponse } from "next/server"
 
 export async function POST(req: Request) {
@@ -46,7 +47,7 @@ User: ${message}
 Respond naturally and helpfully. Keep your response focused and actionable.`
 
     const result = await generateText({
-      model: "google/gemini-2.0-flash",
+      model: gateway("google/gemini-2.0-flash"),
       prompt,
     })
 
