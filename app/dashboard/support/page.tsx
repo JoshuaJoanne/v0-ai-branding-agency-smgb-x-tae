@@ -15,9 +15,103 @@ interface Message {
 
 const quickSuggestions = [
   "What should I post today?",
-  "Give me a hook for my niche",
-  "How do I grow my engagement?",
+  "Give me a hook",
+  "Fix my caption",
 ]
+
+const generateResponse = (userMessage: string): string => {
+  const message = userMessage.toLowerCase()
+  
+  if (message.includes("post today") || message.includes("what to post") || message.includes("content idea")) {
+    return `Here's what I'd post today:
+
+**Option 1: Behind-the-scenes**
+Show your workspace, your process, or a "day in my life" moment. People love seeing the real you.
+
+**Option 2: Quick tip**
+Share ONE thing you learned this week that helped you. Keep it simple and actionable.
+
+**Option 3: Story post**
+Tell a short story about a challenge you faced and how you overcame it.
+
+Pick whichever feels most natural today!`
+  }
+  
+  if (message.includes("hook") || message.includes("attention") || message.includes("opening")) {
+    return `Here are 3 hooks you can use right now:
+
+1. **The Controversial Hook**
+"Stop doing [common thing]. Here's why it's killing your growth..."
+
+2. **The Story Hook**
+"Last week, something happened that changed everything..."
+
+3. **The Promise Hook**
+"In the next 60 seconds, I'll show you how to [benefit]..."
+
+Which one fits your content best?`
+  }
+  
+  if (message.includes("caption") || message.includes("fix my") || message.includes("improve")) {
+    return `To improve your caption, follow this structure:
+
+1. **Hook** (first line)
+Stop the scroll. Make them curious.
+
+2. **Story/Value** (middle)
+Share the insight, tip, or story. Keep sentences short.
+
+3. **CTA** (end)
+Tell them what to do: comment, save, share, or click.
+
+Drop your caption here and I'll help you refine it!`
+  }
+  
+  if (message.includes("engagement") || message.includes("comments") || message.includes("likes") || message.includes("grow")) {
+    return `Here's how to boost engagement:
+
+**1. Ask questions**
+End posts with a simple question people want to answer.
+
+**2. Use carousels**
+They get more saves and shares than single images.
+
+**3. Reply to EVERY comment**
+Within the first hour if possible.
+
+**4. Post consistently**
+Same time, same days. Train your audience.
+
+Which one do you want to focus on first?`
+  }
+  
+  if (message.includes("brand") || message.includes("identity") || message.includes("stand out")) {
+    return `Building a strong brand:
+
+**1. Pick 3 content pillars**
+What topics will you always talk about?
+
+**2. Define your tone**
+Are you friendly? Bold? Educational? Funny?
+
+**3. Visual consistency**
+Same colors, fonts, and style across all posts.
+
+**4. Your unique angle**
+What makes YOUR perspective different?
+
+What's your niche? I can help you narrow this down.`
+  }
+  
+  return `Great question! Here's my take:
+
+I'd need a bit more context to give you the best advice. Can you tell me:
+- What's your niche/industry?
+- What specific challenge are you facing?
+- What have you already tried?
+
+The more details, the better I can help!`
+}
 
 export default function SupportPage() {
   const [messages, setMessages] = useState<Message[]>([
@@ -63,37 +157,18 @@ What would you like to work on?`
     setInput("")
     setIsLoading(true)
 
-    try {
-      const response = await fetch("/api/ai/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          message: text,
-          history: messages.slice(-10).map(m => ({
-            role: m.role,
-            content: m.content
-          }))
-        })
-      })
+    // Simulate AI thinking
+    await new Promise(resolve => setTimeout(resolve, 800 + Math.random() * 700))
 
-      const data = await response.json()
-      
-      const assistantMessage: Message = {
-        id: (Date.now() + 1).toString(),
-        role: "assistant",
-        content: data.result || "Sorry, I couldn't generate a response. Please try again."
-      }
-
-      setMessages(prev => [...prev, assistantMessage])
-    } catch {
-      const assistantMessage: Message = {
-        id: (Date.now() + 1).toString(),
-        role: "assistant",
-        content: "Sorry, something went wrong. Please try again."
-      }
-      setMessages(prev => [...prev, assistantMessage])
-    }
+    const response = generateResponse(text)
     
+    const assistantMessage: Message = {
+      id: (Date.now() + 1).toString(),
+      role: "assistant",
+      content: response
+    }
+
+    setMessages(prev => [...prev, assistantMessage])
     setIsLoading(false)
   }
 
