@@ -19,6 +19,55 @@ const quickSuggestions = [
   "How do I grow my engagement?",
 ]
 
+// Fallback responses if AI is unavailable
+const getFallbackResponse = (message: string): string => {
+  const msg = message.toLowerCase()
+  
+  if (msg.includes("post today") || msg.includes("what to post")) {
+    return `Here's what I'd post today:
+
+**Option 1: Behind-the-scenes**
+Show your workspace, your process, or a "day in my life" moment.
+
+**Option 2: Quick tip**
+Share ONE thing you learned this week. Keep it simple and actionable.
+
+**Option 3: Story post**
+Tell a short story about a challenge you faced.
+
+Pick whichever feels most natural!`
+  }
+  
+  if (msg.includes("hook") || msg.includes("attention")) {
+    return `Here are 3 hooks you can use:
+
+1. "Stop doing [common thing]. Here's why..."
+2. "Last week, something happened that changed everything..."
+3. "In the next 60 seconds, I'll show you how to [benefit]..."
+
+Which one fits your content?`
+  }
+  
+  if (msg.includes("engagement") || msg.includes("grow")) {
+    return `Here's how to boost engagement:
+
+**1. Ask questions** - End posts with a simple question
+**2. Use carousels** - They get more saves and shares
+**3. Reply to EVERY comment** - Within the first hour
+**4. Post consistently** - Same time, same days
+
+Which one do you want to focus on?`
+  }
+  
+  return `I can help you with:
+- Content ideas for today
+- Writing better hooks
+- Improving your captions
+- Growing your engagement
+
+What would you like to work on?`
+}
+
 export default function SupportPage() {
   const [messages, setMessages] = useState<Message[]>([
     {
@@ -78,18 +127,29 @@ What would you like to work on?`
 
       const data = await response.json()
       
-      const assistantMessage: Message = {
-        id: (Date.now() + 1).toString(),
-        role: "assistant",
-        content: data.result || "Sorry, I couldn't generate a response. Please try again."
+      // If AI worked, use the response
+      if (response.ok && data.result) {
+        const assistantMessage: Message = {
+          id: (Date.now() + 1).toString(),
+          role: "assistant",
+          content: data.result
+        }
+        setMessages(prev => [...prev, assistantMessage])
+      } else {
+        // Fallback to template response
+        const assistantMessage: Message = {
+          id: (Date.now() + 1).toString(),
+          role: "assistant",
+          content: getFallbackResponse(text)
+        }
+        setMessages(prev => [...prev, assistantMessage])
       }
-
-      setMessages(prev => [...prev, assistantMessage])
     } catch {
+      // Fallback to template response if AI fails
       const assistantMessage: Message = {
         id: (Date.now() + 1).toString(),
         role: "assistant",
-        content: "Sorry, something went wrong. Please try again."
+        content: getFallbackResponse(text)
       }
       setMessages(prev => [...prev, assistantMessage])
     }
